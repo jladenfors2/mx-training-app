@@ -1,0 +1,2623 @@
+{
+  "sourceLanguage": "sv",
+  "strings": {
+    "": {
+      "shouldTranslate": false
+    },
+    " (nytt banrekord!)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " (new track record!)"
+          }
+        }
+      }
+    },
+    "#": {
+      "shouldTranslate": false
+    },
+    "%@ %@": {
+      "shouldTranslate": false
+    },
+    "%@ (%lld pass)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%lld sessions)"
+          }
+        }
+      }
+    },
+    "%@ bröt varvet (DNF)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ did not finish the lap (DNF)"
+          }
+        }
+      }
+    },
+    "%@ har inga tider på %@ ännu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has no times on %@ yet."
+          }
+        }
+      }
+    },
+    "%@ passet i %@ – senast %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ session at %@ – the last one was %@."
+          }
+        }
+      }
+    },
+    "%@ passet – senast %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ session – the last one was %@."
+          }
+        }
+      }
+    },
+    "%@:": {
+      "shouldTranslate": false
+    },
+    "%@–mål": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@–finish"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "shouldTranslate": false
+    },
+    "%lld ute nu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld out now"
+          }
+        }
+      }
+    },
+    "%lld varv": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld lap"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld laps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld varv%@ · snitt %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld laps%@ · avg %@"
+          }
+        }
+      }
+    },
+    "%lld åkare": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rider"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld riders"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld åkare har klockan igång. De tiderna sparas inte.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rider has the clock running. That time won't be saved."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld riders have the clock running. Those times won't be saved."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld åkare · %lld banor · %lld varv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@riders@ · %#@tracks@ · %#@laps@"
+          },
+          "substitutions": {
+            "riders": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg rider"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg riders"
+                    }
+                  }
+                }
+              }
+            },
+            "tracks": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg track"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg tracks"
+                    }
+                  }
+                }
+              }
+            },
+            "laps": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg lap"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg laps"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld.": {
+      "shouldTranslate": false
+    },
+    "%lld:e": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldth"
+          }
+        }
+      }
+    },
+    "%lld° · %@ mm nederbörd senaste dygnet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld° · %@ mm of rain in the last 24 hours"
+          }
+        }
+      }
+    },
+    ", förra gången var det blött": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", last time it was wet"
+          }
+        }
+      }
+    },
+    ", förra gången var det torrt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", last time it was dry"
+          }
+        }
+      }
+    },
+    "Alla tider från den här träningen försvinner.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All times from this session will be deleted."
+          }
+        }
+      }
+    },
+    "Alla åkare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All riders"
+          }
+        }
+      }
+    },
+    "Andra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second"
+          }
+        }
+      }
+    },
+    "Appen läser av position och väder och tolkar bilden – blött eller torrt, skog, sand, dag eller kväll – och föreslår en titel.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app reads your location and the weather and interprets the photo – wet or dry, forest, sand, day or evening – and suggests a title."
+          }
+        }
+      }
+    },
+    "Apple Intelligence skriver …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is writing …"
+          }
+        }
+      }
+    },
+    "Avbryt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Avbryt tiden för %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel the time for %@"
+          }
+        }
+      }
+    },
+    "Avgasrör": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exhaust"
+          }
+        }
+      }
+    },
+    "Avsluta och visa resultat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish and show results"
+          }
+        }
+      }
+    },
+    "Avsluta träning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish session"
+          }
+        }
+      }
+    },
+    "Avsluta träningen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish the session?"
+          }
+        }
+      }
+    },
+    "Avslutade träningar sparas här så att du kan jämföra dem senare.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished sessions are saved here so you can compare them later."
+          }
+        }
+      }
+    },
+    "Backar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hills"
+          }
+        }
+      }
+    },
+    "Bana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track"
+          }
+        }
+      }
+    },
+    "Bana 1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track 1"
+          }
+        }
+      }
+    },
+    "Banor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracks"
+          }
+        }
+      }
+    },
+    "Banor (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracks (%lld)"
+          }
+        }
+      }
+    },
+    "Banrekord att slå: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track records to beat: %@."
+          }
+        }
+      }
+    },
+    "Banrekord på %@: %@ av %@ (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track record on %@: %@ by %@ (%@)."
+          }
+        }
+      }
+    },
+    "Bensindunk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuel can"
+          }
+        }
+      }
+    },
+    "Beskrivning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Description"
+          }
+        }
+      }
+    },
+    "Beskrivning av banan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track description"
+          }
+        }
+      }
+    },
+    "Beskrivning av banan (valfritt)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track description (optional)"
+          }
+        }
+      }
+    },
+    "Beskrivning av träningen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session description"
+          }
+        }
+      }
+    },
+    "Bild": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        }
+      }
+    },
+    "Bild och beskrivning kommer med i resultatet och PDF:en.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo and description are included in the results and the PDF."
+          }
+        }
+      }
+    },
+    "Bild och beskrivning – %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo and description – %@"
+          }
+        }
+      }
+    },
+    "Blött": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wet"
+          }
+        }
+      }
+    },
+    "Bromsskiva": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brake disc"
+          }
+        }
+      }
+    },
+    "Byt bild": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change photo"
+          }
+        }
+      }
+    },
+    "Byt ikon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change icon"
+          }
+        }
+      }
+    },
+    "Byt ikon för %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change icon for %@"
+          }
+        }
+      }
+    },
+    "Bäst": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best"
+          }
+        }
+      }
+    },
+    "Bäst varv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best lap"
+          }
+        }
+      }
+    },
+    "Bästa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best"
+          }
+        }
+      }
+    },
+    "Börja med att fota platsen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start by taking a photo of the place"
+          }
+        }
+      }
+    },
+    "Börja med en bild. Appen läser av position, väder och bild och föreslår förhållanden – blött, lera, skog, sand – och en titel för dagens träning.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with a photo. The app reads your location, the weather and the photo and suggests conditions – wet, mud, forest, sand – and a title for today's session."
+          }
+        }
+      }
+    },
+    "DNF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNF"
+          }
+        }
+      }
+    },
+    "DNF = åkaren bröt varvet. DNF räknas inte in i bästa tid och snitt.\n\nΔ förra = skillnad mellan dagens bästa tid och bästa tiden förra gången åkaren körde en bana med samma namn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNF = the rider did not finish the lap. DNF laps are not counted in best time or average.\n\nΔ prev = difference between today's best time and the best time the last time the rider rode a track with the same name."
+          }
+        }
+      }
+    },
+    "DNF när någon bryter, ✕ om tiden blev fel och ångra-pilen om du råkade trycka fel.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNF when someone doesn't finish, ✕ if the time went wrong and the undo arrow if you tapped by mistake."
+          }
+        }
+      }
+    },
+    "DNF och ångra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNF and undo"
+          }
+        }
+      }
+    },
+    "Dag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "Dagens snabbaste": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's fastest"
+          }
+        }
+      }
+    },
+    "Dagens snabbaste på %@: %@ %@, %@ från banrekordet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's fastest on %@: %@ %@, %@ off the track record."
+          }
+        }
+      }
+    },
+    "Dagens snabbaste på %@: %@ %@, nytt banrekord (%@ mot %@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's fastest on %@: %@ %@, a new track record (%@ against %@)."
+          }
+        }
+      }
+    },
+    "Dagens snabbaste på %@: %@ %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's fastest on %@: %@ %@."
+          }
+        }
+      }
+    },
+    "Dagens snabbaste: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's fastest: %@."
+          }
+        }
+      }
+    },
+    "Dagens tider blir banrekorden att slå nästa gång.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's times become the track records to beat next time."
+          }
+        }
+      }
+    },
+    "Dagspass": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day session"
+          }
+        }
+      }
+    },
+    "Dagspass i %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day session at %@"
+          }
+        }
+      }
+    },
+    "Datum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
+    "Datum;Träning;Plats;Förhållanden;Bana;Banbeskrivning;Åkare;Varv;Tid (s);Tid;Mellantider": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date;Session;Place;Conditions;Track;Track description;Rider;Lap;Time (s);Time;Splits"
+          }
+        }
+      }
+    },
+    "Dela": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "Dela resultat som PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share results as PDF"
+          }
+        }
+      }
+    },
+    "Dela som PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share as PDF"
+          }
+        }
+      }
+    },
+    "Dela tider med kompisar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share times with friends"
+          }
+        }
+      }
+    },
+    "Delad träning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared session"
+          }
+        }
+      }
+    },
+    "Det här är första passet i %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the first session at %@."
+          }
+        }
+      }
+    },
+    "Det här är pass nummer %lld i %@. Senaste passet var %@ (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is session number %lld at %@. The previous session was %@ (%@)."
+          }
+        }
+      }
+    },
+    "Drev": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprocket"
+          }
+        }
+      }
+    },
+    "Du har kört här förut (%@) – banorna och deras beskrivningar från då är ifyllda så att tiderna kan jämföras.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have ridden here before (%@) – the tracks and their descriptions from then are filled in so the times can be compared."
+          }
+        }
+      }
+    },
+    "Du har redan den här träningen. Den ersätts med de nya tiderna – dina egna bilder behålls.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already have this session. It will be replaced with the new times – your own photos are kept."
+          }
+        }
+      }
+    },
+    "Däck": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tire"
+          }
+        }
+      }
+    },
+    "Elfte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eleventh"
+          }
+        }
+      }
+    },
+    "En åkare i taget": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One rider at a time"
+          }
+        }
+      }
+    },
+    "Exportera CSV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export CSV"
+          }
+        }
+      }
+    },
+    "Femte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fifth"
+          }
+        }
+      }
+    },
+    "Filen är ingen träning från MX Training.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is not a session from MX Training."
+          }
+        }
+      }
+    },
+    "Fjärde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fourth"
+          }
+        }
+      }
+    },
+    "Flitigast här: %@ med %lld pass.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most regular here: %@ with %lld sessions."
+          }
+        }
+      }
+    },
+    "Flitigast här: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most regular here: %@."
+          }
+        }
+      }
+    },
+    "Fortsätt köra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep riding"
+          }
+        }
+      }
+    },
+    "Fota %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a photo of %@"
+          }
+        }
+      }
+    },
+    "Fota banan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a photo of the track"
+          }
+        }
+      }
+    },
+    "Fota platsen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photograph the place"
+          }
+        }
+      }
+    },
+    "Fullföljd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished"
+          }
+        }
+      }
+    },
+    "Följ utvecklingen per åkare och bana med graf och rekordlista.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow progress per rider and track with a chart and a record list."
+          }
+        }
+      }
+    },
+    "Förhållanden förra gången: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conditions last time: %@."
+          }
+        }
+      }
+    },
+    "Förhållanden idag: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conditions today: %@."
+          }
+        }
+      }
+    },
+    "Förslagen bygger på bilden, vädret och klockslaget. Tryck för att ändra.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The suggestions are based on the photo, the weather and the time of day. Tap to change."
+          }
+        }
+      }
+    },
+    "Första": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First"
+          }
+        }
+      }
+    },
+    "Första passet i %@!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First session at %@!"
+          }
+        }
+      }
+    },
+    "Första passet!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First session!"
+          }
+        }
+      }
+    },
+    "Gaffel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fork"
+          }
+        }
+      }
+    },
+    "Glasögon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goggles"
+          }
+        }
+      }
+    },
+    "Grus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravel"
+          }
+        }
+      }
+    },
+    "Har du MX Training? Öppna den bifogade filen så sparas tiderna hos dig.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have MX Training? Open the attached file to save the times in your app."
+          }
+        }
+      }
+    },
+    "Hjälm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helmet"
+          }
+        }
+      }
+    },
+    "Hjälp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
+          }
+        }
+      }
+    },
+    "Hopp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumps"
+          }
+        }
+      }
+    },
+    "Hoppa över bilden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip the photo"
+          }
+        }
+      }
+    },
+    "Idag %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today: %@"
+          }
+        }
+      }
+    },
+    "Ideal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ideal"
+          }
+        }
+      }
+    },
+    "Idealvarv = summan av åkarens bästa sektorer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ideal lap = the sum of the rider's best sectors."
+          }
+        }
+      }
+    },
+    "Ikon för %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon for %@"
+          }
+        }
+      }
+    },
+    "Inga tider på den här banan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No times on this track."
+          }
+        }
+      }
+    },
+    "Inga tider ännu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No times yet."
+          }
+        }
+      }
+    },
+    "Inga varv än": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No laps yet"
+          }
+        }
+      }
+    },
+    "Jämför": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare"
+          }
+        }
+      }
+    },
+    "Jämför över tid": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare over time"
+          }
+        }
+      }
+    },
+    "Kedja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chain"
+          }
+        }
+      }
+    },
+    "Klar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Kolv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piston"
+          }
+        }
+      }
+    },
+    "Kom igång": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get started"
+          }
+        }
+      }
+    },
+    "Kunde inte skapa PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't create PDF"
+          }
+        }
+      }
+    },
+    "Kunde inte öppna filen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open the file"
+          }
+        }
+      }
+    },
+    "Kväll": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening"
+          }
+        }
+      }
+    },
+    "Kvällspass": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening session"
+          }
+        }
+      }
+    },
+    "Kvällspass i %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening session at %@"
+          }
+        }
+      }
+    },
+    "Lera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mud"
+          }
+        }
+      }
+    },
+    "Lycka till! Här är en kort genomgång av funktionerna.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good luck! Here is a short tour of the features."
+          }
+        }
+      }
+    },
+    "Lägg till": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "Lägg till bana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add track"
+          }
+        }
+      }
+    },
+    "Lägg till bild": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photo"
+          }
+        }
+      }
+    },
+    "Lägg till åkare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add rider"
+          }
+        }
+      }
+    },
+    "Läser av plats, väder och bild…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading location, weather and photo…"
+          }
+        }
+      }
+    },
+    "M%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S%lld"
+          }
+        }
+      }
+    },
+    "MX TRAINING · TRÄNINGSRESULTAT": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MX TRAINING · SESSION RESULTS"
+          }
+        }
+      }
+    },
+    "MX Training": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MX Training"
+          }
+        }
+      }
+    },
+    "MX Training är appen för dig som vill utveckla din körning. Att köra mot klockan med kompisarna gör träningen roligare – pusha varandra och hitta var tiderna kan plockas ner.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MX Training is the app for anyone who wants to develop their riding. Racing the clock with your friends makes training more fun – push each other and find where the times can come down."
+          }
+        }
+      }
+    },
+    "Mellantid": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split"
+          }
+        }
+      }
+    },
+    "Mellantid för %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split for %@"
+          }
+        }
+      }
+    },
+    "Mellantider": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Splits"
+          }
+        }
+      }
+    },
+    "Mer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "Namn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "Nionde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninth"
+          }
+        }
+      }
+    },
+    "Nummerlapp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number plate"
+          }
+        }
+      }
+    },
+    "Ny bana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New track"
+          }
+        }
+      }
+    },
+    "Ny träning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New session"
+          }
+        }
+      }
+    },
+    "Ny åkare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New rider"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "PDF-filen kunde inte skapas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The PDF file couldn't be created."
+          }
+        }
+      }
+    },
+    "Passet körs på kvällen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The session is in the evening."
+          }
+        }
+      }
+    },
+    "Plats": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place"
+          }
+        }
+      }
+    },
+    "Plats och förhållanden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place and conditions"
+          }
+        }
+      }
+    },
+    "Positionen kunde inte läsas av. Välj förhållanden själv.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The location couldn't be read. Choose the conditions yourself."
+          }
+        }
+      }
+    },
+    "Pågående träning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session in progress"
+          }
+        }
+      }
+    },
+    "Radera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Radera hela träningen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the whole session?"
+          }
+        }
+      }
+    },
+    "Radera träningen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete session"
+          }
+        }
+      }
+    },
+    "Redigera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "Regn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain"
+          }
+        }
+      }
+    },
+    "Rekord på %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records on %@"
+          }
+        }
+      }
+    },
+    "Resultat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Results"
+          }
+        }
+      }
+    },
+    "Rötter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roots"
+          }
+        }
+      }
+    },
+    "START": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "START"
+          }
+        }
+      }
+    },
+    "STOPP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "STOP"
+          }
+        }
+      }
+    },
+    "Sand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sand"
+          }
+        }
+      }
+    },
+    "Sektorer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sectors"
+          }
+        }
+      }
+    },
+    "Serie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Series"
+          }
+        }
+      }
+    },
+    "Sida %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %lld"
+          }
+        }
+      }
+    },
+    "Sjunde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seventh"
+          }
+        }
+      }
+    },
+    "Sjätte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sixth"
+          }
+        }
+      }
+    },
+    "Skapa titel automatiskt igen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create title automatically again"
+          }
+        }
+      }
+    },
+    "Skapad med MX Training · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created with MX Training · %@"
+          }
+        }
+      }
+    },
+    "Skicka resultatet som PDF till gruppchatten, eller dela tiderna med kompisar som har MX Training så hamnar de i deras app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send the results as a PDF to the group chat, or share the times with friends who have MX Training so they end up in their app."
+          }
+        }
+      }
+    },
+    "Skog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forest"
+          }
+        }
+      }
+    },
+    "Skriv ny beskrivning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write new description"
+          }
+        }
+      }
+    },
+    "Skrivs automatiskt när träningen avslutas, med hjälp av Apple Intelligence, utifrån platsen, tidigare pass, banrekord och dagens tider.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Written automatically with Apple Intelligence when the session ends, based on the place, earlier sessions, track records and today's times."
+          }
+        }
+      }
+    },
+    "Skrivs automatiskt när träningen avslutas, utifrån platsen, tidigare pass, banrekord och dagens tider.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Written automatically when the session ends, based on the place, earlier sessions, track records and today's times."
+          }
+        }
+      }
+    },
+    "Snitt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average"
+          }
+        }
+      }
+    },
+    "Snö": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snow"
+          }
+        }
+      }
+    },
+    "Spara i mina träningar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to my sessions"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Starta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Sten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rocks"
+          }
+        }
+      }
+    },
+    "Styre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handlebar"
+          }
+        }
+      }
+    },
+    "Stäng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Stövel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boot"
+          }
+        }
+      }
+    },
+    "T.ex. stenparti efter bron, rötter i nedförsbacken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E.g. rock section after the bridge, roots on the downhill"
+          }
+        }
+      }
+    },
+    "Ta bild": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take photo"
+          }
+        }
+      }
+    },
+    "Ta bort": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Ta bort bild": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove photo"
+          }
+        }
+      }
+    },
+    "Ta om bilden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retake photo"
+          }
+        }
+      }
+    },
+    "Ta tid": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time riders"
+          }
+        }
+      }
+    },
+    "Tid": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "Tider jämförs mellan träningar via namnen, så stava likadant varje gång. Svep åt vänster på en tid för att markera den som DNF eller ta bort den.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Times are compared between sessions by name, so spell names the same way every time. Swipe left on a time to mark it as DNF or delete it."
+          }
+        }
+      }
+    },
+    "Tider – %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Times – %@"
+          }
+        }
+      }
+    },
+    "Tidigare träningar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous sessions"
+          }
+        }
+      }
+    },
+    "Tionde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tenth"
+          }
+        }
+      }
+    },
+    "Titel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        }
+      }
+    },
+    "Tolfte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twelfth"
+          }
+        }
+      }
+    },
+    "Tonade ikoner används redan av någon annan i träningen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimmed icons are already used by someone else in the session."
+          }
+        }
+      }
+    },
+    "Torrt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dry"
+          }
+        }
+      }
+    },
+    "Tredje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Third"
+          }
+        }
+      }
+    },
+    "Tryck Mellantid under varvet och se direkt om åkaren ligger före eller efter sitt bästa varv.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Split during the lap and see right away whether the rider is ahead of or behind their best lap."
+          }
+        }
+      }
+    },
+    "Tryck på kameran för att fota banan. Använd samma namn på banor och åkare som förra gången så kan tiderna jämföras. Du kan lägga till fler under träningen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the camera to take a photo of the track. Use the same names for tracks and riders as last time so the times can be compared. You can add more during the session."
+          }
+        }
+      }
+    },
+    "Tryck på åkarens kort för START och igen för STOPP. Flera kan vara ute samtidigt och klockan fortsätter gå även om appen stängs.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the rider's card for START and again for STOP. Several riders can be out at once and the clock keeps running even if the app is closed."
+          }
+        }
+      }
+    },
+    "Träning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session"
+          }
+        }
+      }
+    },
+    "Träningar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions"
+          }
+        }
+      }
+    },
+    "Träningen finns inte längre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The session no longer exists"
+          }
+        }
+      }
+    },
+    "Träningen hamnar bland dina tidigare träningar och kan jämföras med dina egna tider.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The session is added to your previous sessions and can be compared with your own times."
+          }
+        }
+      }
+    },
+    "Träningen sparas, får en beskrivning och kan jämföras med senare träningar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The session is saved, gets a description and can be compared with later sessions."
+          }
+        }
+      }
+    },
+    "Träningen är delad från en nyare version av MX Training. Uppdatera appen och försök igen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The session was shared from a newer version of MX Training. Update the app and try again."
+          }
+        }
+      }
+    },
+    "Tändstift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spark plug"
+          }
+        }
+      }
+    },
+    "Uppdatera träningen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update session"
+          }
+        }
+      }
+    },
+    "Ute på %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out on %@"
+          }
+        }
+      }
+    },
+    "Utveckling": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress"
+          }
+        }
+      }
+    },
+    "V%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L%lld"
+          }
+        }
+      }
+    },
+    "Varje åkare får en egen MX-ikon. Banorna kan fotas och beskrivas, och känns igen nästa gång ni kör på samma plats.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every rider gets their own MX icon. Tracks can be photographed and described, and are recognised the next time you ride at the same place."
+          }
+        }
+      }
+    },
+    "Varv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laps"
+          }
+        }
+      }
+    },
+    "Varv %lld pågår": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lap %lld in progress"
+          }
+        }
+      }
+    },
+    "Varvtider, bästa och snitt, jämförelse mot förra gången, sektortider och idealvarv – summan av åkarens bästa sektorer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lap times, best and average, comparison with last time, sector times and ideal lap – the sum of the rider's best sectors."
+          }
+        }
+      }
+    },
+    "Vatten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water"
+          }
+        }
+      }
+    },
+    "Visa %@ i helskärm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show %@ full screen"
+          }
+        }
+      }
+    },
+    "Visa alla åkare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show all riders"
+          }
+        }
+      }
+    },
+    "Visa bild": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show photo"
+          }
+        }
+      }
+    },
+    "Visa tider": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show times"
+          }
+        }
+      }
+    },
+    "Väder idag: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather today: %@."
+          }
+        }
+      }
+    },
+    "Väderdata: Open-Meteo.com": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather data: Open-Meteo.com"
+          }
+        }
+      }
+    },
+    "Välj bild": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose photo"
+          }
+        }
+      }
+    },
+    "Välkommen till MX Training": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome to MX Training"
+          }
+        }
+      }
+    },
+    "blött efter %@ mm nederbörd senaste dygnet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wet after %@ mm of rain in the last 24 hours"
+          }
+        }
+      }
+    },
+    "bäst %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "best %@"
+          }
+        }
+      }
+    },
+    "för %lld dagar sedan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days ago"
+          }
+        }
+      }
+    },
+    "för %lld månader sedan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld months ago"
+          }
+        }
+      }
+    },
+    "för %lld veckor sedan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld weeks ago"
+          }
+        }
+      }
+    },
+    "igår": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yesterday"
+          }
+        }
+      }
+    },
+    "platsen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this place"
+          }
+        }
+      }
+    },
+    "rider.single": {
+      "comment": "En åkare – kolumnrubrik/väljare",
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åkare"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rider"
+          }
+        }
+      }
+    },
+    "snitt %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "avg %@"
+          }
+        }
+      }
+    },
+    "tidigare idag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "earlier today"
+          }
+        }
+      }
+    },
+    "varv %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lap %lld"
+          }
+        }
+      }
+    },
+    "Åkare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riders"
+          }
+        }
+      }
+    },
+    "Åkare (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riders (%lld)"
+          }
+        }
+      }
+    },
+    "Åkare och banor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riders and tracks"
+          }
+        }
+      }
+    },
+    "Ångra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "Åttonde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eighth"
+          }
+        }
+      }
+    },
+    "Öppen mark": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open ground"
+          }
+        }
+      }
+    },
+    "Översikt – bästa tid per bana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview – best time per track"
+          }
+        }
+      }
+    },
+    "öppet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open ground"
+          }
+        }
+      }
+    },
+    "Δ förra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δ prev"
+          }
+        }
+      }
+    },
+    "–": {
+      "shouldTranslate": false
+    }
+  },
+  "version": "1.0"
+}
