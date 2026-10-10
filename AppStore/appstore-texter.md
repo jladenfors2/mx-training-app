@@ -14,8 +14,8 @@ Kopiera in fälten under *App Information* och *Version* i App Store Connect. Te
 | Pris | Gratis |
 | Åldersgräns | 4+ (svara "Nej/None" på alla frågor i frågeformuläret) |
 | Copyright | © 2026 [ditt namn] |
-| Integritetspolicy-URL | [adress där du lägger upp integritetspolicy.html] |
-| Support-URL | [samma adress, eller en egen supportsida] |
+| Integritetspolicy-URL | https://jladenfors2.github.io/mx-training/ |
+| Support-URL | https://jladenfors2.github.io/mx-training/ |
 
 ---
 
@@ -153,7 +153,7 @@ Kontaktuppgifter till granskaren (namn, telefon, e-post) fyller du i själv i sa
 
 ## Skärmbilder
 
-Färdiga i `skarmbilder/sv/` och `skarmbilder/en/`, 1320 × 2868 px (iPhone 6,9" – den storlek Apple kräver; mindre iPhone-storlekar skalas automatiskt). Ladda upp i den här ordningen:
+Två storlekar finns. Apple kräver nu storleken **6,3" (iPhone med Dynamic Island, medium)**, 1206 × 2622 px, som ligger i `skarmbilder/sv-6.3/` och `skarmbilder/en-6.3/`. Storleken 6,9" (1320 × 2868 px) ligger i `skarmbilder/sv/` och `skarmbilder/en/`. Ladda upp i den här ordningen:
 
 1. `01-tidtagning.png` – flera åkare ute samtidigt, mellantid med jämförelse
 2. `02-en-akare.png` – helskärm med stora knappar
