@@ -1,10 +1,10 @@
 import SwiftUI
 import UIKit
 
-/// Skapar en PDF med resultatet för en träning – för att dela i en chatt eller skriva ut.
+/// Creates a PDF with the results of a session – for sharing in a chat or printing.
 @MainActor
 enum PDFReport {
-    static let pageSize = CGSize(width: 595, height: 842) // A4 i punkter
+    static let pageSize = CGSize(width: 595, height: 842) // A4 in points
     static let margin: CGFloat = 36
     static let blockSpacing: CGFloat = 22
     static let titleSpacing: CGFloat = 8
@@ -16,10 +16,10 @@ enum PDFReport {
     enum ExportError: LocalizedError {
         case couldNotCreateContext
 
-        var errorDescription: String? { String(localized: "PDF-filen kunde inte skapas.") }
+        var errorDescription: String? { String(localized: "The PDF file couldn't be created.") }
     }
 
-    /// Skriver PDF:en till en temporär fil och returnerar adressen.
+    /// Writes the PDF to a temporary file and returns its URL.
     static func write(session: TrainingSession, store: Store) throws -> URL {
         let url = FileManager.default.temporaryDirectory.appending(path: session.exportFileName(extension: "pdf"))
         try data(session: session, store: store).write(to: url, options: .atomic)
@@ -31,13 +31,13 @@ enum PDFReport {
 
         var blocks = [Block(ReportHeader(session: session, photo: photo))]
         if session.tracks.count > 1 {
-            blocks.append(Block(SectionTitle(text: String(localized: "Översikt – bästa tid per bana")), keepWithNext: true))
+            blocks.append(Block(SectionTitle(text: String(localized: "Overview – best time per track")), keepWithNext: true))
             blocks.append(Block(OverviewTable(session: session).fixedSize()))
         }
         for track in session.tracks {
             let trackPhoto = track.photoFileName.flatMap(PhotoStorage.load).map(compressedForPDF)
             blocks.append(Block(SectionTitle(text: track.name, subtitle: track.trimmedNotes, photo: trackPhoto), keepWithNext: true))
-            // Tabellens naturliga bredd – krymps nedan om den inte får plats.
+            // The table's natural width – shrunk below if it doesn't fit.
             blocks.append(Block(TrackTable(session: session, track: track).fixedSize()))
             if session.sectorCount(track: track.id) != nil {
                 blocks.append(Block(SectorTable(session: session, track: track).fixedSize()))
@@ -45,7 +45,7 @@ enum PDFReport {
         }
         blocks.append(Block(ResultsFootnote().frame(width: contentWidth, alignment: .leading)))
 
-        // Mät alla block först så att en rubrik aldrig hamnar ensam längst ner på en sida.
+        // Measure all blocks first so a heading never ends up alone at the bottom of a page.
         let sizes = blocks.map { measure($0.view, store: store) }
         let scales = sizes.map { min(1, contentWidth / $0.width, (contentBottom - margin) / $0.height) }
         let heights = zip(sizes, scales).map { $0.height * $1 }
@@ -61,7 +61,7 @@ enum PDFReport {
         else { throw ExportError.couldNotCreateContext }
 
         var page = 0
-        var y: CGFloat = 0 // avstånd från sidans överkant
+        var y: CGFloat = 0 // distance from the top of the page
 
         func newPage() {
             if page > 0 { finishPage() }
@@ -84,7 +84,7 @@ enum PDFReport {
             if page == 0 || y + needed > contentBottom {
                 newPage()
             }
-            // Krymp block som är bredare än sidan (många varv) eller högre än en hel sida.
+            // Shrink blocks that are wider than the page (many laps) or taller than a whole page.
             let scale = scales[index]
             let height = heights[index]
             renderer(for: block.view, store: store).render { _, render in
@@ -101,8 +101,8 @@ enum PDFReport {
         return output as Data
     }
 
-    /// Bilden behöver inte vara skarpare än sidan. Den kodas som JPEG igen eftersom
-    /// en JPEG-baserad bild bäddas in komprimerad i PDF:en, men en omritad bild gör det inte.
+    /// The photo doesn't need to be sharper than the page. It is re-encoded as JPEG because
+    /// a JPEG-backed image is embedded compressed in the PDF, but a redrawn image is not.
     private static func compressedForPDF(_ image: UIImage) -> UIImage {
         let maxDimension = 2 * contentWidth
         guard max(image.size.width, image.size.height) > maxDimension,
@@ -148,7 +148,7 @@ enum PDFReport {
     }
 }
 
-// MARK: - Innehåll
+// MARK: - Content
 
 private struct ReportHeader: View {
     let session: TrainingSession
@@ -159,7 +159,7 @@ private struct ReportHeader: View {
             HStack(spacing: 6) {
                 Image(systemName: "stopwatch.fill")
                     .foregroundStyle(Color.brand)
-                Text("MX TRAINING · TRÄNINGSRESULTAT")
+                Text("MX TRAINING · SESSION RESULTS")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
@@ -171,7 +171,7 @@ private struct ReportHeader: View {
                 Text(session.date.formatted(date: .complete, time: .shortened))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text("\(session.riders.count) åkare · \(session.tracks.count) banor · \(session.completedRunCount) varv")
+                Text("\(session.riders.count) riders · \(session.tracks.count) tracks · \(session.completedRunCount) laps")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -189,7 +189,7 @@ private struct ReportHeader: View {
             let fastest = session.fastestPerTrack
             if !fastest.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Dagens snabbaste")
+                    Text("Today's fastest")
                         .font(.headline)
                     ForEach(fastest, id: \.track.id) { entry in
                         HStack(spacing: 6) {
@@ -249,10 +249,10 @@ private struct ReportFooter: View {
 
     var body: some View {
         HStack {
-            Text("Skapad med MX Training · \(title)")
+            Text("Created with MX Training · \(title)")
                 .lineLimit(1)
             Spacer()
-            Text("Sida \(page)")
+            Text("Page \(page)")
         }
         .font(.caption2)
         .foregroundStyle(.secondary)

@@ -11,9 +11,9 @@ struct SiteAnalysis {
     var conditions: Set<Condition>
 }
 
-/// Läser av platsen: position → ortnamn och väder, bild → terräng och ljus.
-/// Varje del är frivillig – saknas nät, position eller bild blir resultatet bara mindre detaljerat.
-private let logger = Logger(subsystem: "se.ladenfors.mxtraining", category: "analys")
+/// Reads the place: location → place name and weather, photo → terrain and light.
+/// Every part is optional – without network, location or photo the result is just less detailed.
+private let logger = Logger(subsystem: "se.ladenfors.mxtraining", category: "analysis")
 
 enum SiteAnalyzer {
     @MainActor
@@ -27,7 +27,7 @@ enum SiteAnalyzer {
         let currentWeather = await weather
         let topLabels = labels.sorted { $0.value > $1.value }.prefix(10)
             .map { "\($0.key)=\(String(format: "%.2f", $0.value))" }.joined(separator: " ")
-        logger.info("Bild: \(topLabels, privacy: .public) ljushet=\(brightness ?? -1, privacy: .public)")
+        logger.info("Photo: \(topLabels, privacy: .public) brightness=\(brightness ?? -1, privacy: .public)")
         return SiteAnalysis(
             placeName: await place,
             latitude: location?.coordinate.latitude,
@@ -42,7 +42,7 @@ enum SiteAnalyzer {
         )
     }
 
-    // MARK: - Bild
+    // MARK: - Photo
 
     static func classify(_ image: UIImage?) async -> (labels: [String: Float], brightness: Double?) {
         guard let cgImage = image?.cgImage else { return ([:], nil) }
@@ -55,7 +55,7 @@ enum SiteAnalyzer {
                     labels[observation.identifier] = observation.confidence
                 }
             } catch {
-                logger.error("Bildanalys misslyckades: \(error, privacy: .public)")
+                logger.error("Photo analysis failed: \(error, privacy: .public)")
             }
             return (labels, averageBrightness(cgImage))
         }.value
@@ -82,7 +82,7 @@ enum SiteAnalyzer {
         return total / Double(side * side) / 255
     }
 
-    // MARK: - Plats och väder
+    // MARK: - Place and weather
 
     static func placeName(for location: CLLocation?) async -> String? {
         guard let location else { return nil }
@@ -92,7 +92,7 @@ enum SiteAnalyzer {
         return placemark?.subLocality ?? placemark?.locality ?? placemark?.name
     }
 
-    /// Väder från Open-Meteo (gratis, ingen nyckel). Positionen avrundas till ca 1 km.
+    /// Weather from Open-Meteo (free, no key). The location is rounded to about 1 km.
     static func fetchWeather(for location: CLLocation?) async -> WeatherInfo? {
         guard let coordinate = location?.coordinate else { return nil }
         var components = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
@@ -120,7 +120,7 @@ enum SiteAnalyzer {
                 isDay: response.current.isDay == 1
             )
         } catch {
-            print("Kunde inte hämta väder: \(error)")
+            print("Couldn't fetch the weather: \(error)")
             return nil
         }
     }
@@ -149,7 +149,7 @@ enum SiteAnalyzer {
     }
 }
 
-/// Hämtar en position en gång (frågar om tillstånd vid behov).
+/// Fetches a location once (asks for permission if needed).
 @MainActor
 final class LocationProvider: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()

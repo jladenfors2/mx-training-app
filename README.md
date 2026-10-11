@@ -1,39 +1,43 @@
 # MX Training
 
-Tidtagningsapp för iPhone för motocross- och enduroträning. Den är gratis, saknar reklam och är till för att stödja tävlande.
+A lap timer for iPhone for motocross and enduro practice. It is free, has no ads and is made to support riders.
 
-## Funktioner
+## Features
 
-- **Tidtagning** för flera åkare samtidigt: START/STOPP, mellantider med jämförelse live mot bästa varvet, DNF och ångra. Det finns också ett helskärmsläge där du sveper mellan åkarna.
-- **Plats och förhållanden:** du fotar platsen, och appen läser av position och väder (Open-Meteo) och tolkar bilden med Vision. Därifrån föreslås förhållanden och en titel.
-- **Banor** med bild och beskrivning. Banorna känns igen nästa gång ni tränar på samma plats.
-- **Resultat:** varvtider, bästa och snitt, jämförelse mot förra gången, sektortider och idealvarv.
-- **Beskrivning av passet** skrivs automatiskt när träningen avslutas, med Apple Intelligence när det finns och annars med en inbyggd mall.
-- **Dela** som PDF, som CSV eller som en `.mxtraining`-fil som andra med appen kan öppna.
-- **MX-ikoner** för åkarna, rörlig bakgrund och språkstöd för svenska och engelska.
+- **Timing** for several riders at once: START/STOP, split times with a live comparison against the best lap, DNF and undo. There is also a full-screen mode where you swipe between riders.
+- **Place and conditions:** you take a photo of the place, and the app reads the location and the weather (Open-Meteo) and interprets the photo with Vision. From that it suggests conditions and a title.
+- **Tracks** with a photo and a description. Tracks are recognised the next time you ride at the same place.
+- **Results:** lap times, best and average, comparison with last time, sector times and ideal lap.
+- **Session description** written automatically when the session ends, with Apple Intelligence where available and a built-in template otherwise.
+- **Sharing** as a PDF, as a CSV or as an `.mxtraining` file that others with the app can open.
+- **MX icons** for the riders, a moving background, and Swedish and English localization.
 
-All data sparas lokalt på telefonen, och det finns inget konto.
+All data is stored locally on the phone, and there is no account.
 
-## Bygga
+## Building
 
-- Xcode 26 eller senare. Appen kräver iOS 17 och fungerar bara på iPhone.
-- Öppna `MXTraining.xcodeproj` och kör schemat **MXTraining**.
+- Xcode 26 or later. The app requires iOS 17 and runs on iPhone only.
+- Open `MXTraining.xcodeproj` and run the **MXTraining** scheme.
 
-## Struktur
+## Localization
 
-| Sökväg | Innehåll |
+The source language is English. Swedish is a translation in the String Catalogs (`Localizable.xcstrings` and `InfoPlist.xcstrings`). Devices set to any language other than Swedish get English.
+
+## Structure
+
+| Path | Contents |
 |---|---|
-| `MXTraining/` | Källkod i SwiftUI, assets, bakgrundsfilmer, översättningar (`*.xcstrings`) och `PrivacyInfo.xcprivacy` |
-| `MXTraining/Views/` | Skärmarna |
-| `MXTraining-Info.plist` | Filtyp för delade pass (`.mxtraining`) |
-| `AppStore/` | App Store-texter, integritetspolicy, checklista och skärmbilder (sv/en) |
+| `MXTraining/` | SwiftUI source, assets, background videos, translations (`*.xcstrings`) and `PrivacyInfo.xcprivacy` |
+| `MXTraining/Views/` | The screens |
+| `MXTraining-Info.plist` | File type for shared sessions (`.mxtraining`) |
+| `AppStore/` | App Store metadata, privacy policy, checklist, App Review reply, screenshots and header images (sv/en) |
 
-## Skärmbildsläge (endast Debug)
+## Screenshot mode (Debug only)
 
-Startargument som öppnar en viss vy direkt, för att kunna ta skärmbilder:
+Launch arguments that open a specific view directly, for taking screenshots:
 
 - `-demoRoute results|compare`
 - `-demoTrack <index>`
-- `-demoFocus <åkare>`
+- `-demoFocus <rider>`
 
-Väderdata: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
+Weather data: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).

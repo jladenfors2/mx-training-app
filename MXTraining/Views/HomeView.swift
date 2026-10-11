@@ -39,16 +39,16 @@ struct HomeView: View {
                         Button {
                             showSetup = true
                         } label: {
-                            Label("Ny träning", systemImage: "stopwatch.fill")
+                            Label("New session", systemImage: "stopwatch.fill")
                                 .font(.title3.weight(.semibold))
                                 .padding(.vertical, 8)
                         }
                     }
                 }
 
-                Section("Tidigare träningar") {
+                Section("Previous sessions") {
                     if store.finishedSessions.isEmpty {
-                        Text("Avslutade träningar sparas här så att du kan jämföra dem senare.")
+                        Text("Finished sessions are saved here so you can compare them later.")
                             .foregroundStyle(.secondary)
                     }
                     ForEach(store.finishedSessions) { session in
@@ -67,11 +67,11 @@ struct HomeView: View {
             .navigationTitle("MX Training")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Hjälp", systemImage: "questionmark.circle") { showWelcome = true }
+                    Button("Help", systemImage: "questionmark.circle") { showWelcome = true }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink(value: Route.compare) {
-                        Label("Jämför", systemImage: "chart.xyaxis.line")
+                        Label("Compare", systemImage: "chart.xyaxis.line")
                     }
                     .disabled(store.sessions.isEmpty)
                 }
@@ -113,7 +113,7 @@ struct HomeView: View {
             guard !didAutoOpen else { return }
             didAutoOpen = true
             #if DEBUG
-            // Skärmbildsläge: -demoRoute results|compare
+            // Screenshot mode: -demoRoute results|compare
             switch UserDefaults.standard.string(forKey: "demoRoute") {
             case "results": if let latest = store.finishedSessions.first { path = [.results(latest.id)]; return }
             case "compare": path = [.compare]; return
@@ -123,7 +123,7 @@ struct HomeView: View {
             if !hasSeenWelcome {
                 showWelcome = true
             } else if let active = store.activeSession {
-                // Om appen stängdes mitt i en träning – öppna tidtagningen direkt igen.
+                // If the app was closed in the middle of a session – reopen timing right away.
                 timing = SessionRef(id: active.id)
             }
         }
@@ -135,7 +135,7 @@ struct HomeView: View {
                 path = [.results(id)]
             }
         }
-        .alert("Kunde inte öppna filen", isPresented: Binding(get: { importError != nil }, set: { if !$0 { importError = nil } })) {
+        .alert("Couldn't open the file", isPresented: Binding(get: { importError != nil }, set: { if !$0 { importError = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(importError ?? "")
@@ -144,7 +144,7 @@ struct HomeView: View {
             do {
                 let session = try SessionSharing.read(url)
                 if timing != nil {
-                    // Stäng tidtagningen först (klockorna fortsätter gå) och visa sedan importen.
+                    // Close timing first (the clocks keep running) and then show the import.
                     pendingImport = session
                     timing = nil
                 } else {
@@ -169,7 +169,7 @@ private struct ActiveSessionRow: View {
                 .frame(width: 52, height: 52)
                 .background(Circle().fill(Color.brand))
             VStack(alignment: .leading, spacing: 2) {
-                Text("Pågående träning")
+                Text("Session in progress")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.brand)
                 Text(session.title)
@@ -187,8 +187,8 @@ private struct ActiveSessionRow: View {
     }
 
     private var subtitle: String {
-        var parts = [String(localized: "\(session.riders.count) åkare"), String(localized: "\(session.completedRunCount) varv")]
-        if session.runningCount > 0 { parts.append(String(localized: "\(session.runningCount) ute nu")) }
+        var parts = [String(localized: "\(session.riders.count) riders"), String(localized: "\(session.completedRunCount) laps")]
+        if session.runningCount > 0 { parts.append(String(localized: "\(session.runningCount) out now")) }
         return parts.joined(separator: " · ")
     }
 }
@@ -214,7 +214,7 @@ struct SessionRow: View {
             Text(session.date.formatted(date: .complete, time: .shortened))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-            Text("\(session.riders.count) åkare · \(session.tracks.count) banor · \(session.completedRunCount) varv")
+            Text("\(session.riders.count) riders · \(session.tracks.count) tracks · \(session.completedRunCount) laps")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             if !session.conditions.isEmpty {

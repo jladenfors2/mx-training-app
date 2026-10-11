@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension RiderIcon {
-    /// Färg på brickan – från appens palett.
+    /// Badge colour – from the app's palette.
     var color: Color {
         switch self {
         case .tire, .chain, .boot: Color.brand
@@ -16,7 +16,7 @@ extension RiderIcon {
     var shape: RiderIconShape { RiderIconShape(icon: self) }
 }
 
-/// Rund bricka med åkarens ikon.
+/// Round badge with the rider's icon.
 struct RiderBadge: View {
     let icon: RiderIcon
     var size: CGFloat = 26
@@ -33,7 +33,7 @@ struct RiderBadge: View {
     }
 }
 
-/// Namn med ikon framför.
+/// Name with an icon in front.
 struct RiderName: View {
     let rider: Rider
     var badgeSize: CGFloat = 22
@@ -238,11 +238,11 @@ struct RiderIconShape: Shape {
     }
 }
 
-/// Rutnät med alla ikoner – tryck för att välja.
+/// Grid with all icons – tap to choose.
 struct RiderIconPicker: View {
     let riderName: String
     let selection: RiderIcon
-    /// Ikoner som andra åkare i träningen redan har.
+    /// Icons that other riders in the session already have.
     var taken: Set<RiderIcon> = []
     let onSelect: (RiderIcon) -> Void
 
@@ -278,18 +278,18 @@ struct RiderIconPicker: View {
                 }
                 .padding()
                 if !taken.isEmpty {
-                    Text("Tonade ikoner används redan av någon annan i träningen.")
+                    Text("Dimmed icons are already used by someone else in the session.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .padding(.horizontal)
                 }
             }
             .background { MediaBackground() }
-            .navigationTitle("Ikon för \(riderName)")
+            .navigationTitle("Icon for \(riderName)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Avbryt") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
             }
         }

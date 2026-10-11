@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Visas första gången appen öppnas – och via ?-knappen på startsidan.
+/// Shown the first time the app is opened – and via the ? button on the home screen.
 struct WelcomeView: View {
     @Environment(\.dismiss) private var dismiss
 
@@ -13,22 +13,22 @@ struct WelcomeView: View {
     }
 
     private let features: [Feature] = [
-        Feature(symbol: "camera.viewfinder", riderIcon: nil, title: String(localized: "Fota platsen"),
-                text: String(localized: "Börja med en bild. Appen läser av position, väder och bild och föreslår förhållanden – blött, lera, skog, sand – och en titel för dagens träning.")),
-        Feature(symbol: nil, riderIcon: .helmet, title: String(localized: "Åkare och banor"),
-                text: String(localized: "Varje åkare får en egen MX-ikon. Banorna kan fotas och beskrivas, och känns igen nästa gång ni kör på samma plats.")),
-        Feature(symbol: "stopwatch", riderIcon: nil, title: String(localized: "Ta tid"),
-                text: String(localized: "Tryck på åkarens kort för START och igen för STOPP. Flera kan vara ute samtidigt och klockan fortsätter gå även om appen stängs.")),
-        Feature(symbol: "flag.fill", riderIcon: nil, title: String(localized: "Mellantider"),
-                text: String(localized: "Tryck Mellantid under varvet och se direkt om åkaren ligger före eller efter sitt bästa varv.")),
-        Feature(symbol: "xmark.octagon", riderIcon: nil, title: String(localized: "DNF och ångra"),
-                text: String(localized: "DNF när någon bryter, ✕ om tiden blev fel och ångra-pilen om du råkade trycka fel.")),
-        Feature(symbol: "tablecells", riderIcon: nil, title: String(localized: "Resultat"),
-                text: String(localized: "Varvtider, bästa och snitt, jämförelse mot förra gången, sektortider och idealvarv – summan av åkarens bästa sektorer.")),
-        Feature(symbol: "square.and.arrow.up", riderIcon: nil, title: String(localized: "Dela"),
-                text: String(localized: "Skicka resultatet som PDF till gruppchatten, eller dela tiderna med kompisar som har MX Training så hamnar de i deras app.")),
-        Feature(symbol: "chart.xyaxis.line", riderIcon: nil, title: String(localized: "Jämför över tid"),
-                text: String(localized: "Följ utvecklingen per åkare och bana med graf och rekordlista.")),
+        Feature(symbol: "camera.viewfinder", riderIcon: nil, title: String(localized: "Photograph the place"),
+                text: String(localized: "Start with a photo. The app reads your location, the weather and the photo and suggests conditions – wet, mud, forest, sand – and a title for today's session.")),
+        Feature(symbol: nil, riderIcon: .helmet, title: String(localized: "Riders and tracks"),
+                text: String(localized: "Every rider gets their own MX icon. Tracks can be photographed and described, and are recognised the next time you ride at the same place.")),
+        Feature(symbol: "stopwatch", riderIcon: nil, title: String(localized: "Time riders"),
+                text: String(localized: "Tap the rider's card for START and again for STOP. Several riders can be out at once and the clock keeps running even if the app is closed.")),
+        Feature(symbol: "flag.fill", riderIcon: nil, title: String(localized: "Splits"),
+                text: String(localized: "Tap Split during the lap and see right away whether the rider is ahead of or behind their best lap.")),
+        Feature(symbol: "xmark.octagon", riderIcon: nil, title: String(localized: "DNF and undo"),
+                text: String(localized: "DNF when someone doesn't finish, ✕ if the time went wrong and the undo arrow if you tapped by mistake.")),
+        Feature(symbol: "tablecells", riderIcon: nil, title: String(localized: "Results"),
+                text: String(localized: "Lap times, best and average, comparison with last time, sector times and ideal lap – the sum of the rider's best sectors.")),
+        Feature(symbol: "square.and.arrow.up", riderIcon: nil, title: String(localized: "Share"),
+                text: String(localized: "Send the results as a PDF to the group chat, or share the times with friends who have MX Training so they end up in their app.")),
+        Feature(symbol: "chart.xyaxis.line", riderIcon: nil, title: String(localized: "Compare over time"),
+                text: String(localized: "Follow progress per rider and track with a chart and a record list.")),
     ]
 
     var body: some View {
@@ -40,12 +40,12 @@ struct WelcomeView: View {
                         .foregroundStyle(.white)
                         .frame(width: 68, height: 68)
                         .background(Circle().fill(Color.brand))
-                    Text("Välkommen till MX Training")
+                    Text("Welcome to MX Training")
                         .font(.largeTitle.bold())
-                    Text("MX Training är appen för dig som vill utveckla din körning. Att köra mot klockan med kompisarna gör träningen roligare – pusha varandra och hitta var tiderna kan plockas ner.")
+                    Text("MX Training is the app for anyone who wants to develop their riding. Racing the clock with your friends makes training more fun – push each other and find where the times can come down.")
                         .font(.title3)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("Lycka till! Här är en kort genomgång av funktionerna.")
+                    Text("Good luck! Here is a short tour of the features.")
                         .font(.body)
                         .foregroundStyle(Theme.sand)
                 }
@@ -83,7 +83,7 @@ struct WelcomeView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Text("Kom igång")
+                    Text("Get started")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)

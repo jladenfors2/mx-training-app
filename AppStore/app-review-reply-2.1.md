@@ -1,6 +1,6 @@
-# Svar till App Review – Guideline 2.1 (Information Needed)
+# Reply to App Review – Guideline 2.1 (Information Needed)
 
-Klistra in texten nedan som svar under *App Review → Reply to App Review* och bifoga skärminspelningen. Samma text (utan rad 1 om bilagan) läggs också i fältet **Notes** under *App Review Information*.
+Paste the text below as the reply under *App Review → Reply to App Review* and attach the screen recording. The same text (without item 1 about the attachment) also goes into the **Notes** field under *App Review Information*. Sent on 11 October 2026.
 
 ---
 

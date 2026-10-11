@@ -19,14 +19,14 @@ struct ResultsView: View {
                         Text(session.date.formatted(date: .complete, time: .shortened))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
-                        Text("\(session.riders.count) åkare · \(session.tracks.count) banor · \(session.completedRunCount) varv")
+                        Text("\(session.riders.count) riders · \(session.tracks.count) tracks · \(session.completedRunCount) laps")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
 
                     if session.tracks.count > 1 {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Översikt – bästa tid per bana")
+                            Text("Overview – best time per track")
                                 .font(.title3.bold())
                             OverviewTable(session: session)
                         }
@@ -60,7 +60,7 @@ struct ResultsView: View {
                     } label: {
                         HStack {
                             Image(systemName: "doc.richtext")
-                            Text("Dela resultat som PDF")
+                            Text("Share results as PDF")
                         }
                         .font(.headline)
                         .frame(maxWidth: .infinity)
@@ -74,7 +74,7 @@ struct ResultsView: View {
                     } label: {
                         HStack {
                             Image(systemName: "person.2.fill")
-                            Text("Dela tider med kompisar")
+                            Text("Share times with friends")
                         }
                         .font(.headline)
                         .frame(maxWidth: .infinity)
@@ -89,7 +89,7 @@ struct ResultsView: View {
                 ActivityView(items: file.text.map { [$0, file.url] } ?? [file.url])
                     .presentationDetents([.medium, .large])
             }
-            .alert("Kunde inte skapa PDF", isPresented: Binding(get: { exportError != nil }, set: { if !$0 { exportError = nil } })) {
+            .alert("Couldn't create PDF", isPresented: Binding(get: { exportError != nil }, set: { if !$0 { exportError = nil } })) {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(exportError ?? "")
@@ -99,27 +99,27 @@ struct ResultsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Menu("Dela", systemImage: "square.and.arrow.up") {
-                        Button("Dela som PDF", systemImage: "doc.richtext") { sharePDF(session) }
-                        Button("Dela tider med kompisar", systemImage: "person.2.fill") { shareTimes(session) }
+                    Menu("Share", systemImage: "square.and.arrow.up") {
+                        Button("Share as PDF", systemImage: "doc.richtext") { sharePDF(session) }
+                        Button("Share times with friends", systemImage: "person.2.fill") { shareTimes(session) }
                         let export = CSVExport(session: session)
                         ShareLink(item: export, preview: SharePreview(export.fileName)) {
-                            Label("Exportera CSV", systemImage: "tablecells")
+                            Label("Export CSV", systemImage: "tablecells")
                         }
                     }
                     NavigationLink {
                         EditSessionView(sessionID: sessionID)
                     } label: {
-                        Text("Redigera")
+                        Text("Edit")
                     }
                 }
             }
         } else {
-            ContentUnavailableView("Träningen finns inte längre", systemImage: "questionmark.folder")
+            ContentUnavailableView("The session no longer exists", systemImage: "questionmark.folder")
         }
     }
 
-    /// Läsbar text med banor och tider + en `.mxtraining`-fil som kompisar med appen kan öppna.
+    /// Readable text with tracks and times + an `.mxtraining` file that friends with the app can open.
     private func shareTimes(_ session: TrainingSession) {
         do {
             sharedFile = SharedFile(url: try SessionSharing.writeFile(for: session), text: SessionSharing.summary(session))
@@ -139,7 +139,7 @@ struct ResultsView: View {
 
 struct SharedFile: Identifiable {
     let url: URL
-    /// Text som skickas tillsammans med filen (t.ex. i ett meddelande).
+    /// Text sent together with the file (e.g. in a message).
     var text: String?
     var id: URL { url }
 }
@@ -160,7 +160,7 @@ private struct SessionHeader: View {
     }
 }
 
-/// Plats, väder, förhållanden och beskrivning – används både i appen och i PDF:en.
+/// Place, weather, conditions and description – used both in the app and in the PDF.
 struct SiteDetails: View {
     let session: TrainingSession
 
@@ -192,11 +192,11 @@ struct SiteDetails: View {
     }
 }
 
-/// Källhänvisning som Open-Meteos licens (CC BY 4.0) kräver där vädret visas.
+/// Attribution required by Open-Meteo's licence (CC BY 4.0) wherever the weather is shown.
 struct WeatherAttribution: View {
     var body: some View {
         Link(destination: URL(string: "https://open-meteo.com/")!) {
-            Text("Väderdata: Open-Meteo.com")
+            Text("Weather data: Open-Meteo.com")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .underline()
@@ -206,18 +206,18 @@ struct WeatherAttribution: View {
 
 struct ResultsFootnote: View {
     var body: some View {
-        Text("DNF = åkaren bröt varvet. DNF räknas inte in i bästa tid och snitt.\n\nΔ förra = skillnad mellan dagens bästa tid och bästa tiden förra gången åkaren körde en bana med samma namn.")
+        Text("DNF = the rider did not finish the lap. DNF laps are not counted in best time or average.\n\nΔ prev = difference between today's best time and the best time the last time the rider rode a track with the same name.")
             .font(.footnote)
             .foregroundStyle(.secondary)
     }
 }
 
 extension EnvironmentValues {
-    /// Sätts när vyer ritas till PDF – då ska tabeller inte ligga i rullbara vyer.
+    /// Set when views are rendered to PDF – tables must not be inside scroll views then.
     @Entry var isPrinting = false
 }
 
-// MARK: - Tabeller
+// MARK: - Tables
 
 private struct TableCard<Content: View>: View {
     @Environment(\.isPrinting) private var isPrinting
@@ -249,9 +249,9 @@ struct OverviewTable: View {
         TableCard {
             Grid(alignment: .trailing, horizontalSpacing: 18, verticalSpacing: 10) {
                 GridRow {
-                    Text(String(localized: "rider.single", defaultValue: "Åkare", comment: "En åkare – kolumnrubrik/väljare")).gridColumnAlignment(.leading)
+                    Text(String(localized: "rider.single", defaultValue: "Rider", comment: "A single rider – column header/picker")).gridColumnAlignment(.leading)
                     ForEach(session.tracks) { Text($0.name) }
-                    Text("Varv")
+                    Text("Laps")
                 }
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
@@ -306,7 +306,7 @@ struct TrackTable: View {
         let fastest = rows.compactMap(\.stats.best).min()
 
         if maxLaps == 0 {
-            Text("Inga tider på den här banan.")
+            Text("No times on this track.")
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(14)
@@ -316,11 +316,11 @@ struct TrackTable: View {
                 Grid(alignment: .trailing, horizontalSpacing: 16, verticalSpacing: 10) {
                     GridRow {
                         Text("#")
-                        Text(String(localized: "rider.single", defaultValue: "Åkare", comment: "En åkare – kolumnrubrik/väljare")).gridColumnAlignment(.leading)
-                        ForEach(1...maxLaps, id: \.self) { Text("V\($0)") }
-                        Text("Bäst")
-                        Text("Snitt")
-                        Text("Δ förra")
+                        Text(String(localized: "rider.single", defaultValue: "Rider", comment: "A single rider – column header/picker")).gridColumnAlignment(.leading)
+                        ForEach(1...maxLaps, id: \.self) { Text("L\($0)") }
+                        Text("Best")
+                        Text("Average")
+                        Text("Δ prev")
                     }
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
@@ -368,7 +368,7 @@ struct TrackTable: View {
     }
 }
 
-/// Bästa tid per sektor (mellan mellantiderna) och idealvarv per åkare.
+/// Best time per sector (between the splits) and ideal lap per rider.
 struct SectorTable: View {
     let session: TrainingSession
     let track: Track
@@ -390,18 +390,18 @@ struct SectorTable: View {
             let fastestIdeal = rows.compactMap(\.sectors.ideal).min()
 
             VStack(alignment: .leading, spacing: 6) {
-                Label("Sektorer", systemImage: "flag.fill")
+                Label("Sectors", systemImage: "flag.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                 TableCard {
                     Grid(alignment: .trailing, horizontalSpacing: 16, verticalSpacing: 10) {
                         GridRow {
-                            Text(String(localized: "rider.single", defaultValue: "Åkare", comment: "En åkare – kolumnrubrik/väljare")).gridColumnAlignment(.leading)
+                            Text(String(localized: "rider.single", defaultValue: "Rider", comment: "A single rider – column header/picker")).gridColumnAlignment(.leading)
                             ForEach(0..<count, id: \.self) { i in
-                                Text(i == count - 1 ? String(localized: "\(TimeFormat.split(i))–mål") : "\(i == 0 ? String(localized: "Start") : TimeFormat.split(i))–\(TimeFormat.split(i + 1))")
+                                Text(i == count - 1 ? String(localized: "\(TimeFormat.split(i))–finish") : "\(i == 0 ? "Start" : TimeFormat.split(i))–\(TimeFormat.split(i + 1))")
                             }
                             Text("Ideal")
-                            Text("Bäst varv")
+                            Text("Best lap")
                         }
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
@@ -424,7 +424,7 @@ struct SectorTable: View {
                         }
                     }
                 }
-                Text("Idealvarv = summan av åkarens bästa sektorer.")
+                Text("Ideal lap = the sum of the rider's best sectors.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -449,7 +449,7 @@ private struct TimeCell: View {
             .modifier(DarkTextOnSign(isOn: highlight == .fastest))
             .background {
                 if highlight == .fastest {
-                    // Som den gula START SP1-skylten.
+                    // Like the yellow START SP1 sign.
                     Capsule().fill(Theme.sign)
                 }
             }
@@ -457,7 +457,7 @@ private struct TimeCell: View {
     }
 }
 
-/// Mörk text på den gula brickan – annars ärvs färgen (t.ex. grå i snittkolumnen).
+/// Dark text on the yellow badge – otherwise the colour is inherited (e.g. grey in the average column).
 private struct DarkTextOnSign: ViewModifier {
     let isOn: Bool
 

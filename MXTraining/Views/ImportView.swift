@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Bekräftelse när någon öppnar en delad träning (en `.mxtraining`-fil) från t.ex. Meddelanden.
+/// Confirmation when someone opens a shared session (an `.mxtraining` file) from e.g. Messages.
 struct ImportView: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -31,19 +31,19 @@ struct ImportView: View {
                     .padding(.vertical, 4)
                 }
 
-                Section("Åkare") {
+                Section("Riders") {
                     ForEach(session.riders) { rider in
                         HStack {
                             RiderName(rider: rider, badgeSize: 26)
                             Spacer()
                             let laps = session.runs.filter { $0.riderID == rider.id }.count
-                            Text("\(laps) varv")
+                            Text("\(laps) laps")
                                 .foregroundStyle(.secondary)
                         }
                     }
                 }
 
-                Section("Banor") {
+                Section("Tracks") {
                     ForEach(session.tracks) { track in
                         HStack {
                             Text(track.name)
@@ -63,20 +63,20 @@ struct ImportView: View {
                         dismiss()
                         onImported(id)
                     } label: {
-                        Label(alreadySaved ? LocalizedStringKey("Uppdatera träningen") : LocalizedStringKey("Spara i mina träningar"), systemImage: "square.and.arrow.down")
+                        Label(alreadySaved ? LocalizedStringKey("Update session") : LocalizedStringKey("Save to my sessions"), systemImage: "square.and.arrow.down")
                             .font(.headline)
                     }
                 } footer: {
                     Text(alreadySaved
-                         ? "Du har redan den här träningen. Den ersätts med de nya tiderna – dina egna bilder behålls."
-                         : "Träningen hamnar bland dina tidigare träningar och kan jämföras med dina egna tider.")
+                         ? "You already have this session. It will be replaced with the new times – your own photos are kept."
+                         : "The session is added to your previous sessions and can be compared with your own times.")
                 }
             }
-            .navigationTitle("Delad träning")
+            .navigationTitle("Shared session")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Avbryt") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
             }
         }

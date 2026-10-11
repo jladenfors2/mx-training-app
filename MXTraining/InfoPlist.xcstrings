@@ -1,71 +1,86 @@
 {
-  "sourceLanguage": "sv",
-  "version": "1.0",
-  "strings": {
-    "CFBundleDisplayName": {
-      "shouldTranslate": false,
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MX Training"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MX Training"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MX Training"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MX Training"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "MXTraining"
           }
         }
       }
     },
-    "NSCameraUsageDescription": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kameran används för att fota platsen och banorna så att appen kan föreslå förhållanden och titel för träningen."
+    "MX Training session" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MX Training session"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The camera is used to photograph the place and the tracks so the app can suggest conditions and a title for the session."
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MX Training-pass"
           }
         }
       }
     },
-    "NSLocationWhenInUseUsageDescription": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Positionen används för att visa platsens namn, hämta vädret och känna igen banor du kört tidigare."
+    "NSCameraUsageDescription" : {
+      "comment" : "Privacy - Camera Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera is used to photograph the place and the tracks so the app can suggest conditions and a title for the session."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your location is used to show the name of the place, fetch the weather and recognise tracks you have ridden before."
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameran används för att fota platsen och banorna så att appen kan föreslå förhållanden och titel för träningen."
           }
         }
       }
     },
-    "MX Training-pass": {
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MX Training-pass"
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location When In Use Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your location is used to show the name of the place, fetch the weather and recognise tracks you have ridden before."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MX Training session"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Positionen används för att visa platsens namn, hämta vädret och känna igen banor du kört tidigare."
           }
         }
       }
     }
-  }
+  },
+  "version" : "1.0"
 }

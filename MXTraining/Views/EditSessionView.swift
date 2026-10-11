@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Rätta namn, datum och ta bort felaktiga tider.
+/// Correct names and dates and delete wrong times.
 struct EditSessionView: View {
     @Environment(Store.self) private var store
     let sessionID: UUID
@@ -10,13 +10,13 @@ struct EditSessionView: View {
     var body: some View {
         if let session = store.session(sessionID) {
             ThemedList {
-                Section("Träning") {
-                    TextField("Namn", text: binding(\.title, in: session))
-                    DatePicker("Datum", selection: binding(\.date, in: session))
+                Section("Session") {
+                    TextField("Name", text: binding(\.title, in: session))
+                    DatePicker("Date", selection: binding(\.date, in: session))
                 }
 
                 Section {
-                    TextField("Beskrivning", text: Binding(
+                    TextField("Description", text: Binding(
                         get: { store.session(sessionID)?.notes ?? "" },
                         set: { value in store.update(sessionID) { $0.notes = value.isEmpty ? nil : value } }
                     ), axis: .vertical)
@@ -24,24 +24,24 @@ struct EditSessionView: View {
                     if isWritingNotes {
                         HStack(spacing: 8) {
                             ProgressView()
-                            Text("Apple Intelligence skriver …")
+                            Text("Apple Intelligence is writing …")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
                     }
-                    Button("Skriv ny beskrivning", systemImage: "wand.and.stars") {
+                    Button("Write new description", systemImage: "wand.and.stars") {
                         Task { await rewriteNotes(session) }
                     }
                     .font(.subheadline)
                     .disabled(isWritingNotes)
                 } header: {
-                    Text("Beskrivning av träningen")
+                    Text("Session description")
                 } footer: {
-                    Text(AINotes.isAvailable ? LocalizedStringKey("Skrivs automatiskt när träningen avslutas, med hjälp av Apple Intelligence, utifrån platsen, tidigare pass, banrekord och dagens tider.") : LocalizedStringKey("Skrivs automatiskt när träningen avslutas, utifrån platsen, tidigare pass, banrekord och dagens tider."))
+                    Text(AINotes.isAvailable ? LocalizedStringKey("Written automatically with Apple Intelligence when the session ends, based on the place, earlier sessions, track records and today's times.") : LocalizedStringKey("Written automatically when the session ends, based on the place, earlier sessions, track records and today's times."))
                 }
 
-                Section("Plats och förhållanden") {
-                    TextField("Plats", text: Binding(
+                Section("Place and conditions") {
+                    TextField("Place", text: Binding(
                         get: { store.session(sessionID)?.site?.placeName ?? "" },
                         set: { value in updateSite { $0.placeName = value.trimmed.isEmpty ? nil : value } }
                     ))
@@ -60,21 +60,21 @@ struct EditSessionView: View {
                                 RiderBadge(icon: session.riders[i].displayIcon, size: 34)
                             }
                             .buttonStyle(.borderless)
-                            .accessibilityLabel("Byt ikon")
-                            TextField("Namn", text: binding(\.riders[i].name, in: session))
+                            .accessibilityLabel("Change icon")
+                            TextField("Name", text: binding(\.riders[i].name, in: session))
                         }
                     }
                 } header: {
-                    Text("Åkare")
+                    Text("Riders")
                 } footer: {
-                    Text("Tider jämförs mellan träningar via namnen, så stava likadant varje gång. Svep åt vänster på en tid för att markera den som DNF eller ta bort den.")
+                    Text("Times are compared between sessions by name, so spell names the same way every time. Swipe left on a time to mark it as DNF or delete it.")
                 }
 
-                Section("Banor") {
+                Section("Tracks") {
                     ForEach(session.tracks.indices, id: \.self) { i in
                         VStack(alignment: .leading, spacing: 4) {
-                            TextField("Namn", text: binding(\.tracks[i].name, in: session))
-                            TextField("Beskrivning av banan", text: Binding(
+                            TextField("Name", text: binding(\.tracks[i].name, in: session))
+                            TextField("Track description", text: Binding(
                                 get: { store.session(sessionID)?.tracks[safe: i]?.notes ?? "" },
                                 set: { value in store.update(sessionID) { $0.tracks[i].notes = value.isEmpty ? nil : value } }
                             ), axis: .vertical)
@@ -88,14 +88,14 @@ struct EditSessionView: View {
                 }
 
                 ForEach(session.tracks) { track in
-                    Section("Tider – \(track.name)") {
+                    Section("Times – \(track.name)") {
                         ForEach(session.riders) { rider in
                             let runs = session.completedRuns(rider: rider.id, track: track.id)
                             ForEach(Array(runs.enumerated()), id: \.element.id) { index, run in
                                 HStack {
                                     RiderName(rider: rider, badgeSize: 20)
                                     VStack(alignment: .leading, spacing: 1) {
-                                        Text("varv \(index + 1)")
+                                        Text("lap \(index + 1)")
                                             .foregroundStyle(.secondary)
                                         if !run.splitTimes.isEmpty {
                                             Text(run.splitTimes.enumerated().map { "\(TimeFormat.split($0 + 1)) \(TimeFormat.lap($1))" }.joined(separator: " · "))
@@ -115,10 +115,10 @@ struct EditSessionView: View {
                                     }
                                 }
                                 .swipeActions {
-                                    Button("Ta bort", systemImage: "trash", role: .destructive) {
+                                    Button("Delete", systemImage: "trash", role: .destructive) {
                                         store.deleteRun(run.id, in: sessionID)
                                     }
-                                    Button(run.isDNF ? LocalizedStringKey("Fullföljd") : LocalizedStringKey("DNF"), systemImage: run.isDNF ? "flag.checkered" : "xmark.octagon") {
+                                    Button(run.isDNF ? LocalizedStringKey("Finished") : LocalizedStringKey("DNF"), systemImage: run.isDNF ? "flag.checkered" : "xmark.octagon") {
                                         store.setDNF(!run.isDNF, for: run.id, in: sessionID)
                                     }
                                     .tint(run.isDNF ? .green : .orange)
@@ -128,7 +128,7 @@ struct EditSessionView: View {
                     }
                 }
             }
-            .navigationTitle("Redigera")
+            .navigationTitle("Edit")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(item: $iconPickerFor) { rider in
                 RiderIconPicker(
@@ -154,12 +154,12 @@ struct EditSessionView: View {
             PhotoSourceMenu { image in
                 store.setTrackPhoto(PhotoStorage.save(image), track: track.id, in: sessionID)
             } label: {
-                Label(track.photoFileName == nil ? LocalizedStringKey("Lägg till bild") : LocalizedStringKey("Byt bild"), systemImage: "camera")
+                Label(track.photoFileName == nil ? LocalizedStringKey("Add photo") : LocalizedStringKey("Change photo"), systemImage: "camera")
                     .font(.subheadline)
             }
             if track.photoFileName != nil {
                 Spacer()
-                Button("Ta bort", systemImage: "trash", role: .destructive) {
+                Button("Delete", systemImage: "trash", role: .destructive) {
                     store.setTrackPhoto(nil, track: track.id, in: sessionID)
                 }
                 .labelStyle(.iconOnly)

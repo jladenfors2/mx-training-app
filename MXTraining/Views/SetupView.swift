@@ -22,13 +22,13 @@ struct SetupView: View {
     @State private var photoItem: PhotosPickerItem?
 
     @State private var riders: [String] = []
-    /// Ikon per åkare, nyckel = `normalizedKey` för namnet.
+    /// Icon per rider, key = the name's `normalizedKey`.
     @State private var riderIcons: [String: RiderIcon] = [:]
     @State private var iconPickerFor: IconTarget?
     @State private var tracks: [String] = []
-    /// Beskrivning per bana, nyckel = `normalizedKey` för namnet.
+    /// Description per track, key = the name's `normalizedKey`.
     @State private var trackNotes: [String: String] = [:]
-    /// Bilder per bana – sparas till disk först när träningen startas.
+    /// Photos per track – written to disk only when the session starts.
     @State private var trackPhotos: [String: UIImage] = [:]
     @State private var newRider = ""
     @State private var newTrack = ""
@@ -37,7 +37,7 @@ struct SetupView: View {
     var body: some View {
         NavigationStack {
             ThemedList {
-                // Åkarna först – det är det naturliga att börja med.
+                // Riders first – that's the natural place to start.
                 ridersSection
                 switch phase {
                 case .photo: photoPrompt
@@ -48,14 +48,14 @@ struct SetupView: View {
                     tracksSection
                 }
             }
-            .navigationTitle("Ny träning")
+            .navigationTitle("New session")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Avbryt") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Starta") { start() }
+                    Button("Start") { start() }
                         .fontWeight(.semibold)
                         .disabled(!canStart)
                 }
@@ -86,12 +86,12 @@ struct SetupView: View {
             .onChange(of: conditions) { updateTitle() }
             .onChange(of: placeName) { updateTitle() }
             .onAppear {
-                if tracks.isEmpty { tracks = [store.knownTrackNames.first ?? String(localized: "Bana 1")] }
+                if tracks.isEmpty { tracks = [store.knownTrackNames.first ?? String(localized: "Track 1")] }
             }
         }
     }
 
-    // MARK: - Steg 1: bild
+    // MARK: - Step 1: photo
 
     private var photoPrompt: some View {
         Section {
@@ -99,9 +99,9 @@ struct SetupView: View {
                 Image(systemName: "camera.viewfinder")
                     .font(.system(size: 56))
                     .foregroundStyle(Color.brand)
-                Text("Börja med att fota platsen")
+                Text("Start by taking a photo of the place")
                     .font(.title3.bold())
-                Text("Appen läser av position och väder och tolkar bilden – blött eller torrt, skog, sand, dag eller kväll – och föreslår en titel.")
+                Text("The app reads your location and the weather and interprets the photo – wet or dry, forest, sand, day or evening – and suggests a title.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -112,7 +112,7 @@ struct SetupView: View {
                     } label: {
                         HStack {
                             Image(systemName: "camera.fill")
-                            Text("Ta bild")
+                            Text("Take photo")
                         }
                             .font(.headline)
                             .frame(maxWidth: .infinity)
@@ -122,13 +122,13 @@ struct SetupView: View {
                 }
 
                 PhotosPicker(selection: $photoItem, matching: .images) {
-                    Label("Välj bild", systemImage: "photo.on.rectangle")
+                    Label("Choose photo", systemImage: "photo.on.rectangle")
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
                 }
                 .buttonStyle(.bordered)
 
-                Button("Hoppa över bilden") {
+                Button("Skip the photo") {
                     Task { await analyze(nil) }
                 }
                 .font(.subheadline)
@@ -151,14 +151,14 @@ struct SetupView: View {
             }
             HStack(spacing: 12) {
                 ProgressView()
-                Text("Läser av plats, väder och bild…")
+                Text("Reading location, weather and photo…")
                     .foregroundStyle(.secondary)
             }
             .padding(.vertical, 6)
         }
     }
 
-    // MARK: - Steg 2: förhållanden och titel
+    // MARK: - Step 2: conditions and title
 
     private var siteSection: some View {
         Section {
@@ -173,7 +173,7 @@ struct SetupView: View {
             HStack {
                 Image(systemName: "mappin.and.ellipse")
                     .foregroundStyle(Color.brand)
-                TextField("Plats", text: $placeName)
+                TextField("Place", text: $placeName)
             }
             if let weather = analysis?.weather {
                 VStack(alignment: .leading, spacing: 2) {
@@ -184,27 +184,27 @@ struct SetupView: View {
                 }
             }
             ConditionPicker(selection: $conditions)
-            Button(photo == nil ? LocalizedStringKey("Lägg till bild") : LocalizedStringKey("Ta om bilden"), systemImage: "camera") {
+            Button(photo == nil ? LocalizedStringKey("Add photo") : LocalizedStringKey("Retake photo"), systemImage: "camera") {
                 phase = .photo
             }
             .font(.subheadline)
         } header: {
-            Text("Plats och förhållanden")
+            Text("Place and conditions")
         } footer: {
             Text(analysis?.latitude == nil
-                 ? "Positionen kunde inte läsas av. Välj förhållanden själv."
-                 : "Förslagen bygger på bilden, vädret och klockslaget. Tryck för att ändra.")
+                 ? "The location couldn't be read. Choose the conditions yourself."
+                 : "The suggestions are based on the photo, the weather and the time of day. Tap to change.")
         }
     }
 
     private var titleSection: some View {
-        Section("Titel") {
-            TextField("Titel", text: Binding(
+        Section("Title") {
+            TextField("Title", text: Binding(
                 get: { title },
                 set: { title = $0; titleEdited = true }
             ), axis: .vertical)
             if titleEdited {
-                Button("Skapa titel automatiskt igen", systemImage: "wand.and.stars") {
+                Button("Create title automatically again", systemImage: "wand.and.stars") {
                     titleEdited = false
                     updateTitle()
                 }
@@ -213,7 +213,7 @@ struct SetupView: View {
         }
     }
 
-    // MARK: - Åkare och banor
+    // MARK: - Riders and tracks
 
     private var ridersSection: some View {
         Section {
@@ -225,23 +225,23 @@ struct SetupView: View {
                         RiderBadge(icon: icon(for: name), size: 34)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Byt ikon för \(name)")
+                    .accessibilityLabel("Change icon for \(name)")
                     Text(name)
                 }
             }
             .onDelete { riders.remove(atOffsets: $0) }
             HStack {
-                TextField("Lägg till åkare", text: $newRider)
+                TextField("Add rider", text: $newRider)
                     .focused($focus, equals: .rider)
                     .submitLabel(.next)
                     .onSubmit { addRider(newRider); focus = .rider }
-                Button("Lägg till", systemImage: "plus.circle.fill") { addRider(newRider) }
+                Button("Add", systemImage: "plus.circle.fill") { addRider(newRider) }
                     .labelStyle(.iconOnly)
                     .disabled(newRider.trimmed.isEmpty)
             }
             SuggestionChips(names: riderSuggestions) { addRider($0) }
         } header: {
-            Text("Åkare (\(riders.count))")
+            Text("Riders (\(riders.count))")
         }
     }
 
@@ -254,10 +254,10 @@ struct SetupView: View {
                     } label: {
                         TrackThumbnail(image: trackPhotos[name.normalizedKey], size: 48)
                     }
-                    .accessibilityLabel("Fota \(name)")
+                    .accessibilityLabel("Take a photo of \(name)")
                     VStack(alignment: .leading, spacing: 4) {
                         Text(name)
-                        TextField("Beskrivning av banan (valfritt)", text: Binding(
+                        TextField("Track description (optional)", text: Binding(
                             get: { trackNotes[name.normalizedKey] ?? "" },
                             set: { trackNotes[name.normalizedKey] = $0 }
                         ), axis: .vertical)
@@ -270,27 +270,27 @@ struct SetupView: View {
             }
             .onDelete { tracks.remove(atOffsets: $0) }
             HStack {
-                TextField("Lägg till bana", text: $newTrack)
+                TextField("Add track", text: $newTrack)
                     .focused($focus, equals: .track)
                     .submitLabel(.next)
                     .onSubmit { addTrack(newTrack); focus = .track }
-                Button("Lägg till", systemImage: "plus.circle.fill") { addTrack(newTrack) }
+                Button("Add", systemImage: "plus.circle.fill") { addTrack(newTrack) }
                     .labelStyle(.iconOnly)
                     .disabled(newTrack.trimmed.isEmpty)
             }
             SuggestionChips(names: trackSuggestions) { addTrack($0) }
         } header: {
-            Text("Banor (\(tracks.count))")
+            Text("Tracks (\(tracks.count))")
         } footer: {
             if let nearbySession {
-                Text("Du har kört här förut (\(nearbySession.date.formatted(date: .abbreviated, time: .omitted))) – banorna och deras beskrivningar från då är ifyllda så att tiderna kan jämföras.")
+                Text("You have ridden here before (\(nearbySession.date.formatted(date: .abbreviated, time: .omitted))) – the tracks and their descriptions from then are filled in so the times can be compared.")
             } else {
-                Text("Tryck på kameran för att fota banan. Använd samma namn på banor och åkare som förra gången så kan tiderna jämföras. Du kan lägga till fler under träningen.")
+                Text("Tap the camera to take a photo of the track. Use the same names for tracks and riders as last time so the times can be compared. You can add more during the session.")
             }
         }
     }
 
-    // MARK: - Logik
+    // MARK: - Logic
 
     private func analyze(_ image: UIImage?) async {
         let isFirstAnalysis = analysis == nil
@@ -383,7 +383,7 @@ struct SetupView: View {
     }
 }
 
-/// Snabbval av namn från tidigare träningar.
+/// Quick picks of names from earlier sessions.
 private struct SuggestionChips: View {
     let names: [String]
     let onSelect: (String) -> Void

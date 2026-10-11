@@ -3,8 +3,8 @@ import Foundation
 import FoundationModels
 #endif
 
-/// Skriver beskrivningen med Apple Intelligence (på telefonen, utan nät).
-/// Faller tillbaka på den färdiga texten om modellen saknas, inte kan språket eller hittar på tider.
+/// Writes the description with Apple Intelligence (on the phone, offline).
+/// Falls back to the template text if the model is missing, doesn't support the language or invents times.
 enum AINotes {
     static var isAvailable: Bool {
         #if canImport(FoundationModels)
@@ -40,6 +40,7 @@ enum AINotes {
         return nil
     }
 
+    /// Kept in Swedish on purpose: the model writes in the language it is instructed in.
     private static let swedishInstructions = """
         Du skriver korta beskrivningar på svenska till en träningslogg i en tidtagningsapp för enduro och motocross. \
         Skriv 2–3 meningar, högst 55 ord, med en peppig men saklig ton som får åkarna att vilja slå tiderna. \
@@ -56,9 +57,9 @@ enum AINotes {
         Write times exactly as given. No headings, no lists, no emojis and no quotation marks.
         """
 
-    /// Rensar svaret och kastar det om det innehåller en tid som inte finns i fakta.
+    /// Cleans up the response and discards it if it contains a time that isn't in the facts.
     static func validated(_ text: String, facts: [String]) -> String? {
-        // Modellen lägger ibland till en rubrik – ta bort rubrikrader och markdown.
+        // The model sometimes adds a heading – remove heading lines and markdown.
         let lines = text
             .components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespaces) }
@@ -70,14 +71,14 @@ enum AINotes {
             .trimmingCharacters(in: CharacterSet(charactersIn: "\"”“' "))
         guard cleaned.count >= 20 else { return nil }
 
-        // Inga påhittade tider eller årtal.
+        // No invented times or years.
         let allFacts = facts.joined(separator: " ")
         let numbers = cleaned.matches(of: #/\d+:\d{2}\.\d|\b\d{1,2}\.\d\b|\b(?:19|20)\d{2}\b/#).map { String($0.output) }
         guard numbers.allSatisfy({ allFacts.contains($0) }) else { return nil }
         return shortened(cleaned, maxWords: 60)
     }
 
-    /// Behåller hela meningar så länge texten håller sig under `maxWords` ord.
+    /// Keeps whole sentences as long as the text stays under `maxWords` words.
     static func shortened(_ text: String, maxWords: Int) -> String {
         var sentences: [String] = []
         text.enumerateSubstrings(in: text.startIndex..., options: .bySentences) { sentence, _, _, _ in

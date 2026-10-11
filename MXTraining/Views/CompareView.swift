@@ -1,7 +1,7 @@
 import Charts
 import SwiftUI
 
-/// Jämför en åkares tider på en bana över alla sparade träningar.
+/// Compares a rider's times on a track across all saved sessions.
 struct CompareView: View {
     @Environment(Store.self) private var store
     @State private var riderName = ""
@@ -14,37 +14,37 @@ struct CompareView: View {
 
         ThemedList {
             Section {
-                Picker(String(localized: "rider.single", defaultValue: "Åkare", comment: "En åkare – kolumnrubrik/väljare"), selection: $riderName) {
+                Picker(String(localized: "rider.single", defaultValue: "Rider", comment: "A single rider – column header/picker"), selection: $riderName) {
                     ForEach(riderNames, id: \.self) { Text($0).tag($0) }
                 }
-                Picker("Bana", selection: $trackName) {
+                Picker("Track", selection: $trackName) {
                     ForEach(trackNames, id: \.self) { Text($0).tag($0) }
                 }
             }
 
             if history.isEmpty {
                 Section {
-                    Text("\(riderName) har inga tider på \(trackName) ännu.")
+                    Text("\(riderName) has no times on \(trackName) yet.")
                         .foregroundStyle(.secondary)
                 }
             } else {
-                Section("Utveckling") {
+                Section("Progress") {
                     ProgressChart(history: history)
                         .frame(height: 220)
                         .padding(.vertical, 8)
                 }
 
-                Section("Träningar") {
+                Section("Sessions") {
                     ForEach(Array(history.enumerated().reversed()), id: \.element.id) { index, entry in
                         HistoryRow(entry: entry, previous: index > 0 ? history[index - 1] : nil)
                     }
                 }
             }
 
-            Section("Rekord på \(trackName)") {
+            Section("Records on \(trackName)") {
                 let records = records(for: trackName, riders: riderNames)
                 if records.isEmpty {
-                    Text("Inga tider ännu.").foregroundStyle(.secondary)
+                    Text("No times yet.").foregroundStyle(.secondary)
                 }
                 ForEach(Array(records.enumerated()), id: \.element.name) { index, record in
                     HStack {
@@ -68,7 +68,7 @@ struct CompareView: View {
                 }
             }
         }
-        .navigationTitle("Jämför")
+        .navigationTitle("Compare")
         .onAppear {
             if riderName.isEmpty { riderName = riderNames.first ?? "" }
             if trackName.isEmpty { trackName = trackNames.first ?? "" }
@@ -98,19 +98,19 @@ private struct ProgressChart: View {
         Chart {
             ForEach(history) { entry in
                 if let best = entry.stats.best {
-                    LineMark(x: .value("Datum", entry.session.date), y: .value("Tid", best))
-                        .foregroundStyle(by: .value("Serie", String(localized: "Bästa")))
-                    PointMark(x: .value("Datum", entry.session.date), y: .value("Tid", best))
-                        .foregroundStyle(by: .value("Serie", String(localized: "Bästa")))
+                    LineMark(x: .value("Date", entry.session.date), y: .value("Time", best))
+                        .foregroundStyle(by: .value("Series", String(localized: "Best")))
+                    PointMark(x: .value("Date", entry.session.date), y: .value("Time", best))
+                        .foregroundStyle(by: .value("Series", String(localized: "Best")))
                 }
                 if let average = entry.stats.average {
-                    LineMark(x: .value("Datum", entry.session.date), y: .value("Tid", average))
-                        .foregroundStyle(by: .value("Serie", String(localized: "Snitt")))
+                    LineMark(x: .value("Date", entry.session.date), y: .value("Time", average))
+                        .foregroundStyle(by: .value("Series", String(localized: "Average")))
                         .lineStyle(StrokeStyle(lineWidth: 2, dash: [4, 3]))
                 }
             }
         }
-        .chartForegroundStyleScale([String(localized: "Bästa"): Color.brand, String(localized: "Snitt"): Color.gray])
+        .chartForegroundStyleScale([String(localized: "Best"): Color.brand, String(localized: "Average"): Color.gray])
         .chartYScale(domain: .automatic(includesZero: false))
         .chartYAxis {
             AxisMarks { value in
@@ -137,7 +137,7 @@ private struct HistoryRow: View {
                 Text(entry.session.date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text("\(entry.stats.count) varv\(entry.stats.dnfCount > 0 ? " · \(entry.stats.dnfCount) DNF" : "") · snitt \(TimeFormat.lap(entry.stats.average))")
+                Text("\(entry.stats.count) laps\(entry.stats.dnfCount > 0 ? " · \(entry.stats.dnfCount) DNF" : "") · avg \(TimeFormat.lap(entry.stats.average))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if !entry.session.conditions.isEmpty {

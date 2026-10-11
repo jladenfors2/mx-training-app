@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// iOS delningsmeny (Meddelanden, WhatsApp, Messenger, Mail, Spara i Filer …).
+/// The iOS share sheet (Messages, WhatsApp, Messenger, Mail, Save to Files …).
 struct ActivityView: UIViewControllerRepresentable {
     let items: [Any]
 

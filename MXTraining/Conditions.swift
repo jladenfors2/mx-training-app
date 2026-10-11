@@ -1,6 +1,6 @@
 import Foundation
 
-/// Förhållanden under en träning – föreslås från bild, väder och klockslag men kan ändras.
+/// Conditions during a session – suggested from the photo, weather and time of day, but can be changed.
 enum Condition: String, Codable, CaseIterable, Identifiable {
     case day, evening, dry, wet, rain, mud, sand, gravel, rocks, roots, forest, jumps, hills, water, snow, open
 
@@ -8,22 +8,22 @@ enum Condition: String, Codable, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .day: String(localized: "Dag", comment: "Förhållande")
-        case .evening: String(localized: "Kväll", comment: "Förhållande")
-        case .dry: String(localized: "Torrt", comment: "Förhållande")
-        case .wet: String(localized: "Blött", comment: "Förhållande")
-        case .rain: String(localized: "Regn", comment: "Förhållande")
-        case .mud: String(localized: "Lera", comment: "Förhållande")
-        case .sand: String(localized: "Sand", comment: "Förhållande")
-        case .gravel: String(localized: "Grus", comment: "Förhållande")
-        case .rocks: String(localized: "Sten", comment: "Förhållande")
-        case .roots: String(localized: "Rötter", comment: "Förhållande")
-        case .forest: String(localized: "Skog", comment: "Förhållande")
-        case .jumps: String(localized: "Hopp", comment: "Förhållande")
-        case .hills: String(localized: "Backar", comment: "Förhållande")
-        case .water: String(localized: "Vatten", comment: "Förhållande")
-        case .snow: String(localized: "Snö", comment: "Förhållande")
-        case .open: String(localized: "Öppen mark", comment: "Förhållande")
+        case .day: String(localized: "Day", comment: "Condition")
+        case .evening: String(localized: "Evening", comment: "Condition")
+        case .dry: String(localized: "Dry", comment: "Condition")
+        case .wet: String(localized: "Wet", comment: "Condition")
+        case .rain: String(localized: "Rain", comment: "Condition")
+        case .mud: String(localized: "Mud", comment: "Condition")
+        case .sand: String(localized: "Sand", comment: "Condition")
+        case .gravel: String(localized: "Gravel", comment: "Condition")
+        case .rocks: String(localized: "Rocks", comment: "Condition")
+        case .roots: String(localized: "Roots", comment: "Condition")
+        case .forest: String(localized: "Forest", comment: "Condition")
+        case .jumps: String(localized: "Jumps", comment: "Condition")
+        case .hills: String(localized: "Hills", comment: "Condition")
+        case .water: String(localized: "Water", comment: "Condition")
+        case .snow: String(localized: "Snow", comment: "Condition")
+        case .open: String(localized: "Open ground", comment: "Condition")
         }
     }
 
@@ -48,7 +48,7 @@ enum Condition: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// Förhållande som inte kan gälla samtidigt.
+    /// The condition that can't apply at the same time.
     var opposite: Condition? {
         switch self {
         case .day: .evening
@@ -60,10 +60,10 @@ enum Condition: String, Codable, CaseIterable, Identifiable {
     }
 
     var titleWord: String {
-        self == .open ? String(localized: "öppet", comment: "Förhållande i titel") : label.lowercased(with: AppLanguage.locale)
+        self == .open ? String(localized: "open ground", comment: "Condition in a title") : label.lowercased(with: AppLanguage.locale)
     }
 
-    /// Vilka förhållanden som är viktigast att ha med i titeln.
+    /// Which conditions matter most to include in the title.
     static let titleOrder: [Condition] = [.wet, .dry, .rain, .snow, .mud, .sand, .gravel, .rocks, .roots, .forest, .jumps, .hills, .water, .open]
 
     static func sorted(_ conditions: some Sequence<Condition>) -> [Condition] {
@@ -81,10 +81,10 @@ struct WeatherInfo: Codable, Hashable {
 
     var summary: String {
         let rain = precipitationLast24h.formatted(.number.precision(.fractionLength(0...1)))
-        return String(localized: "\(Int(temperature.rounded()))° · \(rain) mm nederbörd senaste dygnet")
+        return String(localized: "\(Int(temperature.rounded()))° · \(rain) mm of rain in the last 24 hours")
     }
 
-    /// WMO-väderkoder för regn, duggregn och åska.
+    /// WMO weather codes for rain, drizzle and thunderstorms.
     var isRaining: Bool {
         currentPrecipitation > 0.1
             || (51...67).contains(weatherCode)
@@ -97,7 +97,7 @@ struct WeatherInfo: Codable, Hashable {
     }
 }
 
-/// Platsen och förhållandena för en träning.
+/// The place and conditions of a session.
 struct SiteInfo: Codable, Hashable {
     var conditions: [Condition] = []
     var placeName: String?
@@ -108,16 +108,16 @@ struct SiteInfo: Codable, Hashable {
 }
 
 enum TitleBuilder {
-    /// "Kvällspass i Täby · blött, lera, skog · 9 oktober"
+    /// "Evening session at Täby · wet, mud, forest · 9 October"
     static func make(conditions: Set<Condition>, placeName: String?, date: Date) -> String {
         let evening = conditions.contains(.evening)
         let head: String
         if let place = placeName?.trimmed, !place.isEmpty {
-            head = evening ? String(localized: "Kvällspass i \(place)") : String(localized: "Dagspass i \(place)")
+            head = evening ? String(localized: "Evening session at \(place)") : String(localized: "Day session at \(place)")
         } else {
-            head = evening ? String(localized: "Kvällspass") : String(localized: "Dagspass")
+            head = evening ? String(localized: "Evening session") : String(localized: "Day session")
         }
-        // "Regn" säger inget mer om underlaget än "blött" – ge plats åt terrängen i stället.
+        // "Rain" says nothing more about the ground than "wet" – make room for the terrain instead.
         let words = Condition.titleOrder
             .filter { conditions.contains($0) && !($0 == .rain && conditions.contains(.wet)) }
             .prefix(3)
@@ -129,10 +129,10 @@ enum TitleBuilder {
 }
 
 enum ConditionInference {
-    /// Tolkar bildetiketter från Apple Vision, väder och klockslag till förhållanden.
+    /// Turns Apple Vision photo labels, weather and time of day into conditions.
     /// - Parameters:
-    ///   - labels: Vision-etikett → konfidens (0–1).
-    ///   - brightness: bildens genomsnittliga ljushet (0–1).
+    ///   - labels: Vision label → confidence (0–1).
+    ///   - brightness: the photo's average brightness (0–1).
     static func conditions(
         labels: [String: Float],
         weather: WeatherInfo?,
@@ -146,13 +146,13 @@ enum ConditionInference {
 
         var result = Set<Condition>()
 
-        // Dag eller kväll
+        // Day or evening
         let hour = calendar.component(.hour, from: date)
         let darkPhoto = (brightness ?? 1) < 0.18 || seen(["night_sky"])
         let evening = weather.map { !$0.isDay } == true || hour >= 18 || hour < 5 || darkPhoto
         result.insert(evening ? .evening : .day)
 
-        // Terräng från bilden
+        // Terrain from the photo
         if seen(["sand", "sand_dune", "desert", "beach"], 0.25) { result.insert(.sand) }
         if seen(["forest", "jungle", "tree", "moss", "wood_natural"]) { result.insert(.forest) }
         if seen(["rocks", "cliff", "rock_climbing"]) { result.insert(.rocks) }
@@ -161,7 +161,7 @@ enum ConditionInference {
         if seen(["snow"]) { result.insert(.snow) }
         if seen(["grass"]) && !result.contains(.forest) { result.insert(.open) }
 
-        // Blött eller torrt – vädret är säkrare än bilden
+        // Wet or dry – the weather is more reliable than the photo
         let wetland = seen(["wetland"])
         if let weather {
             if weather.isRaining { result.insert(.rain) }

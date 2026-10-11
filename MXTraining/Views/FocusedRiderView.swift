@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// En åkare i taget i helskärm – stora knappar och all info. Svep för att byta åkare.
+/// One rider at a time in full screen – big buttons and all the info. Swipe to switch riders.
 struct FocusedRiderView: View {
     let rider: Rider
     let runningRun: Run?
     let otherTrackName: String?
     let stats: LapStats
-    /// Avslutade varv på den valda banan, äldst först.
+    /// Finished laps on the selected track, oldest first.
     let completedRuns: [Run]
     let referenceSplits: [TimeInterval]?
     let onTap: () -> Void
@@ -29,7 +29,7 @@ struct FocusedRiderView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.4)
                 }
-                Text(otherTrackName.map { String(localized: "Ute på \($0)") } ?? String(localized: "Varv \(stats.attempts + 1) pågår"))
+                Text(otherTrackName.map { String(localized: "Out on \($0)") } ?? String(localized: "Lap \(stats.attempts + 1) in progress"))
                     .font(.headline)
                     .opacity(0.9)
                 splitList(run)
@@ -51,7 +51,7 @@ struct FocusedRiderView: View {
             if isRunning {
                 HStack(spacing: 12) {
                     Button(action: onSplit) {
-                        Label("Mellantid", systemImage: "flag.fill")
+                        Label("Split", systemImage: "flag.fill")
                             .font(.title3.weight(.bold))
                             .frame(maxWidth: .infinity, minHeight: 72)
                             .background(RoundedRectangle(cornerRadius: 18).fill(Color.white.opacity(0.22)))
@@ -67,7 +67,7 @@ struct FocusedRiderView: View {
             }
 
             Button(action: onTap) {
-                Label(isRunning ? LocalizedStringKey("STOPP") : LocalizedStringKey("START"), systemImage: isRunning ? "stop.fill" : "play.fill")
+                Label(isRunning ? LocalizedStringKey("STOP") : LocalizedStringKey("START"), systemImage: isRunning ? "stop.fill" : "play.fill")
                     .font(.system(size: 34, weight: .heavy, design: .rounded))
                     .frame(maxWidth: .infinity, minHeight: 116)
                     .background(
@@ -87,7 +87,7 @@ struct FocusedRiderView: View {
         )
         .padding(.horizontal)
         .padding(.top, 12)
-        .padding(.bottom, 44) // plats för sidprickarna
+        .padding(.bottom, 44) // room for the page dots
         .animation(.snappy(duration: 0.2), value: isRunning)
     }
 
@@ -106,7 +106,7 @@ struct FocusedRiderView: View {
                         .symbolRenderingMode(.hierarchical)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Avbryt tiden för \(rider.name)")
+                .accessibilityLabel("Cancel the time for \(rider.name)")
             }
             Button(action: onCollapse) {
                 Image(systemName: "arrow.down.right.and.arrow.up.left")
@@ -115,20 +115,20 @@ struct FocusedRiderView: View {
                     .background(Circle().fill(Color.white.opacity(0.15)))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Visa alla åkare")
+            .accessibilityLabel("Show all riders")
         }
     }
 
     private var summary: String {
-        guard stats.attempts > 0 else { return String(localized: "Inga varv än") }
-        var parts = stats.count > 0 ? [String(localized: "\(stats.count) varv")] : []
+        guard stats.attempts > 0 else { return String(localized: "No laps yet") }
+        var parts = stats.count > 0 ? [String(localized: "\(stats.count) laps")] : []
         if stats.dnfCount > 0 { parts.append("\(stats.dnfCount) DNF") }
-        if let best = stats.best { parts.append(String(localized: "bäst \(TimeFormat.lap(best))")) }
-        if let average = stats.average, stats.count > 1 { parts.append(String(localized: "snitt \(TimeFormat.lap(average))")) }
+        if let best = stats.best { parts.append(String(localized: "best \(TimeFormat.lap(best))")) }
+        if let average = stats.average, stats.count > 1 { parts.append(String(localized: "avg \(TimeFormat.lap(average))")) }
         return parts.joined(separator: " · ")
     }
 
-    /// Alla mellantider på pågående varv, med skillnad mot bästa varvet.
+    /// All splits on the lap in progress, with the difference from the best lap.
     @ViewBuilder
     private func splitList(_ run: Run) -> some View {
         let splits = run.splitTimes
@@ -158,14 +158,14 @@ struct FocusedRiderView: View {
         }
     }
 
-    /// Senaste varven på banan, nyast först.
+    /// The latest laps on the track, newest first.
     @ViewBuilder
     private var lapList: some View {
         if !completedRuns.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(Array(completedRuns.enumerated().reversed().prefix(6)), id: \.element.id) { index, run in
                     HStack(spacing: 10) {
-                        Text("V\(index + 1)")
+                        Text("L\(index + 1)")
                             .foregroundStyle(.secondary)
                             .frame(width: 40, alignment: .leading)
                         if let time = run.lapTime {

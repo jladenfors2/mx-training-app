@@ -3,45 +3,45 @@ import Foundation
 struct Rider: Identifiable, Codable, Hashable {
     var id = UUID()
     var name: String
-    /// MX-ikon vid namnet. Saknas i äldre sparade åkare – då används en reservikon utifrån namnet.
+    /// MX icon next to the name. Missing in riders saved by older versions – a fallback icon based on the name is used instead.
     var icon: RiderIcon?
 }
 
 struct Track: Identifiable, Codable, Hashable {
     var id = UUID()
     var name: String
-    /// Beskrivning av just den här banan. Saknas i äldre sparade banor.
+    /// Description of this particular track. Missing in tracks saved by older versions.
     var notes: String?
-    /// Bild på banan (filnamn i `PhotoStorage`).
+    /// Photo of the track (file name in `PhotoStorage`).
     var photoFileName: String?
 
     var trimmedNotes: String? { notes?.nilIfBlank }
 }
 
-/// Ett åk (varv) för en åkare på en bana. `end == nil` betyder att klockan går.
+/// One run (lap) for a rider on a track. `end == nil` means the clock is running.
 struct Run: Identifiable, Codable, Hashable {
     var id = UUID()
     var riderID: UUID
     var trackID: UUID
     var start: Date
     var end: Date?
-    /// Åkaren bröt varvet (Did Not Finish). Saknas i äldre sparade varv.
+    /// The rider did not finish the lap (DNF). Missing in laps saved by older versions.
     var dnf: Bool?
-    /// Tidpunkter för mellantider under varvet. Saknas i äldre sparade varv.
+    /// Timestamps of the splits during the lap. Missing in laps saved by older versions.
     var splits: [Date]?
 
     var isRunning: Bool { end == nil }
     var isDNF: Bool { dnf == true }
     var duration: TimeInterval? { end.map { $0.timeIntervalSince(start) } }
-    /// Varvtiden – `nil` för DNF och pågående varv.
+    /// The lap time – `nil` for DNF and laps in progress.
     var lapTime: TimeInterval? { isDNF ? nil : duration }
 
-    /// Mellantider räknat från start (M1, M2 …).
+    /// Splits counted from the start (S1, S2 …).
     var splitTimes: [TimeInterval] {
         (splits ?? []).map { $0.timeIntervalSince(start) }
     }
 
-    /// Tid per sektor: start → M1 → M2 … → mål. Bara för fullföljda varv med mellantider.
+    /// Time per sector: start → S1 → S2 … → finish. Only for completed laps with splits.
     var sectorTimes: [TimeInterval]? {
         guard let lapTime, let splits, !splits.isEmpty else { return nil }
         let points = [0] + splitTimes + [lapTime]
@@ -49,12 +49,12 @@ struct Run: Identifiable, Codable, Hashable {
     }
 }
 
-/// Bästa sektortider för en åkare på en bana.
+/// Best sector times for a rider on a track.
 struct SectorStats {
-    /// Bästa tid per sektor (`nil` om åkaren saknar fullständiga varv med mellantider).
+    /// Best time per sector (`nil` if the rider has no complete laps with splits).
     let best: [TimeInterval?]
 
-    /// Idealvarv: summan av åkarens bästa sektorer.
+    /// Ideal lap: the sum of the rider's best sectors.
     var ideal: TimeInterval? {
         guard !best.isEmpty, !best.contains(where: { $0 == nil }) else { return nil }
         return best.compactMap { $0 }.reduce(0, +)
@@ -62,13 +62,13 @@ struct SectorStats {
 }
 
 struct LapStats {
-    /// Alla avslutade varv i ordning. `nil` = DNF.
+    /// All finished laps in order. `nil` = DNF.
     let laps: [TimeInterval?]
 
     var times: [TimeInterval] { laps.compactMap { $0 } }
-    /// Fullföljda varv.
+    /// Completed laps.
     var count: Int { times.count }
-    /// Fullföljda varv + DNF.
+    /// Completed laps + DNF.
     var attempts: Int { laps.count }
     var dnfCount: Int { attempts - count }
     var best: TimeInterval? { times.min() }
@@ -87,16 +87,16 @@ struct TrainingSession: Identifiable, Codable {
     var tracks: [Track]
     var runs: [Run] = []
     var finishedAt: Date?
-    /// Plats, bild och förhållanden. Saknas för träningar sparade före den funktionen.
+    /// Place, photo and conditions. Missing for sessions saved before that feature.
     var site: SiteInfo?
-    /// Fri beskrivning av banan/träningen.
+    /// Free-text description of the track/session.
     var notes: String?
 
     var isFinished: Bool { finishedAt != nil }
     var conditions: [Condition] { site?.conditions ?? [] }
     var trimmedNotes: String? { notes?.nilIfBlank }
 
-    /// Snabbaste åkare per bana (banor utan tider utelämnas).
+    /// Fastest rider per track (tracks without times are left out).
     var fastestPerTrack: [(track: Track, rider: Rider, time: TimeInterval)] {
         tracks.compactMap { track in
             riders
@@ -114,27 +114,27 @@ struct TrainingSession: Identifiable, Codable {
         runs.first { $0.riderID == riderID && $0.isRunning }
     }
 
-    /// Avslutade varv (fullföljda och DNF) i ordning.
+    /// Finished laps (completed and DNF) in order.
     func completedRuns(rider: UUID, track: UUID) -> [Run] {
         runs
             .filter { $0.riderID == rider && $0.trackID == track && !$0.isRunning }
             .sorted { $0.start < $1.start }
     }
 
-    /// Antal sektorer på banan – utgår från det vanligaste antalet mellantider (+ 1 till mål).
-    /// `nil` om inga fullföljda varv på banan har mellantider.
+    /// Number of sectors on the track – based on the most common number of splits (+ 1 to the finish).
+    /// `nil` if no completed laps on the track have splits.
     func sectorCount(track: UUID) -> Int? {
         let counts = runs
             .filter { $0.trackID == track && $0.lapTime != nil }
             .compactMap { $0.splits?.count }
             .filter { $0 > 0 }
         let frequency = Dictionary(counts.map { ($0, 1) }, uniquingKeysWith: +)
-        // Vid lika många: fler mellantider vinner.
+        // On a tie: more splits wins.
         guard let mostCommon = frequency.max(by: { ($0.value, $0.key) < ($1.value, $1.key) })?.key else { return nil }
         return mostCommon + 1
     }
 
-    /// Bästa sektortider för åkaren. Varv med ett annat antal mellantider räknas inte med.
+    /// The rider's best sector times. Laps with a different number of splits are not included.
     func sectorStats(rider: UUID, track: UUID, sectorCount: Int) -> SectorStats {
         let laps = completedRuns(rider: rider, track: track)
             .compactMap(\.sectorTimes)
@@ -142,7 +142,7 @@ struct TrainingSession: Identifiable, Codable {
         return SectorStats(best: (0..<sectorCount).map { i in laps.map { $0[i] }.min() })
     }
 
-    /// Mellantiderna från åkarens snabbaste fullföljda varv med mellantider – att jämföra med live.
+    /// The splits from the rider's fastest completed lap with splits – for live comparison.
     func referenceSplits(rider: UUID, track: UUID) -> [TimeInterval]? {
         completedRuns(rider: rider, track: track)
             .filter { $0.lapTime != nil && !($0.splits ?? []).isEmpty }
@@ -156,14 +156,14 @@ struct TrainingSession: Identifiable, Codable {
 }
 
 extension String {
-    /// Används för att matcha åkare och banor mellan träningar.
+    /// Used to match riders and tracks between sessions.
     var normalizedKey: String {
         trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 
     var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    /// Trimmad text, eller `nil` om den är tom.
+    /// Trimmed text, or `nil` if it is empty.
     var nilIfBlank: String? {
         let text = trimmed
         return text.isEmpty ? nil : text

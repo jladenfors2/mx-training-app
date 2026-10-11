@@ -1,7 +1,7 @@
 import CoreLocation
 import Foundation
 
-/// Vad som hänt tidigare på en plats – underlag för den automatiska beskrivningen.
+/// What has happened before at a place – input for the automatic description.
 struct PlaceHistory {
     struct TrackRecord: Equatable {
         let trackName: String
@@ -11,18 +11,18 @@ struct PlaceHistory {
     }
 
     let placeName: String?
-    /// Tidigare träningar på platsen, senaste först.
+    /// Earlier sessions at the place, most recent first.
     let visits: [TrainingSession]
-    /// Bästa tid per bana på platsen.
+    /// Best time per track at the place.
     let records: [TrackRecord]
-    /// Åkare som kört här flest gånger (minst två pass).
+    /// Riders who have ridden here most often (at least two sessions).
     let regulars: [(name: String, visits: Int)]
 
     var lastVisit: TrainingSession? { visits.first }
 }
 
 extension Store {
-    /// Tidigare (avslutade) träningar inom `radius` meter – eller med samma ortnamn, t.ex. delade träningar utan position.
+    /// Earlier (finished) sessions within `radius` metres – or with the same place name, e.g. shared sessions without a location.
     func placeHistory(
         latitude: Double?,
         longitude: Double?,
@@ -44,7 +44,7 @@ extension Store {
             return false
         }
 
-        // Banrekord: snabbaste fullföljda varv per banans namn.
+        // Track records: the fastest completed lap per track name.
         var best: [String: PlaceHistory.TrackRecord] = [:]
         var order: [String] = []
         for session in visits {
@@ -82,9 +82,9 @@ extension Store {
 }
 
 extension Store {
-    /// Skriver träningens beskrivning utifrån platsen, tidigare pass och dagens tider –
-    /// med Apple Intelligence om det finns, annars en färdig mall. Egen text skrivs inte över
-    /// om inte `overwrite` är satt.
+    /// Writes the session description based on the place, earlier sessions and today's times –
+    /// with Apple Intelligence if available, otherwise a template. Text the user wrote is not overwritten
+    /// unless `overwrite` is set.
     func writeNotes(for id: UUID, overwrite: Bool = false) async {
         guard let session = session(id), overwrite || session.trimmedNotes == nil else { return }
         let history = placeHistory(
@@ -105,45 +105,45 @@ extension Store {
     }
 }
 
-/// Bygger beskrivningen – som faktalista (till Apple Intelligence) och som färdig text.
+/// Builds the description – as a list of facts (for Apple Intelligence) and as finished text.
 enum NotesFacts {
     struct Today {
         var conditions: Set<Condition>
         var weather: WeatherInfo?
-        /// Dagens träning om den har tider (t.ex. när beskrivningen skrivs om efteråt).
+        /// Today's session if it has times (e.g. when the description is rewritten afterwards).
         var session: TrainingSession?
     }
 
-    /// Fakta, en per rad – allt som får nämnas.
+    /// Facts, one per line – everything that may be mentioned.
     static func lines(history: PlaceHistory, today: Today, now: Date = .now) -> [String] {
         var lines: [String] = []
-        let place = history.placeName ?? String(localized: "platsen")
+        let place = history.placeName ?? String(localized: "this place")
         if let last = history.lastVisit {
             let number = history.visits.count + 1
-            lines.append(String(localized: "Det här är pass nummer \(number) i \(place). Senaste passet var \(relative(last.date, now: now)) (\(day(last.date)))."))
+            lines.append(String(localized: "This is session number \(number) at \(place). The previous session was \(relative(last.date, now: now)) (\(day(last.date)))."))
             let lastConditions = Condition.sorted(last.conditions).filter { $0 != .day && $0 != .evening }
             if !lastConditions.isEmpty {
-                lines.append(String(localized: "Förhållanden förra gången: \(list(lastConditions.map(\.titleWord)))."))
+                lines.append(String(localized: "Conditions last time: \(list(lastConditions.map(\.titleWord)))."))
             }
         } else {
-            lines.append(String(localized: "Det här är första passet i \(place)."))
+            lines.append(String(localized: "This is the first session at \(place)."))
         }
         let todayConditions = Condition.sorted(today.conditions).filter { $0 != .day && $0 != .evening }
         if !todayConditions.isEmpty {
-            lines.append(String(localized: "Förhållanden idag: \(list(todayConditions.map(\.titleWord)))."))
+            lines.append(String(localized: "Conditions today: \(list(todayConditions.map(\.titleWord)))."))
         }
         if today.conditions.contains(.evening) {
-            lines.append(String(localized: "Passet körs på kvällen."))
+            lines.append(String(localized: "The session is in the evening."))
         }
         if let weather = today.weather {
-            lines.append(String(localized: "Väder idag: \(weather.summary)."))
+            lines.append(String(localized: "Weather today: \(weather.summary)."))
         }
         for record in history.records.prefix(4) {
-            lines.append(String(localized: "Banrekord på \(record.trackName): \(TimeFormat.lap(record.time)) av \(record.riderName) (\(day(record.date)))."))
+            lines.append(String(localized: "Track record on \(record.trackName): \(TimeFormat.lap(record.time)) by \(record.riderName) (\(day(record.date)))."))
         }
         if !history.regulars.isEmpty {
-            let names = history.regulars.map { String(localized: "\($0.name) (\($0.visits) pass)") }
-            lines.append(String(localized: "Flitigast här: \(list(names))."))
+            let names = history.regulars.map { String(localized: "\($0.name) (\($0.visits) sessions)") }
+            lines.append(String(localized: "Most regular here: \(list(names))."))
         }
         if let session = today.session {
             for fastest in session.fastestPerTrack {
@@ -152,17 +152,17 @@ enum NotesFacts {
                     let delta = TimeFormat.delta(fastest.time - record.time)
                     let recordTime = TimeFormat.lap(record.time)
                     lines.append(fastest.time < record.time
-                        ? String(localized: "Dagens snabbaste på \(fastest.track.name): \(fastest.rider.name) \(time), nytt banrekord (\(delta) mot \(recordTime)).")
-                        : String(localized: "Dagens snabbaste på \(fastest.track.name): \(fastest.rider.name) \(time), \(delta) från banrekordet."))
+                        ? String(localized: "Today's fastest on \(fastest.track.name): \(fastest.rider.name) \(time), a new track record (\(delta) against \(recordTime)).")
+                        : String(localized: "Today's fastest on \(fastest.track.name): \(fastest.rider.name) \(time), \(delta) off the track record."))
                 } else {
-                    lines.append(String(localized: "Dagens snabbaste på \(fastest.track.name): \(fastest.rider.name) \(time)."))
+                    lines.append(String(localized: "Today's fastest on \(fastest.track.name): \(fastest.rider.name) \(time)."))
                 }
             }
         }
         return lines
     }
 
-    /// Färdig text utan AI – används när Apple Intelligence inte finns eller inte kan språket.
+    /// Template text without AI – used when Apple Intelligence is unavailable or doesn't support the language.
     static func template(history: PlaceHistory, today: Today, now: Date = .now) -> String {
         var sentences: [String] = []
         let place = history.placeName
@@ -170,19 +170,19 @@ enum NotesFacts {
         if let last = history.lastVisit {
             let nth = ordinal(history.visits.count + 1)
             let when = relative(last.date, now: now)
-            sentences.append(place.map { String(localized: "\(nth) passet i \($0) – senast \(when).") }
-                ?? String(localized: "\(nth) passet – senast \(when)."))
+            sentences.append(place.map { String(localized: "\(nth) session at \($0) – the last one was \(when).") }
+                ?? String(localized: "\(nth) session – the last one was \(when)."))
         } else {
-            sentences.append(place.map { String(localized: "Första passet i \($0)!") } ?? String(localized: "Första passet!"))
+            sentences.append(place.map { String(localized: "First session at \($0)!") } ?? String(localized: "First session!"))
         }
 
         if let surface = surfaceDescription(today.conditions, weather: today.weather) {
-            var sentence = String(localized: "Idag \(surface)")
+            var sentence = String(localized: "Today: \(surface)")
             if let last = history.lastVisit {
                 if today.conditions.contains(.wet) && last.conditions.contains(.dry) {
-                    sentence += String(localized: ", förra gången var det torrt")
+                    sentence += String(localized: ", last time it was dry")
                 } else if today.conditions.contains(.dry) && last.conditions.contains(.wet) {
-                    sentence += String(localized: ", förra gången var det blött")
+                    sentence += String(localized: ", last time it was wet")
                 }
             }
             sentences.append(sentence + ".")
@@ -193,44 +193,44 @@ enum NotesFacts {
                 var part = "\(fastest.track.name) – \(fastest.rider.name) \(TimeFormat.lap(fastest.time))"
                 if let record = history.records.first(where: { $0.trackName.normalizedKey == fastest.track.name.normalizedKey }),
                    fastest.time < record.time {
-                    part += String(localized: " (nytt banrekord!)")
+                    part += String(localized: " (new track record!)")
                 }
                 return part
             }
-            sentences.append(String(localized: "Dagens snabbaste: \(parts.joined(separator: ", "))."))
+            sentences.append(String(localized: "Today's fastest: \(parts.joined(separator: ", "))."))
         } else if !history.records.isEmpty {
             let parts = history.records.prefix(3).map { "\($0.trackName) \(TimeFormat.lap($0.time)) (\($0.riderName))" }
-            sentences.append(String(localized: "Banrekord att slå: \(parts.joined(separator: ", "))."))
+            sentences.append(String(localized: "Track records to beat: \(parts.joined(separator: ", "))."))
         } else {
-            sentences.append(String(localized: "Dagens tider blir banrekorden att slå nästa gång."))
+            sentences.append(String(localized: "Today's times become the track records to beat next time."))
         }
 
         if let top = history.regulars.first {
-            sentences.append(String(localized: "Flitigast här: \(top.name) med \(top.visits) pass."))
+            sentences.append(String(localized: "Most regular here: \(top.name) with \(top.visits) sessions."))
         }
         return sentences.joined(separator: " ")
     }
 
-    // MARK: - Hjälp
+    // MARK: - Helpers
 
     static func ordinal(_ n: Int) -> String {
         let words = [
-            String(localized: "Första"), String(localized: "Andra"), String(localized: "Tredje"),
-            String(localized: "Fjärde"), String(localized: "Femte"), String(localized: "Sjätte"),
-            String(localized: "Sjunde"), String(localized: "Åttonde"), String(localized: "Nionde"),
-            String(localized: "Tionde"), String(localized: "Elfte"), String(localized: "Tolfte"),
+            String(localized: "First"), String(localized: "Second"), String(localized: "Third"),
+            String(localized: "Fourth"), String(localized: "Fifth"), String(localized: "Sixth"),
+            String(localized: "Seventh"), String(localized: "Eighth"), String(localized: "Ninth"),
+            String(localized: "Tenth"), String(localized: "Eleventh"), String(localized: "Twelfth"),
         ]
-        return words.indices.contains(n - 1) ? words[n - 1] : String(localized: "\(n):e", comment: "Ordningstal, t.ex. 13:e")
+        return words.indices.contains(n - 1) ? words[n - 1] : String(localized: "\(n)th", comment: "Ordinal number, e.g. 13th")
     }
 
     static func relative(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> String {
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: calendar.startOfDay(for: now)).day ?? 0
         switch days {
-        case ...0: return String(localized: "tidigare idag")
-        case 1: return String(localized: "igår")
-        case 2..<14: return String(localized: "för \(days) dagar sedan")
-        case 14..<60: return String(localized: "för \(days / 7) veckor sedan")
-        default: return String(localized: "för \(days / 30) månader sedan")
+        case ...0: return String(localized: "earlier today")
+        case 1: return String(localized: "yesterday")
+        case 2..<14: return String(localized: "\(days) days ago")
+        case 14..<60: return String(localized: "\(days / 7) weeks ago")
+        default: return String(localized: "\(days / 30) months ago")
         }
     }
 
@@ -238,17 +238,17 @@ enum NotesFacts {
         date.formatted(.dateTime.day().month(.wide).locale(AppLanguage.locale))
     }
 
-    /// "a, b och c"
+    /// "a, b and c"
     static func list(_ items: [String]) -> String {
         items.formatted(.list(type: .and).locale(AppLanguage.locale))
     }
 
-    /// "blött efter 15 mm nederbörd och lera" / "torrt, sand och hopp"
+    /// "wet after 15 mm of rain and mud" / "dry, sand and jumps"
     private static func surfaceDescription(_ conditions: Set<Condition>, weather: WeatherInfo?) -> String? {
         var head: String?
         if conditions.contains(.wet) {
             let rain = weather.map { $0.precipitationLast24h.formatted(.number.precision(.fractionLength(0...1)).locale(AppLanguage.locale)) }
-            head = rain.map { String(localized: "blött efter \($0) mm nederbörd senaste dygnet") } ?? Condition.wet.titleWord
+            head = rain.map { String(localized: "wet after \($0) mm of rain in the last 24 hours") } ?? Condition.wet.titleWord
         } else if conditions.contains(.dry) {
             head = Condition.dry.titleWord
         }

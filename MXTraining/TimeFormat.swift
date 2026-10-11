@@ -1,14 +1,14 @@
 import Foundation
 
-/// Appens språk (svenska eller engelska) – används för datum och text som byggs i koden.
+/// The app's language (Swedish or English) – used for dates and text built in code.
 enum AppLanguage {
-    static var code: String { Bundle.main.preferredLocalizations.first ?? "sv" }
+    static var code: String { Bundle.main.preferredLocalizations.first ?? "en" }
     static var isSwedish: Bool { code.hasPrefix("sv") }
     static var locale: Locale { Locale(identifier: isSwedish ? "sv_SE" : "en_US") }
 }
 
 enum TimeFormat {
-    /// 4:52.3 eller 48.7 (tiondelar, avrundat nedåt som ett stoppur).
+    /// 4:52.3 or 48.7 (tenths, rounded down like a stopwatch).
     static func lap(_ t: TimeInterval) -> String {
         guard t.isFinite, t >= 0 else { return "–" }
         let tenths = Int((t * 10).rounded(.down))
@@ -25,9 +25,9 @@ enum TimeFormat {
         t.map { lap($0) } ?? "–"
     }
 
-    /// Etikett för mellantid nummer `n`: M1, M2 … (engelska S1, S2 …).
+    /// Label for split number `n`: S1, S2 … (Swedish M1, M2 …).
     static func split(_ n: Int) -> String {
-        String(localized: "M\(n)", comment: "Kort etikett för mellantid nummer n")
+        String(localized: "S\(n)", comment: "Short label for split number n")
     }
 
     /// −3.2 / +1:02.4

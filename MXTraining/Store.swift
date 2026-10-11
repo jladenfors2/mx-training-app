@@ -15,7 +15,7 @@ enum TimingEvent {
     }
 }
 
-/// Håller alla träningar och sparar dem lokalt som JSON i appens Documents-mapp.
+/// Holds all sessions and saves them locally as JSON in the app's Documents folder.
 @MainActor
 @Observable
 final class Store {
@@ -27,7 +27,7 @@ final class Store {
         load()
     }
 
-    // MARK: - Träningar
+    // MARK: - Sessions
 
     var activeSession: TrainingSession? { sessions.first { !$0.isFinished } }
 
@@ -46,9 +46,9 @@ final class Store {
     }
 
     /// - Parameters:
-    ///   - riderIcons: ikon per åkare, nyckel = `normalizedKey` för namnet.
-    ///   - trackNotes: beskrivning per bana, nyckel = `normalizedKey` för banans namn.
-    ///   - trackPhotos: sparad bild (filnamn) per bana, samma nyckel.
+    ///   - riderIcons: icon per rider, key = the name's `normalizedKey`.
+    ///   - trackNotes: description per track, key = the track name's `normalizedKey`.
+    ///   - trackPhotos: saved photo (file name) per track, same key.
     func startSession(
         title: String,
         riderNames: [String],
@@ -60,7 +60,7 @@ final class Store {
         notes: String? = nil
     ) -> UUID {
         let session = TrainingSession(
-            title: title.trimmed.isEmpty ? String(localized: "Träning") : title.trimmed,
+            title: title.trimmed.isEmpty ? String(localized: "Session") : title.trimmed,
             date: .now,
             riders: riderNames.map { Rider(name: $0.trimmed, icon: riderIcons[$0.normalizedKey]) },
             tracks: trackNames.map {
@@ -78,7 +78,7 @@ final class Store {
         return session.id
     }
 
-    /// Avslutar träningen. Klockor som fortfarande går tas bort.
+    /// Finishes the session. Clocks that are still running are removed.
     func finish(_ id: UUID) {
         update(id) { session in
             session.runs.removeAll(where: \.isRunning)
@@ -86,7 +86,7 @@ final class Store {
         }
     }
 
-    /// Byter (eller tar bort, med `nil`) bilden för en bana. Den gamla bildfilen raderas.
+    /// Replaces (or removes, with `nil`) the photo for a track. The old photo file is deleted.
     func setTrackPhoto(_ fileName: String?, track trackID: UUID, in sessionID: UUID) {
         update(sessionID) { session in
             guard let i = session.tracks.firstIndex(where: { $0.id == trackID }) else { return }
@@ -104,8 +104,8 @@ final class Store {
         }
     }
 
-    /// Sparar en träning som delats från en annan telefon. Finns den redan ersätts den
-    /// (t.ex. när någon delar på nytt efter fler varv), men egna bilder behålls.
+    /// Saves a session shared from another phone. If it already exists it is replaced
+    /// (e.g. when someone shares again after more laps), but your own photos are kept.
     @discardableResult
     func importSession(_ shared: TrainingSession) -> UUID {
         var session = shared
@@ -137,7 +137,7 @@ final class Store {
         save()
     }
 
-    // MARK: - Tidtagning
+    // MARK: - Timing
 
     func startRun(rider: UUID, track: UUID, in sessionID: UUID, at date: Date) -> UUID {
         let run = Run(riderID: rider, trackID: track, start: date)
@@ -152,7 +152,7 @@ final class Store {
         }
     }
 
-    /// Lägger till en mellantid på ett pågående varv.
+    /// Adds a split to a lap in progress.
     func addSplit(_ runID: UUID, in sessionID: UUID, at date: Date) {
         update(sessionID) { session in
             guard let i = session.runs.firstIndex(where: { $0.id == runID }), session.runs[i].isRunning else { return }
@@ -160,7 +160,7 @@ final class Store {
         }
     }
 
-    /// Åkaren bröt varvet – sparas som ett försök utan tid.
+    /// The rider did not finish the lap – saved as an attempt without a time.
     func markDNF(_ runID: UUID, in sessionID: UUID, at date: Date) {
         update(sessionID) { session in
             guard let i = session.runs.firstIndex(where: { $0.id == runID }) else { return }
@@ -199,9 +199,9 @@ final class Store {
         }
     }
 
-    // MARK: - Förslag och jämförelser
+    // MARK: - Suggestions and comparisons
 
-    /// Namn på åkare från tidigare träningar, senaste först.
+    /// Rider names from earlier sessions, most recent first.
     var knownRiderNames: [String] {
         uniqueNames(sessions.sorted { $0.date > $1.date }.flatMap { $0.riders.map(\.name) })
     }
@@ -210,7 +210,7 @@ final class Store {
         uniqueNames(sessions.sorted { $0.date > $1.date }.flatMap { $0.tracks.map(\.name) })
     }
 
-    /// Senaste träningen inom `meters` från positionen – används för att föreslå samma banor igen.
+    /// The latest session within `meters` of the location – used to suggest the same tracks again.
     func nearestSession(latitude: Double, longitude: Double, within meters: Double = 500) -> TrainingSession? {
         let here = CLLocation(latitude: latitude, longitude: longitude)
         return sessions.sorted { $0.date > $1.date }.first { session in
@@ -219,7 +219,7 @@ final class Store {
         }
     }
 
-    /// Ikonen åkaren hade senast, om namnet finns i en tidigare träning.
+    /// The icon the rider had last time, if the name exists in an earlier session.
     func knownIcon(for name: String) -> RiderIcon? {
         let key = name.normalizedKey
         return sessions.sorted { $0.date > $1.date }
@@ -229,7 +229,7 @@ final class Store {
             .displayIcon
     }
 
-    /// Ikon för en åkare som läggs till: samma som förra gången, annars en som ingen annan har.
+    /// Icon for a rider being added: the same as last time, otherwise one nobody else has.
     func suggestedIcon(for name: String, avoiding used: Set<RiderIcon>) -> RiderIcon {
         if let known = knownIcon(for: name) { return known }
         let all = RiderIcon.allCases
@@ -251,8 +251,8 @@ final class Store {
         var id: UUID { session.id }
     }
 
-    /// Alla träningar (äldst först) där åkaren har körda varv på banan.
-    /// Åkare och banor matchas på namn.
+    /// All sessions (oldest first) where the rider has laps on the track.
+    /// Riders and tracks are matched by name.
     func history(riderName: String, trackName: String) -> [HistoryEntry] {
         let riderKey = riderName.normalizedKey
         let trackKey = trackName.normalizedKey
@@ -265,7 +265,7 @@ final class Store {
         }
     }
 
-    /// Bästa tiden senast åkaren körde banan före den här träningen.
+    /// The best time from the last time the rider rode the track before this session.
     func previousBest(riderName: String, trackName: String, before session: TrainingSession) -> TimeInterval? {
         history(riderName: riderName, trackName: trackName)
             .last { $0.session.id != session.id && $0.session.date < session.date }?
@@ -277,7 +277,7 @@ final class Store {
         return names.filter { seen.insert($0.normalizedKey).inserted }
     }
 
-    // MARK: - Lagring
+    // MARK: - Storage
 
     private func load() {
         guard let data = try? Data(contentsOf: fileURL) else { return }
@@ -285,15 +285,15 @@ final class Store {
             sessions = try JSONDecoder().decode([TrainingSession].self, from: data)
             if assignMissingIcons() { save() }
         } catch {
-            // Skriv inte över en fil vi inte kan läsa – flytta undan den.
-            let backup = fileURL.deletingPathExtension().appendingPathExtension("trasig-\(Int(Date.now.timeIntervalSince1970)).json")
+            // Don't overwrite a file we can't read – move it aside.
+            let backup = fileURL.deletingPathExtension().appendingPathExtension("corrupt-\(Int(Date.now.timeIntervalSince1970)).json")
             try? FileManager.default.moveItem(at: fileURL, to: backup)
-            print("Kunde inte läsa sparade träningar: \(error)")
+            print("Couldn't read the saved sessions: \(error)")
         }
     }
 
-    /// Åkare sparade innan ikoner fanns får en ikon: samma som tidigare för samma namn,
-    /// annars en som ingen annan i träningen har. Returnerar `true` om något ändrades.
+    /// Riders saved before icons existed get an icon: the same as before for the same name,
+    /// otherwise one that nobody else in the session has. Returns `true` if anything changed.
     private func assignMissingIcons() -> Bool {
         var iconByName: [String: RiderIcon] = [:]
         var changed = false
@@ -324,7 +324,7 @@ final class Store {
             let data = try JSONEncoder().encode(sessions)
             try data.write(to: fileURL, options: [.atomic])
         } catch {
-            print("Kunde inte spara träningar: \(error)")
+            print("Couldn't save the sessions: \(error)")
         }
     }
 }

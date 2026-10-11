@@ -1,14 +1,14 @@
 import SwiftUI
 
-/// Ett stort tryckbart kort per åkare: tryck för start, tryck igen för stopp.
-/// Medan åkaren är ute finns även knappar för mellantid och DNF.
+/// One big tappable card per rider: tap to start, tap again to stop.
+/// While the rider is out there are also buttons for split and DNF.
 struct RiderTimerCard: View {
     let rider: Rider
     let runningRun: Run?
-    /// Satt om åkaren kör en annan bana än den som är vald.
+    /// Set if the rider is out on a different track than the selected one.
     let otherTrackName: String?
     let stats: LapStats
-    /// Mellantiderna från åkarens bästa varv på banan – för att jämföra live.
+    /// The splits from the rider's best lap on the track – for live comparison.
     let referenceSplits: [TimeInterval]?
     let onTap: () -> Void
     let onSplit: () -> Void
@@ -21,10 +21,10 @@ struct RiderTimerCard: View {
     private let dnfWidth: CGFloat = 56
 
     private var summary: String {
-        guard stats.attempts > 0 else { return String(localized: "Inga varv än") }
-        var parts = stats.count > 0 ? [String(localized: "\(stats.count) varv")] : []
+        guard stats.attempts > 0 else { return String(localized: "No laps yet") }
+        var parts = stats.count > 0 ? [String(localized: "\(stats.count) laps")] : []
         if stats.dnfCount > 0 { parts.append("\(stats.dnfCount) DNF") }
-        if let best = stats.best { parts.append(String(localized: "bäst \(TimeFormat.lap(best))")) }
+        if let best = stats.best { parts.append(String(localized: "best \(TimeFormat.lap(best))")) }
         return parts.joined(separator: " · ")
     }
 
@@ -44,7 +44,7 @@ struct RiderTimerCard: View {
                     Button(action: onSplit) {
                         HStack(spacing: 5) {
                             Image(systemName: "flag.fill")
-                            Text("Mellantid")
+                            Text("Split")
                         }
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
@@ -53,7 +53,7 @@ struct RiderTimerCard: View {
                         .frame(maxWidth: .infinity, minHeight: buttonHeight)
                         .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.22)))
                     }
-                    .accessibilityLabel("Mellantid för \(rider.name)")
+                    .accessibilityLabel("Split for \(rider.name)")
 
                     Button(action: onDNF) {
                         Text("DNF")
@@ -61,13 +61,13 @@ struct RiderTimerCard: View {
                             .frame(width: dnfWidth, height: buttonHeight)
                             .background(RoundedRectangle(cornerRadius: 12).fill(Color.black.opacity(0.3)))
                     }
-                    .accessibilityLabel("\(rider.name) bröt varvet (DNF)")
+                    .accessibilityLabel("\(rider.name) did not finish the lap (DNF)")
                 }
                 .buttonStyle(PressScaleStyle())
             }
 
             Button(action: onTap) {
-                Label(isRunning ? LocalizedStringKey("STOPP") : LocalizedStringKey("START"), systemImage: isRunning ? "stop.fill" : "play.fill")
+                Label(isRunning ? LocalizedStringKey("STOP") : LocalizedStringKey("START"), systemImage: isRunning ? "stop.fill" : "play.fill")
                     .font(.headline)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -98,7 +98,7 @@ struct RiderTimerCard: View {
                             .foregroundStyle(.white)
                             .padding(10)
                     }
-                    .accessibilityLabel("Avbryt tiden för \(rider.name)")
+                    .accessibilityLabel("Cancel the time for \(rider.name)")
                 }
                 Button(action: onExpand) {
                     Image(systemName: "arrow.up.left.and.arrow.down.right")
@@ -106,7 +106,7 @@ struct RiderTimerCard: View {
                         .foregroundStyle(isRunning ? .white : .secondary)
                         .padding(12)
                 }
-                .accessibilityLabel("Visa \(rider.name) i helskärm")
+                .accessibilityLabel("Show \(rider.name) full screen")
             }
         }
         .animation(.snappy(duration: 0.2), value: isRunning)
@@ -131,7 +131,7 @@ struct RiderTimerCard: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
                 }
-                Text(otherTrackName.map { String(localized: "Ute på \($0)") } ?? String(localized: "Varv \(stats.attempts + 1) pågår"))
+                Text(otherTrackName.map { String(localized: "Out on \($0)") } ?? String(localized: "Lap \(stats.attempts + 1) in progress"))
                     .font(.caption.weight(.medium))
                     .opacity(0.9)
                 if let split = run.splitTimes.last {
@@ -156,7 +156,7 @@ struct RiderTimerCard: View {
     }
 }
 
-/// "M2 2:31.4 −0.8" – senaste mellantiden och skillnaden mot åkarens bästa varv vid samma punkt.
+/// "S2 2:31.4 −0.8" – the latest split and the difference from the rider's best lap at the same point.
 private struct LatestSplit: View {
     let number: Int
     let time: TimeInterval

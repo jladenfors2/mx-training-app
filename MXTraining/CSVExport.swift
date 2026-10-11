@@ -2,7 +2,7 @@ import CoreTransferable
 import Foundation
 import UniformTypeIdentifiers
 
-/// Exporterar en träning som CSV (semikolon-separerad så att den öppnas rätt i svensk Excel/Numbers).
+/// Exports a session as CSV (semicolon-separated so it opens correctly in Swedish Excel/Numbers).
 struct CSVExport: Transferable {
     let session: TrainingSession
 
@@ -18,7 +18,7 @@ struct CSVExport: Transferable {
         let date = session.date.formatted(date: .numeric, time: .shortened)
         let place = session.site?.placeName ?? ""
         let conditions = session.conditions.map(\.label).joined(separator: ", ")
-        var lines = [String(localized: "Datum;Träning;Plats;Förhållanden;Bana;Banbeskrivning;Åkare;Varv;Tid (s);Tid;Mellantider", comment: "CSV-rubrikrad, behåll semikolon")]
+        var lines = [String(localized: "Date;Session;Place;Conditions;Track;Track description;Rider;Lap;Time (s);Time;Splits", comment: "CSV header row, keep the semicolons")]
         for track in session.tracks {
             for rider in session.riders {
                 for (index, run) in session.completedRuns(rider: rider.id, track: track.id).enumerated() {
@@ -43,7 +43,7 @@ struct CSVExport: Transferable {
 }
 
 extension TrainingSession {
-    /// "Dagspass i Täby · blött 2026-10-09.pdf" – utan tecken som inte får finnas i filnamn.
+    /// "Day session at Täby · wet 2026-10-09.pdf" – without characters that are not allowed in file names.
     func exportFileName(extension ext: String) -> String {
         let unsafe = CharacterSet(charactersIn: "/\\:?%*|\"<>")
         let safeTitle = title.components(separatedBy: unsafe).joined(separator: "-")

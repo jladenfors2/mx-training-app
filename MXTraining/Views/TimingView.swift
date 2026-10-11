@@ -4,7 +4,7 @@ import UIKit
 struct TimingView: View {
     @Environment(Store.self) private var store
     let sessionID: UUID
-    /// Anropas med `true` när träningen avslutats, `false` när vyn bara stängs.
+    /// Called with `true` when the session has been finished, `false` when the view is just closed.
     var onClose: (_ finished: Bool) -> Void
 
     @State private var selectedTrackID: UUID?
@@ -16,10 +16,10 @@ struct TimingView: View {
     @State private var showAddTrack = false
     @State private var newName = ""
     @State private var trackDetail: TrackRef?
-    /// Satt när en åkare visas i helskärm (svep för att byta åkare).
+    /// Set when a rider is shown in full screen (swipe to switch riders).
     @State private var focusedRiderID: UUID?
 
-    /// Skydd mot att ett dubbeltryck startar och direkt stoppar klockan.
+    /// Guards against a double tap starting and immediately stopping the clock.
     private let minimumRunTime: TimeInterval = 1.5
 
     var body: some View {
@@ -33,7 +33,7 @@ struct TimingView: View {
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
             #if DEBUG
-            // Skärmbildsläge: -demoTrack <index> -demoFocus <åkare>
+            // Screenshot mode: -demoTrack <index> -demoFocus <rider>
             if let session = store.session(sessionID) {
                 let defaults = UserDefaults.standard
                 if defaults.object(forKey: "demoTrack") != nil, session.tracks.indices.contains(defaults.integer(forKey: "demoTrack")) {
@@ -63,7 +63,7 @@ struct TimingView: View {
                         if let photo = track.photoFileName {
                             TrackThumbnail(fileName: photo, size: 40)
                         }
-                        Text(track.trimmedNotes ?? String(localized: "Visa bild"))
+                        Text(track.trimmedNotes ?? String(localized: "Show photo"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .lineLimit(2)
@@ -134,7 +134,7 @@ struct TimingView: View {
             } label: {
                 HStack {
                     Image(systemName: "flag.checkered")
-                    Text("Avsluta träning")
+                    Text("Finish session")
                 }
                 .font(.headline)
                 .frame(maxWidth: .infinity)
@@ -150,85 +150,85 @@ struct TimingView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                Button("Stäng") { onClose(false) }
+                Button("Close") { onClose(false) }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
-                Button("Ångra", systemImage: "arrow.uturn.backward") { undo() }
+                Button("Undo", systemImage: "arrow.uturn.backward") { undo() }
                     .disabled(undoStack.isEmpty)
-                Button(focusedRiderID == nil ? LocalizedStringKey("En åkare i taget") : LocalizedStringKey("Alla åkare"),
+                Button(focusedRiderID == nil ? LocalizedStringKey("One rider at a time") : LocalizedStringKey("All riders"),
                        systemImage: focusedRiderID == nil ? "rectangle.portrait" : "square.grid.2x2") {
                     withAnimation(.snappy) {
-                        // Börja med en åkare som är ute, annars den första.
+                        // Start with a rider who is out, otherwise the first one.
                         focusedRiderID = focusedRiderID == nil
                             ? (session.runs.first(where: \.isRunning)?.riderID ?? session.riders.first?.id)
                             : nil
                     }
                 }
                 .disabled(session.riders.isEmpty)
-                Menu("Mer", systemImage: "ellipsis.circle") {
-                    Button("Visa tider", systemImage: "tablecells") { showResults = true }
-                    Button("Lägg till åkare", systemImage: "person.badge.plus") {
+                Menu("More", systemImage: "ellipsis.circle") {
+                    Button("Show times", systemImage: "tablecells") { showResults = true }
+                    Button("Add rider", systemImage: "person.badge.plus") {
                         newName = ""
                         showAddRider = true
                     }
-                    Button("Lägg till bana", systemImage: "plus.square.on.square") {
+                    Button("Add track", systemImage: "plus.square.on.square") {
                         newName = ""
                         showAddTrack = true
                     }
-                    Button("Bild och beskrivning – \(track.name)", systemImage: "camera") {
+                    Button("Photo and description – \(track.name)", systemImage: "camera") {
                         trackDetail = TrackRef(id: track.id)
                     }
                     Divider()
-                    Button("Radera träningen", systemImage: "trash", role: .destructive) {
+                    Button("Delete session", systemImage: "trash", role: .destructive) {
                         showDiscardConfirm = true
                     }
                 }
             }
         }
-        .confirmationDialog("Avsluta träningen?", isPresented: $showFinishConfirm, titleVisibility: .visible) {
-            Button("Avsluta och visa resultat") {
+        .confirmationDialog("Finish the session?", isPresented: $showFinishConfirm, titleVisibility: .visible) {
+            Button("Finish and show results") {
                 store.finish(sessionID)
-                // Beskrivningen skrivs i bakgrunden och syns sedan i historiken.
+                // The description is written in the background and then shows up in the history.
                 Task { [store, sessionID] in await store.writeNotes(for: sessionID) }
                 onClose(true)
             }
-            Button("Fortsätt köra", role: .cancel) {}
+            Button("Keep riding", role: .cancel) {}
         } message: {
             if session.runningCount > 0 {
-                Text("\(session.runningCount) åkare har klockan igång. De tiderna sparas inte.")
+                Text("\(session.runningCount) riders have the clock running. Those times won't be saved.")
             } else {
-                Text("Träningen sparas, får en beskrivning och kan jämföras med senare träningar.")
+                Text("The session is saved, gets a description and can be compared with later sessions.")
             }
         }
-        .confirmationDialog("Radera hela träningen?", isPresented: $showDiscardConfirm, titleVisibility: .visible) {
-            Button("Radera", role: .destructive) {
+        .confirmationDialog("Delete the whole session?", isPresented: $showDiscardConfirm, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
                 store.delete(sessionID)
                 onClose(false)
             }
         } message: {
-            Text("Alla tider från den här träningen försvinner.")
+            Text("All times from this session will be deleted.")
         }
-        .alert("Ny åkare", isPresented: $showAddRider) {
-            TextField("Namn", text: $newName)
-            Button("Lägg till") {
+        .alert("New rider", isPresented: $showAddRider) {
+            TextField("Name", text: $newName)
+            Button("Add") {
                 let name = newName.trimmed
                 guard !name.isEmpty else { return }
                 let used = Set(store.session(sessionID)?.riders.map(\.displayIcon) ?? [])
                 let rider = Rider(name: name, icon: store.suggestedIcon(for: name, avoiding: used))
                 store.update(sessionID) { $0.riders.append(rider) }
             }
-            Button("Avbryt", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         }
-        .alert("Ny bana", isPresented: $showAddTrack) {
-            TextField("Namn", text: $newName)
-            Button("Lägg till") {
+        .alert("New track", isPresented: $showAddTrack) {
+            TextField("Name", text: $newName)
+            Button("Add") {
                 let name = newName.trimmed
                 guard !name.isEmpty else { return }
                 let track = Track(name: name)
                 store.update(sessionID) { $0.tracks.append(track) }
                 selectedTrackID = track.id
             }
-            Button("Avbryt", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         }
         .sheet(item: $trackDetail) { ref in
             TrackDetailSheet(sessionID: sessionID, trackID: ref.id)
@@ -238,7 +238,7 @@ struct TimingView: View {
                 ResultsView(sessionID: sessionID)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button("Klar") { showResults = false }
+                            Button("Done") { showResults = false }
                         }
                     }
             }
@@ -283,7 +283,7 @@ struct TimingView: View {
                         .background(Circle().fill(Theme.card))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Lägg till bana")
+                .accessibilityLabel("Add track")
             }
             .padding(.horizontal)
             .padding(.vertical, 10)
@@ -291,7 +291,7 @@ struct TimingView: View {
         .background(.bar)
     }
 
-    // MARK: - Tidtagning
+    // MARK: - Timing
 
     private func tap(rider: Rider, track: Track, session: TrainingSession) {
         let now = Date.now
@@ -309,7 +309,7 @@ struct TimingView: View {
 
     private func split(_ run: Run) {
         let now = Date.now
-        // Skydd mot dubbeltryck: minst en sekund sedan start/förra mellantiden.
+        // Double-tap guard: at least one second since the start/previous split.
         let previous = run.splits?.last ?? run.start
         guard now.timeIntervalSince(previous) >= 1 else { return }
         store.addSplit(run.id, in: sessionID, at: now)

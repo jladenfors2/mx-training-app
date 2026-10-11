@@ -1,7 +1,7 @@
 import Foundation
 
-/// Delning av en träning mellan telefoner som har MX Training: en läsbar text för alla
-/// plus en `.mxtraining`-fil som appen kan öppna.
+/// Sharing a session between phones that have MX Training: readable text for everyone
+/// plus an `.mxtraining` file that the app can open.
 enum SessionSharing {
     static let fileExtension = "mxtraining"
     static let format = "mxtraining-pass"
@@ -19,13 +19,13 @@ enum SessionSharing {
 
         var errorDescription: String? {
             switch self {
-            case .notAnMXTrainingFile: String(localized: "Filen är ingen träning från MX Training.")
-            case .newerVersion: String(localized: "Träningen är delad från en nyare version av MX Training. Uppdatera appen och försök igen.")
+            case .notAnMXTrainingFile: String(localized: "The file is not a session from MX Training.")
+            case .newerVersion: String(localized: "The session was shared from a newer version of MX Training. Update the app and try again.")
             }
         }
     }
 
-    /// Träningen utan bilder, GPS-position och pågående varv.
+    /// The session without photos, GPS location and laps in progress.
     static func shareable(_ session: TrainingSession) -> TrainingSession {
         var copy = session
         copy.runs.removeAll(where: \.isRunning)
@@ -52,21 +52,21 @@ enum SessionSharing {
         return shareable(file.session)
     }
 
-    /// Skriver delningsfilen till en temporär mapp.
+    /// Writes the share file to a temporary folder.
     static func writeFile(for session: TrainingSession) throws -> URL {
         let url = FileManager.default.temporaryDirectory.appending(path: session.exportFileName(extension: fileExtension))
         try encode(session).write(to: url, options: .atomic)
         return url
     }
 
-    /// Läser en fil som öppnats från t.ex. Meddelanden eller Filer.
+    /// Reads a file opened from e.g. Messages or Files.
     static func read(_ url: URL) throws -> TrainingSession {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         return try decode(Data(contentsOf: url))
     }
 
-    /// Läsbar sammanfattning för meddelandet – fungerar även för den som inte har appen.
+    /// Readable summary for the message – works for people who don't have the app too.
     static func summary(_ session: TrainingSession) -> String {
         var lines = ["🏁 \(session.title)"]
         var details = [session.date.formatted(.dateTime.day().month(.wide).year().locale(AppLanguage.locale))]
@@ -87,18 +87,18 @@ enum SessionSharing {
             lines.append("▶︎ \(track.name)")
             for (index, entry) in ranked.enumerated() {
                 guard let best = entry.stats.best else {
-                    // Bara DNF på banan.
+                    // Only DNF on this track.
                     let times = entry.stats.dnfCount > 1 ? " ×\(entry.stats.dnfCount)" : ""
                     lines.append("– \(entry.rider.name) DNF\(times)")
                     continue
                 }
-                var extra = [String(localized: "\(entry.stats.count) varv")]
+                var extra = [String(localized: "\(entry.stats.count) laps")]
                 if entry.stats.dnfCount > 0 { extra.append("\(entry.stats.dnfCount) DNF") }
                 lines.append("\(index + 1). \(entry.rider.name) \(TimeFormat.lap(best)) (\(extra.joined(separator: ", ")))")
             }
         }
         lines.append("")
-        lines.append(String(localized: "Har du MX Training? Öppna den bifogade filen så sparas tiderna hos dig."))
+        lines.append(String(localized: "Have MX Training? Open the attached file to save the times in your app."))
         return lines.joined(separator: "\n")
     }
 }

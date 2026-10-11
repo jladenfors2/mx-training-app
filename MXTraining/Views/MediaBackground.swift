@@ -3,8 +3,8 @@ import Observation
 import SwiftUI
 import UIKit
 
-/// Spelar bakgrundsfilmerna (i halv hastighet) och bilderna (med långsam zoom) i tur och ordning.
-/// Delas av alla skärmar så att bakgrunden fortsätter när man byter vy.
+/// Plays the background videos (at half speed) and photos (with a slow zoom) in turn.
+/// Shared by all screens so the background keeps playing when you switch views.
 @MainActor
 @Observable
 final class BackgroundCarousel {
@@ -28,17 +28,17 @@ final class BackgroundCarousel {
 
     private init() {
         func video(_ n: Int) -> Item? {
-            Bundle.main.url(forResource: "bakgrund-film-\(n)", withExtension: "mp4").map(Item.video)
+            Bundle.main.url(forResource: "background-video-\(n)", withExtension: "mp4").map(Item.video)
         }
-        // Blanda film och bild så att det inte blir två stillbilder i rad.
+        // Mix videos and photos so there are never two stills in a row.
         items = [video(1), Self.photo(1), video(2), video(3), Self.photo(2), video(4)].compactMap { $0 }
-        // Bakgrunden är ljudlös och ska aldrig avbryta musik som spelas.
+        // The background is silent and must never interrupt music that is playing.
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: .mixWithOthers)
     }
 
-    /// En stillbild ur bakgrundsmaterialet – för skärmar som inte ska ha film.
+    /// A still from the background material – for screens that shouldn't play video.
     nonisolated static func photo(_ n: Int) -> Item? {
-        Bundle.main.path(forResource: "bakgrund-bild-\(n)", ofType: "jpg")
+        Bundle.main.path(forResource: "background-photo-\(n)", ofType: "jpg")
             .flatMap(UIImage.init(contentsOfFile:))
             .map(Item.photo)
     }
@@ -77,7 +77,7 @@ final class BackgroundCarousel {
         if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
         endObserver = nil
 
-        // Låt föregående film rulla vidare medan den tonas ut.
+        // Let the previous video keep playing while it fades out.
         if previous != index, let old = players[previous] {
             Task {
                 try? await Task.sleep(for: .seconds(2))
@@ -110,7 +110,7 @@ final class BackgroundCarousel {
     }
 }
 
-/// Suddig, mörkad och långsamt rörlig bakgrund av filmer och bilder från träningarna.
+/// Blurred, darkened and slowly moving background of videos and photos from the sessions.
 struct MediaBackground: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let carousel = BackgroundCarousel.shared
@@ -142,9 +142,9 @@ struct MediaBackground: View {
     }()
 }
 
-/// Stillastående suddig bakgrund – t.ex. under tidtagningen, där filmen skulle dra batteri i timmar.
+/// Still, blurred background – e.g. during timing, where video would drain the battery for hours.
 struct StillBackground: View {
-    /// Egen bild (t.ex. dagens platsbild). Annars används en bild ur bakgrundsmaterialet.
+    /// A custom photo (e.g. today's photo of the place). Otherwise a photo from the background material is used.
     var fileName: String?
     @State private var image: UIImage?
 
@@ -165,7 +165,7 @@ struct StillBackground: View {
     }
 }
 
-/// Oskärpa + mörk toning så att text och kort syns tydligt ovanpå.
+/// Blur + dark tint so text and cards stand out clearly on top.
 private struct BackdropTreatment: ViewModifier {
     func body(content: Content) -> some View {
         content

@@ -1,7 +1,7 @@
 import PhotosUI
 import SwiftUI
 
-/// Meny med "Ta bild" och "Välj bild". Bilden skalas ner och roteras rätt innan den lämnas över.
+/// Menu with "Take photo" and "Choose photo". The photo is scaled down and rotated upright before it is handed over.
 struct PhotoSourceMenu<Label: View>: View {
     var onImage: (UIImage) -> Void
     @ViewBuilder var label: () -> Label
@@ -13,9 +13,9 @@ struct PhotoSourceMenu<Label: View>: View {
     var body: some View {
         Menu {
             if CameraPicker.isAvailable {
-                Button("Ta bild", systemImage: "camera") { showCamera = true }
+                Button("Take photo", systemImage: "camera") { showCamera = true }
             }
-            Button("Välj bild", systemImage: "photo.on.rectangle") { showLibrary = true }
+            Button("Choose photo", systemImage: "photo.on.rectangle") { showLibrary = true }
         } label: {
             label()
         }
@@ -37,7 +37,7 @@ struct PhotoSourceMenu<Label: View>: View {
     }
 }
 
-/// Kvadratisk miniatyr av en bild i minnet eller på disk.
+/// Square thumbnail of a photo in memory or on disk.
 struct TrackThumbnail: View {
     var image: UIImage?
     var fileName: String?
@@ -62,7 +62,7 @@ struct TrackThumbnail: View {
     }
 }
 
-/// Bild och beskrivning för en bana – sparas direkt.
+/// Photo and description for a track – saved immediately.
 struct TrackDetailSheet: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -87,34 +87,34 @@ struct TrackDetailSheet: View {
                     PhotoSourceMenu { image in
                         store.setTrackPhoto(PhotoStorage.save(image), track: trackID, in: sessionID)
                     } label: {
-                        SwiftUI.Label(track?.photoFileName == nil ? LocalizedStringKey("Fota banan") : LocalizedStringKey("Byt bild"), systemImage: "camera")
+                        SwiftUI.Label(track?.photoFileName == nil ? LocalizedStringKey("Take a photo of the track") : LocalizedStringKey("Change photo"), systemImage: "camera")
                     }
                     if track?.photoFileName != nil {
-                        Button("Ta bort bild", systemImage: "trash", role: .destructive) {
+                        Button("Remove photo", systemImage: "trash", role: .destructive) {
                             store.setTrackPhoto(nil, track: trackID, in: sessionID)
                         }
                     }
                 } header: {
-                    Text("Bild")
+                    Text("Photo")
                 }
 
                 Section {
-                    TextField("T.ex. stenparti efter bron, rötter i nedförsbacken", text: Binding(
+                    TextField("E.g. rock section after the bridge, roots on the downhill", text: Binding(
                         get: { track?.notes ?? "" },
                         set: { store.setTrackNotes($0, track: trackID, in: sessionID) }
                     ), axis: .vertical)
                     .lineLimit(3...10)
                 } header: {
-                    Text("Beskrivning")
+                    Text("Description")
                 } footer: {
-                    Text("Bild och beskrivning kommer med i resultatet och PDF:en.")
+                    Text("The photo and description are included in the results and the PDF.")
                 }
             }
-            .navigationTitle(track?.name ?? String(localized: "Bana"))
+            .navigationTitle(track?.name ?? String(localized: "Track"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Klar") { dismiss() }
+                    Button("Done") { dismiss() }
                 }
             }
         }

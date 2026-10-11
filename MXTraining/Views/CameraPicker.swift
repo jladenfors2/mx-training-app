@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Systemkameran inbäddad i SwiftUI.
+/// The system camera embedded in SwiftUI.
 struct CameraPicker: UIViewControllerRepresentable {
     var onImage: (UIImage) -> Void
     @Environment(\.dismiss) private var dismiss

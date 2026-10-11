@@ -1,7 +1,7 @@
 import SwiftUI
 
 
-/// Lägger ut vyer i rader som bryts när bredden tar slut.
+/// Lays out views in rows that wrap when the width runs out.
 struct FlowLayout: Layout {
     var spacing: CGFloat = 8
 
@@ -38,7 +38,7 @@ struct FlowLayout: Layout {
     }
 }
 
-/// Alla förhållanden som chips – tryck för att slå av/på.
+/// All conditions as chips – tap to toggle.
 struct ConditionPicker: View {
     @Binding var selection: Set<Condition>
 
@@ -73,7 +73,7 @@ struct ConditionPicker: View {
     }
 }
 
-/// Visar valda förhållanden (ej redigerbart).
+/// Shows the selected conditions (read-only).
 struct ConditionBadges: View {
     let conditions: [Condition]
 
@@ -90,7 +90,7 @@ struct ConditionBadges: View {
     }
 }
 
-/// Ikon + text på en rad. (`Label` får listlayout inuti formulär och bryter texten.)
+/// Icon + text on one line. (`Label` gets list layout inside forms and wraps the text.)
 private struct ConditionChipLabel: View {
     let condition: Condition
 
@@ -104,7 +104,7 @@ private struct ConditionChipLabel: View {
     }
 }
 
-/// Platsbild från disk. Laddas i bakgrunden.
+/// Photo of the place from disk. Loaded in the background.
 struct SessionPhoto: View {
     let fileName: String
     var thumbnailSize: CGFloat?

@@ -6,7 +6,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>MX Training-pass</string>
+			<string>MX Training session</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
@@ -23,7 +23,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>se.ladenfors.mxtraining.session</string>
 			<key>UTTypeDescription</key>
-			<string>MX Training-pass</string>
+			<string>MX Training session</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>

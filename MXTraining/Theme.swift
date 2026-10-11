@@ -10,33 +10,33 @@ extension Color {
         )
     }
 
-    /// Appens orange (#EE5A1F). `Color.accentColor` blir systemblå när vyer ritas till PDF.
+    /// The app's orange (#EE5A1F). `Color.accentColor` turns system blue when views are rendered to PDF.
     static let brand = Color("AccentColor")
 }
 
-/// Färger hämtade ur bilder och filmer från träningarna:
-/// grus, sand, lera och tallskog – plus orange handskydd, röd tröja,
-/// grön Kawasaki och den gula START SP1-skylten.
+/// Colours taken from photos and videos of the sessions:
+/// gravel, sand, mud and pine forest – plus orange hand guards, a red jersey,
+/// a green Kawasaki and the yellow START SP1 sign.
 enum Theme {
-    /// Nästan svart jordbrun – bakgrund.
+    /// Almost black earth brown – background.
     static let night = Color(hex: 0x171412)
-    /// Mörk lera – kort och listrader.
+    /// Dark mud – cards and list rows.
     static let mud = Color(hex: 0x2A2824)
     static let dust = Color(hex: 0x938877)
     static let sand = Color(hex: 0xB6AC95)
     static let pine = Color(hex: 0x434539)
-    /// Röd tröja – klockan går.
+    /// Red jersey – the clock is running.
     static let race = Color(hex: 0xD32F2F)
-    /// Grön Kawasaki – start.
+    /// Green Kawasaki – start.
     static let lime = Color(hex: 0x6CC24A)
-    /// Gul startskylt – snabbaste tid.
+    /// Yellow start sign – fastest time.
     static let sign = Color(hex: 0xE8D83A)
 
-    /// Kort och listrader ovanpå den rörliga bakgrunden.
+    /// Cards and list rows on top of the moving background.
     static let card = Color(hex: 0x2A2824, opacity: 0.84)
 }
 
-/// Lista/formulär med den rörliga bakgrunden bakom och halvgenomskinliga rader.
+/// List/form with the moving background behind it and semi-transparent rows.
 struct ThemedList<Content: View>: View {
     @ViewBuilder var content: Content
 
