@@ -16,6 +16,8 @@ struct FocusedRiderView: View {
     let onLap: () -> Void
     let onDNF: () -> Void
     let onCancel: () -> Void
+    /// Clears all of the rider's laps on the track (when the clock isn't running).
+    var onClearAll: () -> Void = {}
     let onCollapse: () -> Void
 
     private var isRunning: Bool { runningRun != nil }
@@ -129,14 +131,14 @@ struct FocusedRiderView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Spacer()
-            if isRunning && isCoach {
-                Button(action: onCancel) {
+            if isCoach && (isRunning || stats.attempts > 0) {
+                Button(action: isRunning ? onCancel : onClearAll) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.title)
                         .symbolRenderingMode(.hierarchical)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Cancel the time for \(rider.name)")
+                .accessibilityLabel(isRunning ? Text("Clear the time for \(rider.name)") : Text("Clear all laps for \(rider.name)"))
             }
             Button(action: onCollapse) {
                 Image(systemName: "arrow.down.right.and.arrow.up.left")

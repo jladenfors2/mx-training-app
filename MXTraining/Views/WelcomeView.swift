@@ -22,7 +22,7 @@ struct WelcomeView: View {
         Feature(symbol: "flag.fill", riderIcon: nil, title: String(localized: "Section times"),
                 text: String(localized: "Tap Section time during the lap and see right away whether the rider is ahead of or behind their best lap.")),
         Feature(symbol: "xmark.octagon", riderIcon: nil, title: String(localized: "DNF and undo"),
-                text: String(localized: "DNF when someone doesn't finish, ✕ if the time went wrong and the undo arrow if you tapped by mistake.")),
+                text: String(localized: "DNF when someone doesn't finish, ✕ to clear a time that went wrong – or all of a rider's laps – and the undo arrow if you tapped by mistake.")),
         Feature(symbol: "tablecells", riderIcon: nil, title: String(localized: "Results"),
                 text: String(localized: "Lap times, best and average, comparison with last time, sector times and ideal lap – the sum of the rider's best sectors.")),
         Feature(symbol: "square.and.arrow.up", riderIcon: nil, title: String(localized: "Share"),

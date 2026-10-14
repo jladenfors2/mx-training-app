@@ -18,9 +18,13 @@ struct RiderTimerCard: View {
     let onLap: () -> Void
     let onDNF: () -> Void
     let onCancel: () -> Void
+    /// Clears all of the rider's laps on the track (when the clock isn't running).
+    var onClearAll: () -> Void = {}
     let onExpand: () -> Void
 
     private var isRunning: Bool { runningRun != nil }
+    /// ✕ clears the running time, or all laps on the track when the clock isn't running. Coach only.
+    private var showsClear: Bool { isCoach && (isRunning || stats.attempts > 0) }
     private let buttonHeight: CGFloat = 42
     private let dnfWidth: CGFloat = 56
 
@@ -128,15 +132,15 @@ struct RiderTimerCard: View {
         )
         .overlay(alignment: .topTrailing) {
             HStack(spacing: 0) {
-                if isRunning && isCoach {
-                    Button(action: onCancel) {
+                if showsClear {
+                    Button(action: isRunning ? onCancel : onClearAll) {
                         Image(systemName: "xmark.circle.fill")
                             .font(.title2)
                             .symbolRenderingMode(.hierarchical)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(isRunning ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
                             .padding(10)
                     }
-                    .accessibilityLabel("Cancel the time for \(rider.name)")
+                    .accessibilityLabel(isRunning ? Text("Clear the time for \(rider.name)") : Text("Clear all laps for \(rider.name)"))
                 }
                 Button(action: onExpand) {
                     Image(systemName: "arrow.up.left.and.arrow.down.right")
@@ -148,6 +152,15 @@ struct RiderTimerCard: View {
             }
         }
         .animation(.snappy(duration: 0.2), value: isRunning)
+        // Long press: clear a time started by mistake.
+        .contextMenu {
+            if isRunning && isCoach {
+                Button("Clear the time", systemImage: "xmark.circle", role: .destructive, action: onCancel)
+            }
+            if !isRunning && isCoach && stats.attempts > 0 {
+                Button("Clear all laps", systemImage: "xmark.bin", role: .destructive, action: onClearAll)
+            }
+        }
     }
 
     @ViewBuilder
@@ -159,7 +172,7 @@ struct RiderTimerCard: View {
                     .font(.headline)
                     .lineLimit(1)
             }
-            .padding(.trailing, isRunning && isCoach ? 66 : 30)
+            .padding(.trailing, showsClear ? 66 : 30)
 
             if let run = runningRun {
                 TimelineView(.periodic(from: run.start, by: 0.1)) { context in

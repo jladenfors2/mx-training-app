@@ -19,6 +19,10 @@ struct TimingView: View {
     @State private var trackDetail: TrackRef?
     /// Set when a rider is shown in full screen (swipe to switch riders).
     @State private var focusedRiderID: UUID?
+    /// A running time to clear, after the user has confirmed.
+    @State private var runToClear: ClearRef?
+    /// All of a rider's laps on a track to clear, after the user has confirmed.
+    @State private var lapsToClear: ClearAllRef?
     /// The live link to share, once it has been created.
     @State private var liveLink: URL?
     @State private var liveError: String?
@@ -67,6 +71,28 @@ struct TimingView: View {
         .sheet(item: Binding(get: { liveLink.map(LinkRef.init) }, set: { liveLink = $0?.url })) { ref in
             ActivityView(items: [String(localized: "Join the session in MX Training and take section times:"), ref.url])
                 .presentationDetents([.medium, .large])
+        }
+        .confirmationDialog(
+            runToClear.map { String(localized: "Clear the time for \($0.riderName)?") } ?? "",
+            isPresented: Binding(get: { runToClear != nil }, set: { if !$0 { runToClear = nil } }),
+            titleVisibility: .visible,
+            presenting: runToClear
+        ) { ref in
+            Button("Clear the time", role: .destructive) { cancel(ref.run) }
+            Button("Keep riding", role: .cancel) {}
+        } message: { _ in
+            Text("The lap in progress is removed. Finished laps are kept.")
+        }
+        .confirmationDialog(
+            lapsToClear.map { String(localized: "Clear all laps for \($0.riderName) on \($0.trackName)?") } ?? "",
+            isPresented: Binding(get: { lapsToClear != nil }, set: { if !$0 { lapsToClear = nil } }),
+            titleVisibility: .visible,
+            presenting: lapsToClear
+        ) { ref in
+            Button("Clear all laps", role: .destructive) { clearAll(ref.runIDs) }
+            Button("Cancel", role: .cancel) {}
+        } message: { ref in
+            Text("\(ref.runIDs.count) laps are removed. This can't be undone.")
         }
         .alert("Couldn't share live", isPresented: Binding(get: { liveError != nil }, set: { if !$0 { liveError = nil } })) {
             Button("OK", role: .cancel) {}
@@ -124,7 +150,8 @@ struct TimingView: View {
                             onSplit: { if let running { split(running) } },
                             onLap: { if let running { lap(running) } },
                             onDNF: { if let running { didNotFinish(running) } },
-                            onCancel: { if let running { cancel(running) } },
+                            onCancel: { if let running { runToClear = ClearRef(run: running, riderName: rider.name) } },
+                            onClearAll: { askClearAll(rider: rider, track: track, session: session) },
                             onCollapse: { withAnimation(.snappy) { focusedRiderID = nil } }
                         )
                         .tag(rider.id)
@@ -149,7 +176,8 @@ struct TimingView: View {
                                 onSplit: { if let running { split(running) } },
                                 onLap: { if let running { lap(running) } },
                                 onDNF: { if let running { didNotFinish(running) } },
-                                onCancel: { if let running { cancel(running) } },
+                                onCancel: { if let running { runToClear = ClearRef(run: running, riderName: rider.name) } },
+                                onClearAll: { askClearAll(rider: rider, track: track, session: session) },
                                 onExpand: { withAnimation(.snappy) { focusedRiderID = rider.id } }
                             )
                         }
@@ -410,6 +438,22 @@ struct TimingView: View {
         }
     }
 
+    private func askClearAll(rider: Rider, track: Track, session: TrainingSession) {
+        let runIDs = session.completedRuns(rider: rider.id, track: track.id).map(\.id)
+        guard session.isCoach, !runIDs.isEmpty else { return }
+        lapsToClear = ClearAllRef(riderName: rider.name, trackName: track.name, runIDs: runIDs)
+    }
+
+    private func clearAll(_ runIDs: [UUID]) {
+        guard store.session(sessionID)?.isCoach == true else { return }
+        for id in runIDs {
+            store.deleteRun(id, in: sessionID)
+            live.publish(.cancel(runID: id), in: sessionID, store: store)
+        }
+        undoStack.removeAll { event in runIDs.contains { event.involves($0) } }
+        UINotificationFeedbackGenerator().notificationOccurred(.warning)
+    }
+
     private func undo() {
         guard store.session(sessionID)?.isCoach == true, let event = undoStack.popLast() else { return }
         store.undo(event, in: sessionID)
@@ -543,6 +587,19 @@ private struct LiveBadge: View {
         default: Theme.sign
         }
     }
+}
+
+private struct ClearAllRef: Identifiable {
+    let riderName: String
+    let trackName: String
+    let runIDs: [UUID]
+    var id: [UUID] { runIDs }
+}
+
+private struct ClearRef: Identifiable {
+    let run: Run
+    let riderName: String
+    var id: UUID { run.id }
 }
 
 private struct LinkRef: Identifiable {

@@ -134,6 +134,46 @@
         }
       }
     },
+    "%lld laps are removed. This can't be undone." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lap is removed. This can't be undone."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld laps are removed. This can't be undone."
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld varv tas bort. Det går inte att ångra."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld varv tas bort. Det går inte att ångra."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld laps%@ · avg %@" : {
       "localizations" : {
         "sv" : {
@@ -626,16 +666,6 @@
         }
       }
     },
-    "Cancel the time for %@" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avbryt tiden för %@"
-          }
-        }
-      }
-    },
     "Chain" : {
       "comment" : "MX part (icon)",
       "localizations" : {
@@ -683,6 +713,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Välj bild"
+          }
+        }
+      }
+    },
+    "Clear all laps" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa alla varv"
+          }
+        }
+      }
+    },
+    "Clear all laps for %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa alla varv för %@"
+          }
+        }
+      }
+    },
+    "Clear all laps for %@ on %@?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa alla varv för %@ på %@?"
+          }
+        }
+      }
+    },
+    "Clear the time" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa tiden"
+          }
+        }
+      }
+    },
+    "Clear the time for %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa tiden för %@"
+          }
+        }
+      }
+    },
+    "Clear the time for %@?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa tiden för %@?"
           }
         }
       }
@@ -919,12 +1009,12 @@
         }
       }
     },
-    "DNF when someone doesn't finish, ✕ if the time went wrong and the undo arrow if you tapped by mistake." : {
+    "DNF when someone doesn't finish, ✕ to clear a time that went wrong – or all of a rider's laps – and the undo arrow if you tapped by mistake." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DNF när någon bryter, ✕ om tiden blev fel och ångra-pilen om du råkade trycka fel."
+            "value" : "DNF när någon bryter, ✕ för att rensa en tid som blev fel – eller alla en åkares varv – och ångra-pilen om du råkade trycka fel."
           }
         }
       }
@@ -2471,6 +2561,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filen är ingen träning från MX Training."
+          }
+        }
+      }
+    },
+    "The lap in progress is removed. Finished laps are kept." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varvet som pågår tas bort. Avslutade varv finns kvar."
           }
         }
       }
