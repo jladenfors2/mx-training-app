@@ -94,6 +94,13 @@ struct TimingView: View {
         } message: { ref in
             Text("\(ref.runIDs.count) laps are removed. This can't be undone.")
         }
+        .overlay {
+            if creatingLink {
+                ProgressView("Creating the live link…")
+                    .padding(24)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card))
+            }
+        }
         .alert("Couldn't share live", isPresented: Binding(get: { liveError != nil }, set: { if !$0 { liveError = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {

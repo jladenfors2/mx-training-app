@@ -24,9 +24,12 @@ final class LiveSync {
         case sessionMissing
         case shareFailed
         case notALiveSession
+        /// iCloud said no – the technical reason is shown too, for troubleshooting.
+        case iCloudRefused(String)
 
         var errorDescription: String? {
             switch self {
+            case .iCloudRefused(let reason): String(localized: "iCloud refused to create the live link. Check that you are signed in to iCloud with iCloud Keychain turned on, and try again.") + "\n\n" + reason
             case .noICloudAccount: String(localized: "Sign in to iCloud in Settings to share sessions live.")
             case .sessionMissing: String(localized: "The session no longer exists")
             case .shareFailed: String(localized: "The live link couldn't be created. Check the internet connection and try again.")
@@ -59,6 +62,15 @@ final class LiveSync {
 
     /// Shares the session and returns the link. The same link is returned if it is already shared.
     func share(_ sessionID: UUID, store: Store) async throws -> URL {
+        do {
+            return try await createShare(sessionID, store: store)
+        } catch let error as CKError {
+            logger.error("Share failed: \(error, privacy: .public)")
+            throw error.code == .notAuthenticated ? LiveError.noICloudAccount : LiveError.iCloudRefused(error.localizedDescription)
+        }
+    }
+
+    private func createShare(_ sessionID: UUID, store: Store) async throws -> URL {
         guard let session = store.session(sessionID) else { throw LiveError.sessionMissing }
         if let url = session.live?.shareURL { return url }
         guard try await container.accountStatus() == .available else { throw LiveError.noICloudAccount }

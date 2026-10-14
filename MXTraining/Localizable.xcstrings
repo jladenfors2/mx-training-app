@@ -877,6 +877,16 @@
         }
       }
     },
+    "Creating the live link…" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skapar live-länk…"
+          }
+        }
+      }
+    },
     "Date" : {
       "localizations" : {
         "sv" : {
@@ -1396,6 +1406,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Backar"
+          }
+        }
+      }
+    },
+    "iCloud refused to create the live link. Check that you are signed in to iCloud with iCloud Keychain turned on, and try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud nekade att skapa live-länken. Kontrollera att du är inloggad i iCloud med iCloud-nyckelring påslagen och försök igen."
           }
         }
       }
