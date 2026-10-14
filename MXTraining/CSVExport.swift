@@ -18,7 +18,7 @@ struct CSVExport: Transferable {
         let date = session.date.formatted(date: .numeric, time: .shortened)
         let place = session.site?.placeName ?? ""
         let conditions = session.conditions.map(\.label).joined(separator: ", ")
-        var lines = [String(localized: "Date;Session;Place;Conditions;Track;Track description;Rider;Lap;Time (s);Time;Splits", comment: "CSV header row, keep the semicolons")]
+        var lines = [String(localized: "Date;Session;Place;Conditions;Track;Track description;Rider;Lap;Time (s);Time;Section times", comment: "CSV header row, keep the semicolons")]
         for track in session.tracks {
             for rider in session.riders {
                 for (index, run) in session.completedRuns(rider: rider.id, track: track.id).enumerated() {

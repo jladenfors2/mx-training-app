@@ -11,6 +11,7 @@ struct FocusedRiderView: View {
     let referenceSplits: [TimeInterval]?
     let onTap: () -> Void
     let onSplit: () -> Void
+    let onLap: () -> Void
     let onDNF: () -> Void
     let onCancel: () -> Void
     let onCollapse: () -> Void
@@ -51,7 +52,7 @@ struct FocusedRiderView: View {
             if isRunning {
                 HStack(spacing: 12) {
                     Button(action: onSplit) {
-                        Label("Split", systemImage: "flag.fill")
+                        Label("Section time", systemImage: "flag.fill")
                             .font(.title3.weight(.bold))
                             .frame(maxWidth: .infinity, minHeight: 72)
                             .background(RoundedRectangle(cornerRadius: 18).fill(Color.white.opacity(0.22)))
@@ -66,15 +67,32 @@ struct FocusedRiderView: View {
                 .buttonStyle(.plain)
             }
 
-            Button(action: onTap) {
-                Label(isRunning ? LocalizedStringKey("STOP") : LocalizedStringKey("START"), systemImage: isRunning ? "stop.fill" : "play.fill")
-                    .font(.system(size: 34, weight: .heavy, design: .rounded))
-                    .frame(maxWidth: .infinity, minHeight: 116)
-                    .background(
-                        RoundedRectangle(cornerRadius: 24)
-                            .fill(isRunning ? Color.white.opacity(0.32) : Theme.lime)
-                    )
-                    .foregroundStyle(isRunning ? Color.white : Theme.night)
+            HStack(spacing: 12) {
+                if isRunning {
+                    // Lap finishes the lap and starts the next one at once.
+                    Button(action: onLap) {
+                        Label("Lap", systemImage: "arrow.triangle.2.circlepath")
+                            .font(.system(size: 30, weight: .heavy, design: .rounded))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                            .frame(maxWidth: .infinity, minHeight: 116)
+                            .background(RoundedRectangle(cornerRadius: 24).fill(Theme.lime))
+                            .foregroundStyle(Theme.night)
+                    }
+                    .accessibilityLabel("New lap for \(rider.name)")
+                }
+                Button(action: onTap) {
+                    Label(isRunning ? LocalizedStringKey("STOP") : LocalizedStringKey("START"), systemImage: isRunning ? "stop.fill" : "play.fill")
+                        .font(.system(size: isRunning ? 30 : 34, weight: .heavy, design: .rounded))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .frame(maxWidth: .infinity, minHeight: 116)
+                        .background(
+                            RoundedRectangle(cornerRadius: 24)
+                                .fill(isRunning ? Color.white.opacity(0.32) : Theme.lime)
+                        )
+                        .foregroundStyle(isRunning ? Color.white : Theme.night)
+                }
             }
             .buttonStyle(.plain)
         }

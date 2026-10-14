@@ -14,30 +14,10 @@
         }
       }
     },
-    "–" : {
+    "#" : {
       "shouldTranslate" : false
     },
-    ", last time it was dry" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ", förra gången var det torrt"
-          }
-        }
-      }
-    },
-    ", last time it was wet" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ", förra gången var det blött"
-          }
-        }
-      }
-    },
-    "#" : {
+    "%@ %@" : {
       "shouldTranslate" : false
     },
     "%@ (%lld sessions)" : {
@@ -49,9 +29,6 @@
           }
         }
       }
-    },
-    "%@ %@" : {
-      "shouldTranslate" : false
     },
     "%@ did not finish the lap (DNF)" : {
       "localizations" : {
@@ -73,16 +50,6 @@
         }
       }
     },
-    "%@ session – the last one was %@." : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ passet – senast %@."
-          }
-        }
-      }
-    },
     "%@ session at %@ – the last one was %@." : {
       "localizations" : {
         "sv" : {
@@ -93,6 +60,19 @@
         }
       }
     },
+    "%@ session – the last one was %@." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ passet – senast %@."
+          }
+        }
+      }
+    },
+    "%@:" : {
+      "shouldTranslate" : false
+    },
     "%@–finish" : {
       "localizations" : {
         "sv" : {
@@ -102,9 +82,6 @@
           }
         }
       }
-    },
-    "%@:" : {
-      "shouldTranslate" : false
     },
     "%lld" : {
       "shouldTranslate" : false
@@ -201,6 +178,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld åkare"
+          }
+        }
+      }
+    },
+    "%lld riders have the clock running. Those times won't be saved." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rider has the clock running. That time won't be saved."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld riders have the clock running. Those times won't be saved."
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld åkare har klockan igång. De tiderna sparas inte."
           }
         }
       }
@@ -345,7 +350,7 @@
         }
       }
     },
-    "%lld riders have the clock running. Those times won't be saved." : {
+    "%lld sessions" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -353,22 +358,34 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld rider has the clock running. That time won't be saved."
+                  "value" : "%lld session"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld riders have the clock running. Those times won't be saved."
+                  "value" : "%lld sessions"
                 }
               }
             }
           }
         },
         "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld åkare har klockan igång. De tiderna sparas inte."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld träning"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld träningar"
+                }
+              }
+            }
           }
         }
       }
@@ -386,6 +403,17 @@
     "%lld." : {
       "shouldTranslate" : false
     },
+    "%lldth" : {
+      "comment" : "Ordinal number, e.g. 13th",
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld:e"
+          }
+        }
+      }
+    },
     "%lld° · %@ mm of rain in the last 24 hours" : {
       "localizations" : {
         "sv" : {
@@ -396,13 +424,22 @@
         }
       }
     },
-    "%lldth" : {
-      "comment" : "Ordinal number, e.g. 13th",
+    ", last time it was dry" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld:e"
+            "value" : ", förra gången var det torrt"
+          }
+        }
+      }
+    },
+    ", last time it was wet" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", förra gången var det blött"
           }
         }
       }
@@ -453,6 +490,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alla åkare"
+          }
+        }
+      }
+    },
+    "All sessions in the calendar (%lld)" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alla träningar i kalendern (%lld)"
           }
         }
       }
@@ -545,6 +592,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bromsskiva"
+          }
+        }
+      }
+    },
+    "Calendar" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalender"
           }
         }
       }
@@ -720,13 +777,13 @@
         }
       }
     },
-    "Date;Session;Place;Conditions;Track;Track description;Rider;Lap;Time (s);Time;Splits" : {
+    "Date;Session;Place;Conditions;Track;Track description;Rider;Lap;Time (s);Time;Section times" : {
       "comment" : "CSV header row, keep the semicolons",
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Datum;Träning;Plats;Förhållanden;Bana;Banbeskrivning;Åkare;Varv;Tid (s);Tid;Mellantider"
+            "value" : "Datum;Träning;Plats;Förhållanden;Bana;Banbeskrivning;Åkare;Varv;Tid (s);Tid;Sektionstider"
           }
         }
       }
@@ -1284,6 +1341,16 @@
         }
       }
     },
+    "Lap" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varv"
+          }
+        }
+      }
+    },
     "lap %lld" : {
       "localizations" : {
         "sv" : {
@@ -1320,6 +1387,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Varv"
+          }
+        }
+      }
+    },
+    "Latest sessions" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senaste träningarna"
           }
         }
       }
@@ -1375,22 +1452,22 @@
         }
       }
     },
-    "MX TRAINING · SESSION RESULTS" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MX TRAINING · TRÄNINGSRESULTAT"
-          }
-        }
-      }
-    },
     "MX Training is the app for anyone who wants to develop their riding. Racing the clock with your friends makes training more fun – push each other and find where the times can come down." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "MX Training är appen för dig som vill utveckla din körning. Att köra mot klockan med kompisarna gör träningen roligare – pusha varandra och hitta var tiderna kan plockas ner."
+          }
+        }
+      }
+    },
+    "MX TRAINING · SESSION RESULTS" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MX TRAINING · TRÄNINGSRESULTAT"
           }
         }
       }
@@ -1405,12 +1482,22 @@
         }
       }
     },
-    "New rider" : {
+    "New lap for %@" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ny åkare"
+            "value" : "Nytt varv för %@"
+          }
+        }
+      }
+    },
+    "New riders get their own MX icon and can start right away." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nya åkare får en egen MX-ikon och kan starta direkt."
           }
         }
       }
@@ -1435,6 +1522,26 @@
         }
       }
     },
+    "Next" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nästa"
+          }
+        }
+      }
+    },
+    "Next month" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nästa månad"
+          }
+        }
+      }
+    },
     "Ninth" : {
       "localizations" : {
         "sv" : {
@@ -1451,6 +1558,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inga varv än"
+          }
+        }
+      }
+    },
+    "No sessions this month." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga träningar den här månaden."
           }
         }
       }
@@ -1619,12 +1736,12 @@
         }
       }
     },
-    "Previous sessions" : {
+    "Previous month" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidigare träningar"
+            "value" : "Föregående månad"
           }
         }
       }
@@ -1776,7 +1893,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "M%lld"
+            "value" : "S%lld"
           }
         }
       }
@@ -1808,6 +1925,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Andra"
+          }
+        }
+      }
+    },
+    "Section time" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sektionstid"
+          }
+        }
+      }
+    },
+    "Section time for %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sektionstid för %@"
+          }
+        }
+      }
+    },
+    "Section times" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sektionstider"
           }
         }
       }
@@ -1878,6 +2025,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Träningar"
+          }
+        }
+      }
+    },
+    "Sessions on %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Träningar %@"
           }
         }
       }
@@ -2024,36 +2181,6 @@
         }
       }
     },
-    "Split" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mellantid"
-          }
-        }
-      }
-    },
-    "Split for %@" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mellantid för %@"
-          }
-        }
-      }
-    },
-    "Splits" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mellantider"
-          }
-        }
-      }
-    },
     "Sprocket" : {
       "comment" : "MX part (icon)",
       "localizations" : {
@@ -2145,32 +2272,42 @@
         }
       }
     },
-    "Tap Split during the lap and see right away whether the rider is ahead of or behind their best lap." : {
+    "Tap Section time during the lap and see right away whether the rider is ahead of or behind their best lap." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryck Mellantid under varvet och se direkt om åkaren ligger före eller efter sitt bästa varv."
+            "value" : "Tryck Sektionstid under varvet och se direkt om åkaren ligger före eller efter sitt bästa varv."
           }
         }
       }
     },
-    "Tap the camera to take a photo of the track. Use the same names for tracks and riders as last time so the times can be compared. You can add more during the session." : {
+    "Tap the camera to take a photo of the track. Use the same track names as last time so the times can be compared. You can add more during the session." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryck på kameran för att fota banan. Använd samma namn på banor och åkare som förra gången så kan tiderna jämföras. Du kan lägga till fler under träningen."
+            "value" : "Tryck på kameran för att fota banan. Använd samma namn på banorna som förra gången så kan tiderna jämföras. Du kan lägga till fler under träningen."
           }
         }
       }
     },
-    "Tap the rider's card for START and again for STOP. Several riders can be out at once and the clock keeps running even if the app is closed." : {
+    "Tap the icon to change it. Use the same names as last time so the times can be compared. You can add more riders during the session." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryck på åkarens kort för START och igen för STOPP. Flera kan vara ute samtidigt och klockan fortsätter gå även om appen stängs."
+            "value" : "Tryck på ikonen för att byta den. Använd samma namn som förra gången så kan tiderna jämföras. Du kan lägga till fler åkare under träningen."
+          }
+        }
+      }
+    },
+    "Tap the rider's card for START. Tap Lap when the rider crosses the finish line and the next lap starts at once, or STOP to end. Several riders can be out at once and the clock keeps running even if the app is closed." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på åkarens kort för START. Tryck Varv när åkaren passerar mål så startar nästa varv direkt, eller STOPP för att avsluta. Flera kan vara ute samtidigt och klockan fortsätter gå även om appen stängs."
           }
         }
       }
@@ -2355,22 +2492,22 @@
         }
       }
     },
-    "Times – %@" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tider – %@"
-          }
-        }
-      }
-    },
     "Times are compared between sessions by name, so spell names the same way every time. Swipe left on a time to mark it as DNF or delete it." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tider jämförs mellan träningar via namnen, så stava likadant varje gång. Svep åt vänster på en tid för att markera den som DNF eller ta bort den."
+          }
+        }
+      }
+    },
+    "Times – %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tider – %@"
           }
         }
       }
@@ -2396,12 +2533,12 @@
         }
       }
     },
-    "Today: %@" : {
+    "Today" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Idag %@"
+            "value" : "Idag"
           }
         }
       }
@@ -2462,6 +2599,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dagens tider blir banrekorden att slå nästa gång."
+          }
+        }
+      }
+    },
+    "Today: %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idag %@"
           }
         }
       }
@@ -2707,6 +2854,9 @@
           }
         }
       }
+    },
+    "–" : {
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

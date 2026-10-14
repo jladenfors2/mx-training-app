@@ -32,13 +32,13 @@ struct SetupView: View {
     @State private var trackPhotos: [String: UIImage] = [:]
     @State private var newRider = ""
     @State private var newTrack = ""
+    /// Step 2: riders are added after the place, conditions and tracks.
+    @State private var showRiders = false
     @FocusState private var focus: Field?
 
     var body: some View {
         NavigationStack {
             ThemedList {
-                // Riders first – that's the natural place to start.
-                ridersSection
                 switch phase {
                 case .photo: photoPrompt
                 case .analyzing: analyzingSection
@@ -55,11 +55,15 @@ struct SetupView: View {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Start") { start() }
-                        .fontWeight(.semibold)
-                        .disabled(!canStart)
+                    Button("Next") {
+                        addTrack(newTrack)
+                        showRiders = true
+                    }
+                    .fontWeight(.semibold)
+                    .disabled(!canContinue)
                 }
             }
+            .navigationDestination(isPresented: $showRiders) { ridersPage }
             .fullScreenCover(isPresented: $showCamera) {
                 CameraPicker { image in
                     Task { await analyze(image) }
@@ -75,13 +79,6 @@ struct SetupView: View {
                         await analyze(image)
                     }
                 }
-            }
-            .sheet(item: $iconPickerFor) { target in
-                RiderIconPicker(
-                    riderName: target.name,
-                    selection: icon(for: target.name),
-                    taken: Set(riders.filter { $0 != target.name }.map(icon(for:)))
-                ) { riderIcons[target.name.normalizedKey] = $0 }
             }
             .onChange(of: conditions) { updateTitle() }
             .onChange(of: placeName) { updateTitle() }
@@ -213,6 +210,28 @@ struct SetupView: View {
         }
     }
 
+    // MARK: - Step 3: riders
+
+    private var ridersPage: some View {
+        ThemedList { ridersSection }
+            .navigationTitle("Riders")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Start") { start() }
+                        .fontWeight(.semibold)
+                        .disabled(!canStart)
+                }
+            }
+            .sheet(item: $iconPickerFor) { target in
+                RiderIconPicker(
+                    riderName: target.name,
+                    selection: icon(for: target.name),
+                    taken: Set(riders.filter { $0 != target.name }.map(icon(for:)))
+                ) { riderIcons[target.name.normalizedKey] = $0 }
+            }
+    }
+
     // MARK: - Riders and tracks
 
     private var ridersSection: some View {
@@ -242,6 +261,8 @@ struct SetupView: View {
             SuggestionChips(names: riderSuggestions) { addRider($0) }
         } header: {
             Text("Riders (\(riders.count))")
+        } footer: {
+            Text("Tap the icon to change it. Use the same names as last time so the times can be compared. You can add more riders during the session.")
         }
     }
 
@@ -285,7 +306,7 @@ struct SetupView: View {
             if let nearbySession {
                 Text("You have ridden here before (\(nearbySession.date.formatted(date: .abbreviated, time: .omitted))) – the tracks and their descriptions from then are filled in so the times can be compared.")
             } else {
-                Text("Tap the camera to take a photo of the track. Use the same names for tracks and riders as last time so the times can be compared. You can add more during the session.")
+                Text("Tap the camera to take a photo of the track. Use the same track names as last time so the times can be compared. You can add more during the session.")
             }
         }
     }
@@ -321,10 +342,13 @@ struct SetupView: View {
         title = TitleBuilder.make(conditions: conditions, placeName: placeName, date: .now)
     }
 
+    /// The place step is done and there is at least one track.
+    private var canContinue: Bool {
+        phase == .ready && (!tracks.isEmpty || !newTrack.trimmed.isEmpty)
+    }
+
     private var canStart: Bool {
-        phase == .ready
-            && (!riders.isEmpty || !newRider.trimmed.isEmpty)
-            && (!tracks.isEmpty || !newTrack.trimmed.isEmpty)
+        canContinue && (!riders.isEmpty || !newRider.trimmed.isEmpty)
     }
 
     private func start() {
@@ -384,7 +408,7 @@ struct SetupView: View {
 }
 
 /// Quick picks of names from earlier sessions.
-private struct SuggestionChips: View {
+struct SuggestionChips: View {
     let names: [String]
     let onSelect: (String) -> Void
 

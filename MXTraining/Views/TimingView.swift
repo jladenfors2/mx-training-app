@@ -94,6 +94,7 @@ struct TimingView: View {
                             referenceSplits: session.referenceSplits(rider: rider.id, track: running?.trackID ?? track.id),
                             onTap: { tap(rider: rider, track: track, session: session) },
                             onSplit: { if let running { split(running) } },
+                            onLap: { if let running { lap(running) } },
                             onDNF: { if let running { didNotFinish(running) } },
                             onCancel: { if let running { cancel(running) } },
                             onCollapse: { withAnimation(.snappy) { focusedRiderID = nil } }
@@ -117,11 +118,13 @@ struct TimingView: View {
                                 referenceSplits: session.referenceSplits(rider: rider.id, track: running?.trackID ?? track.id),
                                 onTap: { tap(rider: rider, track: track, session: session) },
                                 onSplit: { if let running { split(running) } },
+                                onLap: { if let running { lap(running) } },
                                 onDNF: { if let running { didNotFinish(running) } },
                                 onCancel: { if let running { cancel(running) } },
                                 onExpand: { withAnimation(.snappy) { focusedRiderID = rider.id } }
                             )
                         }
+                        AddRiderTile { showAddRider = true }
                     }
                     .padding()
                 }
@@ -167,10 +170,7 @@ struct TimingView: View {
                 .disabled(session.riders.isEmpty)
                 Menu("More", systemImage: "ellipsis.circle") {
                     Button("Show times", systemImage: "tablecells") { showResults = true }
-                    Button("Add rider", systemImage: "person.badge.plus") {
-                        newName = ""
-                        showAddRider = true
-                    }
+                    Button("Add rider", systemImage: "person.badge.plus") { showAddRider = true }
                     Button("Add track", systemImage: "plus.square.on.square") {
                         newName = ""
                         showAddTrack = true
@@ -208,16 +208,8 @@ struct TimingView: View {
         } message: {
             Text("All times from this session will be deleted.")
         }
-        .alert("New rider", isPresented: $showAddRider) {
-            TextField("Name", text: $newName)
-            Button("Add") {
-                let name = newName.trimmed
-                guard !name.isEmpty else { return }
-                let used = Set(store.session(sessionID)?.riders.map(\.displayIcon) ?? [])
-                let rider = Rider(name: name, icon: store.suggestedIcon(for: name, avoiding: used))
-                store.update(sessionID) { $0.riders.append(rider) }
-            }
-            Button("Cancel", role: .cancel) {}
+        .sheet(isPresented: $showAddRider) {
+            AddRiderSheet(sessionID: sessionID)
         }
         .alert("New track", isPresented: $showAddTrack) {
             TextField("Name", text: $newName)
@@ -317,6 +309,15 @@ struct TimingView: View {
         UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
     }
 
+    private func lap(_ run: Run) {
+        let now = Date.now
+        guard now.timeIntervalSince(run.start) >= minimumRunTime,
+              let next = store.lap(run.id, in: sessionID, at: now)
+        else { return }
+        undoStack.append(.lap(finished: run.id, next: next))
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+    }
+
     private func didNotFinish(_ run: Run) {
         store.markDNF(run.id, in: sessionID, at: .now)
         undoStack.append(.dnf(run.id))
@@ -325,13 +326,105 @@ struct TimingView: View {
 
     private func cancel(_ run: Run) {
         store.deleteRun(run.id, in: sessionID)
-        undoStack.removeAll { $0.runID == run.id }
+        undoStack.removeAll { $0.involves(run.id) }
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 
     private func undo() {
         guard let event = undoStack.popLast() else { return }
         store.undo(event, in: sessionID)
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
+}
+
+/// A dashed tile after the rider cards – adds riders while the session is running.
+private struct AddRiderTile: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                Image(systemName: "person.badge.plus")
+                    .font(.title)
+                Text("Add rider")
+                    .font(.headline)
+            }
+            .foregroundStyle(Color.brand)
+            .frame(maxWidth: .infinity, minHeight: 170)
+            .background {
+                RoundedRectangle(cornerRadius: 18)
+                    .fill(Theme.mud.opacity(0.5))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 18)
+                            .strokeBorder(Color.brand.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+                    }
+            }
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// Adds riders to a running session – type a name or pick one from earlier sessions.
+struct AddRiderSheet: View {
+    @Environment(Store.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    let sessionID: UUID
+
+    @State private var name = ""
+    @FocusState private var isNameFocused: Bool
+
+    var body: some View {
+        NavigationStack {
+            ThemedList {
+                Section {
+                    HStack {
+                        TextField("Name", text: $name)
+                            .focused($isNameFocused)
+                            .submitLabel(.done)
+                            .onSubmit { add(name) }
+                        Button("Add", systemImage: "plus.circle.fill") { add(name) }
+                            .labelStyle(.iconOnly)
+                            .disabled(name.trimmed.isEmpty)
+                    }
+                    SuggestionChips(names: suggestions) { add($0) }
+                } footer: {
+                    Text("New riders get their own MX icon and can start right away.")
+                }
+                if let riders = store.session(sessionID)?.riders, !riders.isEmpty {
+                    Section("Riders (\(riders.count))") {
+                        ForEach(riders) { rider in
+                            RiderName(rider: rider, badgeSize: 28)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Add rider")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+            // Without quick picks, go straight to the keyboard.
+            .onAppear { isNameFocused = suggestions.isEmpty }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    /// Riders from earlier sessions who aren't in this one.
+    private var suggestions: [String] {
+        let inSession = Set(store.session(sessionID)?.riders.map(\.name.normalizedKey) ?? [])
+        return store.knownRiderNames.filter { !inSession.contains($0.normalizedKey) }
+    }
+
+    private func add(_ text: String) {
+        let newName = text.trimmed
+        name = ""
+        guard !newName.isEmpty, let session = store.session(sessionID),
+              !session.riders.contains(where: { $0.name.normalizedKey == newName.normalizedKey })
+        else { return }
+        let rider = Rider(name: newName, icon: store.suggestedIcon(for: newName, avoiding: Set(session.riders.map(\.displayIcon))))
+        store.update(sessionID) { $0.riders.append(rider) }
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 }

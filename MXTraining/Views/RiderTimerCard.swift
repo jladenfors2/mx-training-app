@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// One big tappable card per rider: tap to start, tap again to stop.
-/// While the rider is out there are also buttons for split and DNF.
+/// While the rider is out there are also buttons for section time, lap and DNF.
+/// Lap finishes the lap and starts the next one at once.
 struct RiderTimerCard: View {
     let rider: Rider
     let runningRun: Run?
@@ -12,6 +13,7 @@ struct RiderTimerCard: View {
     let referenceSplits: [TimeInterval]?
     let onTap: () -> Void
     let onSplit: () -> Void
+    let onLap: () -> Void
     let onDNF: () -> Void
     let onCancel: () -> Void
     let onExpand: () -> Void
@@ -42,18 +44,18 @@ struct RiderTimerCard: View {
             if isRunning {
                 HStack(spacing: 8) {
                     Button(action: onSplit) {
-                        HStack(spacing: 5) {
+                        HStack(spacing: 4) {
                             Image(systemName: "flag.fill")
-                            Text("Split")
+                            Text("Section time")
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
                         }
                         .font(.subheadline.weight(.semibold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
                         .padding(.horizontal, 6)
                         .frame(maxWidth: .infinity, minHeight: buttonHeight)
                         .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.22)))
                     }
-                    .accessibilityLabel("Split for \(rider.name)")
+                    .accessibilityLabel("Section time for \(rider.name)")
 
                     Button(action: onDNF) {
                         Text("DNF")
@@ -66,18 +68,42 @@ struct RiderTimerCard: View {
                 .buttonStyle(PressScaleStyle())
             }
 
-            Button(action: onTap) {
-                Label(isRunning ? LocalizedStringKey("STOP") : LocalizedStringKey("START"), systemImage: isRunning ? "stop.fill" : "play.fill")
-                    .font(.headline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .padding(.horizontal, 6)
-                    .frame(maxWidth: .infinity, minHeight: buttonHeight)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12)
-                            .fill(isRunning ? Color.white.opacity(0.32) : Theme.lime)
-                    )
-                    .foregroundStyle(isRunning ? Color.white : Theme.night)
+            HStack(spacing: 8) {
+                if isRunning {
+                    Button(action: onLap) {
+                        Label("Lap", systemImage: "arrow.triangle.2.circlepath")
+                            .font(.headline)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                            .padding(.horizontal, 6)
+                            .frame(maxWidth: .infinity, minHeight: buttonHeight)
+                            .background(RoundedRectangle(cornerRadius: 12).fill(Theme.lime))
+                            .foregroundStyle(Theme.night)
+                    }
+                    .accessibilityLabel("New lap for \(rider.name)")
+                }
+                if isRunning {
+                    // STOP as a square button the size of DNF, so Lap gets the room.
+                    Button(action: onTap) {
+                        Image(systemName: "stop.fill")
+                            .font(.headline)
+                            .frame(width: dnfWidth, height: buttonHeight)
+                            .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.32)))
+                            .foregroundStyle(.white)
+                    }
+                    .accessibilityLabel(Text("STOP"))
+                } else {
+                    Button(action: onTap) {
+                        Label("START", systemImage: "play.fill")
+                            .font(.headline)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                            .padding(.horizontal, 6)
+                            .frame(maxWidth: .infinity, minHeight: buttonHeight)
+                            .background(RoundedRectangle(cornerRadius: 12).fill(Theme.lime))
+                            .foregroundStyle(Theme.night)
+                    }
+                }
             }
             .buttonStyle(PressScaleStyle())
         }

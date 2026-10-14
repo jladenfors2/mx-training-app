@@ -7,10 +7,14 @@ enum TimingEvent {
     case stopped(UUID)
     case dnf(UUID)
     case split(UUID)
+    /// A lap was finished and the next one started at the same moment.
+    case lap(finished: UUID, next: UUID)
 
-    var runID: UUID {
+    /// Whether the event concerns the run.
+    func involves(_ runID: UUID) -> Bool {
         switch self {
-        case .started(let id), .stopped(let id), .dnf(let id), .split(let id): id
+        case .started(let id), .stopped(let id), .dnf(let id), .split(let id): id == runID
+        case .lap(let finished, let next): finished == runID || next == runID
         }
     }
 }
@@ -160,6 +164,19 @@ final class Store {
         }
     }
 
+    /// Finishes the lap in progress and starts the next one on the same track at the same moment.
+    /// Returns the new run, or `nil` if the run isn't running.
+    func lap(_ runID: UUID, in sessionID: UUID, at date: Date) -> UUID? {
+        guard let run = session(sessionID)?.runs.first(where: { $0.id == runID && $0.isRunning }) else { return nil }
+        let next = Run(riderID: run.riderID, trackID: run.trackID, start: date)
+        update(sessionID) { session in
+            guard let i = session.runs.firstIndex(where: { $0.id == runID }) else { return }
+            session.runs[i].end = date
+            session.runs.append(next)
+        }
+        return next.id
+    }
+
     /// The rider did not finish the lap – saved as an attempt without a time.
     func markDNF(_ runID: UUID, in sessionID: UUID, at date: Date) {
         update(sessionID) { session in
@@ -187,6 +204,13 @@ final class Store {
         case .stopped(let id), .dnf(let id):
             update(sessionID) { session in
                 guard let i = session.runs.firstIndex(where: { $0.id == id }) else { return }
+                session.runs[i].end = nil
+                session.runs[i].dnf = nil
+            }
+        case .lap(let finished, let next):
+            update(sessionID) { session in
+                session.runs.removeAll { $0.id == next }
+                guard let i = session.runs.firstIndex(where: { $0.id == finished }) else { return }
                 session.runs[i].end = nil
                 session.runs[i].dnf = nil
             }

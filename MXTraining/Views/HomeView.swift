@@ -3,6 +3,7 @@ import SwiftUI
 enum Route: Hashable {
     case results(UUID)
     case compare
+    case calendar
 }
 
 struct SessionRef: Identifiable {
@@ -46,20 +47,27 @@ struct HomeView: View {
                     }
                 }
 
-                Section("Previous sessions") {
+                Section("Latest sessions") {
                     if store.finishedSessions.isEmpty {
                         Text("Finished sessions are saved here so you can compare them later.")
                             .foregroundStyle(.secondary)
                     }
-                    ForEach(store.finishedSessions) { session in
+                    // The three latest – the rest are in the calendar.
+                    ForEach(latestSessions) { session in
                         NavigationLink(value: Route.results(session.id)) {
                             SessionRow(session: session)
                         }
                     }
                     .onDelete { offsets in
-                        let sessions = store.finishedSessions
+                        let sessions = latestSessions
                         for index in offsets {
                             store.delete(sessions[index].id)
+                        }
+                    }
+                    if store.finishedSessions.count > latestSessions.count {
+                        NavigationLink(value: Route.calendar) {
+                            Label("All sessions in the calendar (\(store.finishedSessions.count))", systemImage: "calendar")
+                                .foregroundStyle(Color.brand)
                         }
                     }
                 }
@@ -69,7 +77,11 @@ struct HomeView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Help", systemImage: "questionmark.circle") { showWelcome = true }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    NavigationLink(value: Route.calendar) {
+                        Label("Calendar", systemImage: "calendar")
+                    }
+                    .disabled(store.finishedSessions.isEmpty)
                     NavigationLink(value: Route.compare) {
                         Label("Compare", systemImage: "chart.xyaxis.line")
                     }
@@ -80,6 +92,7 @@ struct HomeView: View {
                 switch route {
                 case .results(let id): ResultsView(sessionID: id)
                 case .compare: CompareView()
+                case .calendar: CalendarView { path.append(.results($0)) }
                 }
             }
         }
@@ -113,10 +126,11 @@ struct HomeView: View {
             guard !didAutoOpen else { return }
             didAutoOpen = true
             #if DEBUG
-            // Screenshot mode: -demoRoute results|compare
+            // Screenshot mode: -demoRoute results|compare|calendar
             switch UserDefaults.standard.string(forKey: "demoRoute") {
             case "results": if let latest = store.finishedSessions.first { path = [.results(latest.id)]; return }
             case "compare": path = [.compare]; return
+            case "calendar": path = [.calendar]; return
             default: break
             }
             #endif
@@ -156,6 +170,11 @@ struct HomeView: View {
             }
         }
     }
+}
+
+private extension HomeView {
+    /// The three latest finished sessions.
+    var latestSessions: [TrainingSession] { Array(store.finishedSessions.prefix(3)) }
 }
 
 private struct ActiveSessionRow: View {
