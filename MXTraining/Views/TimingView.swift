@@ -3,6 +3,7 @@ import UIKit
 
 struct TimingView: View {
     @Environment(Store.self) private var store
+    @Environment(LiveSync.self) private var live
     let sessionID: UUID
     /// Called with `true` when the session has been finished, `false` when the view is just closed.
     var onClose: (_ finished: Bool) -> Void
@@ -18,6 +19,14 @@ struct TimingView: View {
     @State private var trackDetail: TrackRef?
     /// Set when a rider is shown in full screen (swipe to switch riders).
     @State private var focusedRiderID: UUID?
+    /// A running time to clear, after the user has confirmed.
+    @State private var runToClear: ClearRef?
+    /// All of a rider's laps on a track to clear, after the user has confirmed.
+    @State private var lapsToClear: ClearAllRef?
+    /// The live link to share, once it has been created.
+    @State private var liveLink: URL?
+    @State private var liveError: String?
+    @State private var creatingLink = false
 
     /// Guards against a double tap starting and immediately stopping the clock.
     private let minimumRunTime: TimeInterval = 1.5
@@ -46,6 +55,57 @@ struct TimingView: View {
             #endif
         }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        // While shared live: send and fetch every three seconds.
+        .task(id: store.session(sessionID)?.live != nil) {
+            while store.session(sessionID)?.live != nil, !Task.isCancelled {
+                await live.sync(sessionID, store: store)
+                try? await Task.sleep(for: .seconds(3))
+            }
+        }
+        // A helper's copy is finished by the coach – it is saved here too.
+        .onChange(of: store.session(sessionID)?.isFinished == true) { _, finished in
+            guard finished, store.session(sessionID)?.isCoach == false else { return }
+            Task { [store, sessionID] in await store.writeNotes(for: sessionID) }
+            onClose(true)
+        }
+        .sheet(item: Binding(get: { liveLink.map(LinkRef.init) }, set: { liveLink = $0?.url })) { ref in
+            ActivityView(items: [String(localized: "Join the session in MX Training and take section times:"), ref.url])
+                .presentationDetents([.medium, .large])
+        }
+        .confirmationDialog(
+            runToClear.map { String(localized: "Clear the time for \($0.riderName)?") } ?? "",
+            isPresented: Binding(get: { runToClear != nil }, set: { if !$0 { runToClear = nil } }),
+            titleVisibility: .visible,
+            presenting: runToClear
+        ) { ref in
+            Button("Clear the time", role: .destructive) { cancel(ref.run) }
+            Button("Keep riding", role: .cancel) {}
+        } message: { _ in
+            Text("The lap in progress is removed. Finished laps are kept.")
+        }
+        .confirmationDialog(
+            lapsToClear.map { String(localized: "Clear all laps for \($0.riderName) on \($0.trackName)?") } ?? "",
+            isPresented: Binding(get: { lapsToClear != nil }, set: { if !$0 { lapsToClear = nil } }),
+            titleVisibility: .visible,
+            presenting: lapsToClear
+        ) { ref in
+            Button("Clear all laps", role: .destructive) { clearAll(ref.runIDs) }
+            Button("Cancel", role: .cancel) {}
+        } message: { ref in
+            Text("\(ref.runIDs.count) laps are removed. This can't be undone.")
+        }
+        .overlay {
+            if creatingLink {
+                ProgressView("Creating the live link…")
+                    .padding(24)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card))
+            }
+        }
+        .alert("Couldn't share live", isPresented: Binding(get: { liveError != nil }, set: { if !$0 { liveError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(liveError ?? "")
+        }
     }
 
     private func currentTrack(in session: TrainingSession) -> Track? {
@@ -92,11 +152,13 @@ struct TimingView: View {
                             stats: session.stats(rider: rider.id, track: track.id),
                             completedRuns: session.completedRuns(rider: rider.id, track: track.id),
                             referenceSplits: session.referenceSplits(rider: rider.id, track: running?.trackID ?? track.id),
+                            isCoach: session.isCoach,
                             onTap: { tap(rider: rider, track: track, session: session) },
                             onSplit: { if let running { split(running) } },
                             onLap: { if let running { lap(running) } },
                             onDNF: { if let running { didNotFinish(running) } },
-                            onCancel: { if let running { cancel(running) } },
+                            onCancel: { if let running { runToClear = ClearRef(run: running, riderName: rider.name) } },
+                            onClearAll: { askClearAll(rider: rider, track: track, session: session) },
                             onCollapse: { withAnimation(.snappy) { focusedRiderID = nil } }
                         )
                         .tag(rider.id)
@@ -116,11 +178,13 @@ struct TimingView: View {
                                 otherTrackName: running.flatMap { $0.trackID == track.id ? nil : session.track($0.trackID)?.name },
                                 stats: session.stats(rider: rider.id, track: track.id),
                                 referenceSplits: session.referenceSplits(rider: rider.id, track: running?.trackID ?? track.id),
+                                isCoach: session.isCoach,
                                 onTap: { tap(rider: rider, track: track, session: session) },
                                 onSplit: { if let running { split(running) } },
                                 onLap: { if let running { lap(running) } },
                                 onDNF: { if let running { didNotFinish(running) } },
-                                onCancel: { if let running { cancel(running) } },
+                                onCancel: { if let running { runToClear = ClearRef(run: running, riderName: rider.name) } },
+                                onClearAll: { askClearAll(rider: rider, track: track, session: session) },
                                 onExpand: { withAnimation(.snappy) { focusedRiderID = rider.id } }
                             )
                         }
@@ -132,21 +196,30 @@ struct TimingView: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            Button {
-                showFinishConfirm = true
-            } label: {
-                HStack {
-                    Image(systemName: "flag.checkered")
-                    Text("Finish session")
+            if session.isCoach {
+                Button {
+                    showFinishConfirm = true
+                } label: {
+                    HStack {
+                        Image(systemName: "flag.checkered")
+                        Text("Finish session")
+                    }
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
                 }
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .padding(.horizontal)
+                .padding(.bottom, 4)
+            } else {
+                Label("Only the coach can finish the session", systemImage: "person.badge.key")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 10)
+                    .frame(maxWidth: .infinity)
+                    .background(.bar)
             }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .padding(.horizontal)
-            .padding(.bottom, 4)
         }
         .background { StillBackground(fileName: session.site?.photoFileName) }
         .navigationTitle(session.title)
@@ -156,8 +229,10 @@ struct TimingView: View {
                 Button("Close") { onClose(false) }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
-                Button("Undo", systemImage: "arrow.uturn.backward") { undo() }
-                    .disabled(undoStack.isEmpty)
+                if session.isCoach {
+                    Button("Undo", systemImage: "arrow.uturn.backward") { undo() }
+                        .disabled(undoStack.isEmpty)
+                }
                 Button(focusedRiderID == nil ? LocalizedStringKey("One rider at a time") : LocalizedStringKey("All riders"),
                        systemImage: focusedRiderID == nil ? "rectangle.portrait" : "square.grid.2x2") {
                     withAnimation(.snappy) {
@@ -169,6 +244,10 @@ struct TimingView: View {
                 }
                 .disabled(session.riders.isEmpty)
                 Menu("More", systemImage: "ellipsis.circle") {
+                    if session.isCoach {
+                        Button(session.live == nil ? LocalizedStringKey("Share live") : LocalizedStringKey("Share the live link again"),
+                               systemImage: "antenna.radiowaves.left.and.right") { shareLive() }
+                    }
                     Button("Show times", systemImage: "tablecells") { showResults = true }
                     Button("Add rider", systemImage: "person.badge.plus") { showAddRider = true }
                     Button("Add track", systemImage: "plus.square.on.square") {
@@ -178,9 +257,11 @@ struct TimingView: View {
                     Button("Photo and description – \(track.name)", systemImage: "camera") {
                         trackDetail = TrackRef(id: track.id)
                     }
-                    Divider()
-                    Button("Delete session", systemImage: "trash", role: .destructive) {
-                        showDiscardConfirm = true
+                    if session.isCoach {
+                        Divider()
+                        Button("Delete session", systemImage: "trash", role: .destructive) {
+                            showDiscardConfirm = true
+                        }
                     }
                 }
             }
@@ -188,6 +269,7 @@ struct TimingView: View {
         .confirmationDialog("Finish the session?", isPresented: $showFinishConfirm, titleVisibility: .visible) {
             Button("Finish and show results") {
                 store.finish(sessionID)
+                live.publish(.finish, in: sessionID, store: store)
                 // The description is written in the background and then shows up in the history.
                 Task { [store, sessionID] in await store.writeNotes(for: sessionID) }
                 onClose(true)
@@ -218,6 +300,7 @@ struct TimingView: View {
                 guard !name.isEmpty else { return }
                 let track = Track(name: name)
                 store.update(sessionID) { $0.tracks.append(track) }
+                live.publish(.addTrack(track), in: sessionID, store: store)
                 selectedTrackID = track.id
             }
             Button("Cancel", role: .cancel) {}
@@ -240,6 +323,14 @@ struct TimingView: View {
     private func trackBar(session: TrainingSession, selected: Track) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
+                if session.live != nil {
+                    Button {
+                        if session.isCoach { shareLive() }
+                    } label: {
+                        LiveBadge(status: live.status[session.id], isCoach: session.isCoach)
+                    }
+                    .buttonStyle(.plain)
+                }
                 ForEach(session.tracks) { track in
                     let isSelected = track.id == selected.id
                     let riding = session.runs.filter { $0.isRunning && $0.trackID == track.id }.count
@@ -290,10 +381,14 @@ struct TimingView: View {
         if let run = session.runningRun(for: rider.id) {
             guard now.timeIntervalSince(run.start) >= minimumRunTime else { return }
             store.stopRun(run.id, in: sessionID, at: now)
+            live.publish(.stop(runID: run.id), at: now, in: sessionID, store: store)
             undoStack.append(.stopped(run.id))
             UINotificationFeedbackGenerator().notificationOccurred(.success)
         } else {
+            // Only the coach starts riders in a shared session.
+            guard session.isCoach else { return }
             let id = store.startRun(rider: rider.id, track: track.id, in: sessionID, at: now)
+            live.publish(.start(runID: id, riderID: rider.id, trackID: track.id), at: now, in: sessionID, store: store)
             undoStack.append(.started(id))
             UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
         }
@@ -305,6 +400,7 @@ struct TimingView: View {
         let previous = run.splits?.last ?? run.start
         guard now.timeIntervalSince(previous) >= 1 else { return }
         store.addSplit(run.id, in: sessionID, at: now)
+        live.publish(.split(runID: run.id), at: now, in: sessionID, store: store)
         undoStack.append(.split(run.id))
         UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
     }
@@ -314,25 +410,61 @@ struct TimingView: View {
         guard now.timeIntervalSince(run.start) >= minimumRunTime,
               let next = store.lap(run.id, in: sessionID, at: now)
         else { return }
+        live.publish(.lap(finished: run.id, next: next), at: now, in: sessionID, store: store)
         undoStack.append(.lap(finished: run.id, next: next))
         UINotificationFeedbackGenerator().notificationOccurred(.success)
     }
 
     private func didNotFinish(_ run: Run) {
-        store.markDNF(run.id, in: sessionID, at: .now)
+        guard store.session(sessionID)?.isCoach == true else { return }
+        let now = Date.now
+        store.markDNF(run.id, in: sessionID, at: now)
+        live.publish(.dnf(runID: run.id), at: now, in: sessionID, store: store)
         undoStack.append(.dnf(run.id))
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
     }
 
     private func cancel(_ run: Run) {
+        guard store.session(sessionID)?.isCoach == true else { return }
         store.deleteRun(run.id, in: sessionID)
+        live.publish(.cancel(runID: run.id), in: sessionID, store: store)
         undoStack.removeAll { $0.involves(run.id) }
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 
+    private func shareLive() {
+        guard !creatingLink else { return }
+        creatingLink = true
+        Task {
+            do {
+                liveLink = try await live.share(sessionID, store: store)
+            } catch {
+                liveError = error.localizedDescription
+            }
+            creatingLink = false
+        }
+    }
+
+    private func askClearAll(rider: Rider, track: Track, session: TrainingSession) {
+        let runIDs = session.completedRuns(rider: rider.id, track: track.id).map(\.id)
+        guard session.isCoach, !runIDs.isEmpty else { return }
+        lapsToClear = ClearAllRef(riderName: rider.name, trackName: track.name, runIDs: runIDs)
+    }
+
+    private func clearAll(_ runIDs: [UUID]) {
+        guard store.session(sessionID)?.isCoach == true else { return }
+        for id in runIDs {
+            store.deleteRun(id, in: sessionID)
+            live.publish(.cancel(runID: id), in: sessionID, store: store)
+        }
+        undoStack.removeAll { event in runIDs.contains { event.involves($0) } }
+        UINotificationFeedbackGenerator().notificationOccurred(.warning)
+    }
+
     private func undo() {
-        guard let event = undoStack.popLast() else { return }
+        guard store.session(sessionID)?.isCoach == true, let event = undoStack.popLast() else { return }
         store.undo(event, in: sessionID)
+        live.publish(.undo(event), in: sessionID, store: store)
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 }
@@ -367,6 +499,7 @@ private struct AddRiderTile: View {
 /// Adds riders to a running session – type a name or pick one from earlier sessions.
 struct AddRiderSheet: View {
     @Environment(Store.self) private var store
+    @Environment(LiveSync.self) private var live
     @Environment(\.dismiss) private var dismiss
     let sessionID: UUID
 
@@ -425,8 +558,60 @@ struct AddRiderSheet: View {
         else { return }
         let rider = Rider(name: newName, icon: store.suggestedIcon(for: newName, avoiding: Set(session.riders.map(\.displayIcon))))
         store.update(sessionID) { $0.riders.append(rider) }
+        live.publish(.addRider(rider), in: sessionID, store: store)
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
+}
+
+/// "LIVE" with a dot: green when synced in the last 15 seconds, yellow while waiting, red offline.
+private struct LiveBadge: View {
+    let status: LiveSync.Status?
+    let isCoach: Bool
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 5)) { context in
+            HStack(spacing: 6) {
+                Circle()
+                    .fill(color(now: context.date))
+                    .frame(width: 8, height: 8)
+                Text("LIVE")
+                    .font(.caption.weight(.heavy))
+                Image(systemName: isCoach ? "square.and.arrow.up" : "person.2.fill")
+                    .font(.caption2)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .background(Capsule().fill(Theme.card))
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(isCoach ? Text("Live – share the link again") : Text("Live session"))
+    }
+
+    private func color(now: Date) -> Color {
+        switch status {
+        case .synced(let date) where now.timeIntervalSince(date) < 15: Theme.lime
+        case .offline: Theme.race
+        default: Theme.sign
+        }
+    }
+}
+
+private struct ClearAllRef: Identifiable {
+    let riderName: String
+    let trackName: String
+    let runIDs: [UUID]
+    var id: [UUID] { runIDs }
+}
+
+private struct ClearRef: Identifiable {
+    let run: Run
+    let riderName: String
+    var id: UUID { run.id }
+}
+
+private struct LinkRef: Identifiable {
+    let url: URL
+    var id: URL { url }
 }
 
 private struct TrackRef: Identifiable {

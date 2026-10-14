@@ -50,6 +50,16 @@
         }
       }
     },
+    "%@ is in progress. It is finished and saved before you join." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pågår. Den avslutas och sparas innan du går med."
+          }
+        }
+      }
+    },
     "%@ session at %@ – the last one was %@." : {
       "localizations" : {
         "sv" : {
@@ -120,6 +130,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld varv"
+          }
+        }
+      }
+    },
+    "%lld laps are removed. This can't be undone." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lap is removed. This can't be undone."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld laps are removed. This can't be undone."
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld varv tas bort. Det går inte att ångra."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld varv tas bort. Det går inte att ångra."
+                }
+              }
+            }
           }
         }
       }
@@ -616,16 +666,6 @@
         }
       }
     },
-    "Cancel the time for %@" : {
-      "localizations" : {
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avbryt tiden för %@"
-          }
-        }
-      }
-    },
     "Chain" : {
       "comment" : "MX part (icon)",
       "localizations" : {
@@ -673,6 +713,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Välj bild"
+          }
+        }
+      }
+    },
+    "Clear all laps" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa alla varv"
+          }
+        }
+      }
+    },
+    "Clear all laps for %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa alla varv för %@"
+          }
+        }
+      }
+    },
+    "Clear all laps for %@ on %@?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa alla varv för %@ på %@?"
+          }
+        }
+      }
+    },
+    "Clear the time" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa tiden"
+          }
+        }
+      }
+    },
+    "Clear the time for %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa tiden för %@"
+          }
+        }
+      }
+    },
+    "Clear the time for %@?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rensa tiden för %@?"
           }
         }
       }
@@ -747,6 +847,16 @@
         }
       }
     },
+    "Couldn't share live" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunde inte dela live"
+          }
+        }
+      }
+    },
     "Create title automatically again" : {
       "localizations" : {
         "sv" : {
@@ -763,6 +873,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skapad med MX Training · %@"
+          }
+        }
+      }
+    },
+    "Creating the live link…" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skapar live-länk…"
           }
         }
       }
@@ -899,12 +1019,12 @@
         }
       }
     },
-    "DNF when someone doesn't finish, ✕ if the time went wrong and the undo arrow if you tapped by mistake." : {
+    "DNF when someone doesn't finish, ✕ to clear a time that went wrong – or all of a rider's laps – and the undo arrow if you tapped by mistake." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DNF när någon bryter, ✕ om tiden blev fel och ångra-pilen om du råkade trycka fel."
+            "value" : "DNF när någon bryter, ✕ för att rensa en tid som blev fel – eller alla en åkares varv – och ångra-pilen om du råkade trycka fel."
           }
         }
       }
@@ -1058,6 +1178,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avsluta och visa resultat"
+          }
+        }
+      }
+    },
+    "Finish my session and join" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avsluta min träning och gå med"
           }
         }
       }
@@ -1280,6 +1410,16 @@
         }
       }
     },
+    "iCloud refused to create the live link. Check that you are signed in to iCloud with iCloud Keychain turned on, and try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud nekade att skapa live-länken. Kontrollera att du är inloggad i iCloud med iCloud-nyckelring påslagen och försök igen."
+          }
+        }
+      }
+    },
     "Icon for %@" : {
       "localizations" : {
         "sv" : {
@@ -1306,6 +1446,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Idealvarv = summan av åkarens bästa sektorer."
+          }
+        }
+      }
+    },
+    "Join the live session?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå med i live-träningen?"
+          }
+        }
+      }
+    },
+    "Join the session in MX Training and take section times:" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå med i träningen i MX Training och ta sektionstider:"
+          }
+        }
+      }
+    },
+    "Joining the live session…" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Går med i live-träningen…"
           }
         }
       }
@@ -1397,6 +1567,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Senaste träningarna"
+          }
+        }
+      }
+    },
+    "LIVE" : {
+      "shouldTranslate" : false
+    },
+    "Live session" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-träning"
+          }
+        }
+      }
+    },
+    "Live – share the link again" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live – dela länken igen"
           }
         }
       }
@@ -1619,6 +1812,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En åkare i taget"
+          }
+        }
+      }
+    },
+    "Only the coach can finish the session" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara tränaren kan avsluta träningen"
           }
         }
       }
@@ -2069,12 +2272,32 @@
         }
       }
     },
+    "Share live" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dela live"
+          }
+        }
+      }
+    },
     "Share results as PDF" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dela resultat som PDF"
+          }
+        }
+      }
+    },
+    "Share the live link again" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dela live-länken igen"
           }
         }
       }
@@ -2135,6 +2358,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Visa tider"
+          }
+        }
+      }
+    },
+    "Sign in to iCloud in Settings to share sessions live." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logga in i iCloud under Inställningar för att dela träningar live."
           }
         }
       }
@@ -2332,12 +2565,52 @@
         }
       }
     },
+    "The coach starts" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tränaren startar"
+          }
+        }
+      }
+    },
     "The file is not a session from MX Training." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filen är ingen träning från MX Training."
+          }
+        }
+      }
+    },
+    "The lap in progress is removed. Finished laps are kept." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varvet som pågår tas bort. Avslutade varv finns kvar."
+          }
+        }
+      }
+    },
+    "The link isn't a live session from MX Training." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Länken är ingen live-träning från MX Training."
+          }
+        }
+      }
+    },
+    "The live link couldn't be created. Check the internet connection and try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-länken kunde inte skapas. Kontrollera internetanslutningen och försök igen."
           }
         }
       }

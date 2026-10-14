@@ -1,3 +1,4 @@
+import CloudKit
 import SwiftUI
 
 enum Route: Hashable {
@@ -10,8 +11,14 @@ struct SessionRef: Identifiable {
     let id: UUID
 }
 
+private struct InviteRef {
+    let metadata: CKShare.Metadata
+    let activeTitle: String
+}
+
 struct HomeView: View {
     @Environment(Store.self) private var store
+    @Environment(LiveSync.self) private var live
     @State private var path: [Route] = []
     @State private var showSetup = false
     @State private var pendingStart: UUID?
@@ -23,6 +30,9 @@ struct HomeView: View {
     @State private var importing: TrainingSession?
     @State private var pendingImport: TrainingSession?
     @State private var importError: String?
+    /// A live session to join once the user has agreed to finish their own session.
+    @State private var inviteToConfirm: InviteRef?
+    @State private var joining = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -133,6 +143,20 @@ struct HomeView: View {
             case "calendar": path = [.calendar]; return
             default: break
             }
+            // Test mode: -liveJoinURL <iCloud share link> joins without going through Messages.
+            if let link = UserDefaults.standard.string(forKey: "liveJoinURL"), let url = URL(string: link) {
+                joining = true
+                Task {
+                    do {
+                        let id = try await live.join(url: url, store: store)
+                        timing = SessionRef(id: id)
+                    } catch {
+                        importError = error.localizedDescription
+                    }
+                    joining = false
+                }
+                return
+            }
             #endif
             if !hasSeenWelcome {
                 showWelcome = true
@@ -154,6 +178,36 @@ struct HomeView: View {
         } message: {
             Text(importError ?? "")
         }
+        .onChange(of: live.pendingInvite) { _, metadata in
+            guard let metadata else { return }
+            live.pendingInvite = nil
+            if let active = store.activeSession, active.live == nil {
+                inviteToConfirm = InviteRef(metadata: metadata, activeTitle: active.title)
+            } else {
+                join(metadata)
+            }
+        }
+        .confirmationDialog(
+            "Join the live session?",
+            isPresented: Binding(get: { inviteToConfirm != nil }, set: { if !$0 { inviteToConfirm = nil } }),
+            titleVisibility: .visible,
+            presenting: inviteToConfirm
+        ) { invite in
+            Button("Finish my session and join") {
+                if let active = store.activeSession { store.finish(active.id) }
+                join(invite.metadata)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { invite in
+            Text("\(invite.activeTitle) is in progress. It is finished and saved before you join.")
+        }
+        .overlay {
+            if joining {
+                ProgressView("Joining the live session…")
+                    .padding(24)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card))
+            }
+        }
         .onOpenURL { url in
             do {
                 let session = try SessionSharing.read(url)
@@ -173,6 +227,20 @@ struct HomeView: View {
 }
 
 private extension HomeView {
+    func join(_ metadata: CKShare.Metadata) {
+        joining = true
+        Task {
+            do {
+                let id = try await live.join(metadata, store: store)
+                showSetup = false
+                timing = SessionRef(id: id)
+            } catch {
+                importError = error.localizedDescription
+            }
+            joining = false
+        }
+    }
+
     /// The three latest finished sessions.
     var latestSessions: [TrainingSession] { Array(store.finishedSessions.prefix(3)) }
 }

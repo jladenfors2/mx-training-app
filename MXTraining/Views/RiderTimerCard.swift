@@ -11,14 +11,20 @@ struct RiderTimerCard: View {
     let stats: LapStats
     /// The splits from the rider's best lap on the track – for live comparison.
     let referenceSplits: [TimeInterval]?
+    /// In a live session only the coach may start, mark DNF and cancel.
+    var isCoach = true
     let onTap: () -> Void
     let onSplit: () -> Void
     let onLap: () -> Void
     let onDNF: () -> Void
     let onCancel: () -> Void
+    /// Clears all of the rider's laps on the track (when the clock isn't running).
+    var onClearAll: () -> Void = {}
     let onExpand: () -> Void
 
     private var isRunning: Bool { runningRun != nil }
+    /// ✕ clears the running time, or all laps on the track when the clock isn't running. Coach only.
+    private var showsClear: Bool { isCoach && (isRunning || stats.attempts > 0) }
     private let buttonHeight: CGFloat = 42
     private let dnfWidth: CGFloat = 56
 
@@ -57,13 +63,15 @@ struct RiderTimerCard: View {
                     }
                     .accessibilityLabel("Section time for \(rider.name)")
 
-                    Button(action: onDNF) {
-                        Text("DNF")
-                            .font(.headline)
-                            .frame(width: dnfWidth, height: buttonHeight)
-                            .background(RoundedRectangle(cornerRadius: 12).fill(Color.black.opacity(0.3)))
+                    if isCoach {
+                        Button(action: onDNF) {
+                            Text("DNF")
+                                .font(.headline)
+                                .frame(width: dnfWidth, height: buttonHeight)
+                                .background(RoundedRectangle(cornerRadius: 12).fill(Color.black.opacity(0.3)))
+                        }
+                        .accessibilityLabel("\(rider.name) did not finish the lap (DNF)")
                     }
-                    .accessibilityLabel("\(rider.name) did not finish the lap (DNF)")
                 }
                 .buttonStyle(PressScaleStyle())
             }
@@ -92,6 +100,14 @@ struct RiderTimerCard: View {
                             .foregroundStyle(.white)
                     }
                     .accessibilityLabel(Text("STOP"))
+                } else if !isCoach {
+                    Text("The coach starts")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, minHeight: buttonHeight)
+                        .background(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.secondary.opacity(0.4)))
                 } else {
                     Button(action: onTap) {
                         Label("START", systemImage: "play.fill")
@@ -116,15 +132,15 @@ struct RiderTimerCard: View {
         )
         .overlay(alignment: .topTrailing) {
             HStack(spacing: 0) {
-                if isRunning {
-                    Button(action: onCancel) {
+                if showsClear {
+                    Button(action: isRunning ? onCancel : onClearAll) {
                         Image(systemName: "xmark.circle.fill")
                             .font(.title2)
                             .symbolRenderingMode(.hierarchical)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(isRunning ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
                             .padding(10)
                     }
-                    .accessibilityLabel("Cancel the time for \(rider.name)")
+                    .accessibilityLabel(isRunning ? Text("Clear the time for \(rider.name)") : Text("Clear all laps for \(rider.name)"))
                 }
                 Button(action: onExpand) {
                     Image(systemName: "arrow.up.left.and.arrow.down.right")
@@ -136,6 +152,15 @@ struct RiderTimerCard: View {
             }
         }
         .animation(.snappy(duration: 0.2), value: isRunning)
+        // Long press: clear a time started by mistake.
+        .contextMenu {
+            if isRunning && isCoach {
+                Button("Clear the time", systemImage: "xmark.circle", role: .destructive, action: onCancel)
+            }
+            if !isRunning && isCoach && stats.attempts > 0 {
+                Button("Clear all laps", systemImage: "xmark.bin", role: .destructive, action: onClearAll)
+            }
+        }
     }
 
     @ViewBuilder
@@ -147,7 +172,7 @@ struct RiderTimerCard: View {
                     .font(.headline)
                     .lineLimit(1)
             }
-            .padding(.trailing, isRunning ? 66 : 30)
+            .padding(.trailing, showsClear ? 66 : 30)
 
             if let run = runningRun {
                 TimelineView(.periodic(from: run.start, by: 0.1)) { context in

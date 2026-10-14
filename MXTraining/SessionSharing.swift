@@ -28,6 +28,7 @@ enum SessionSharing {
     /// The session without photos, GPS location and laps in progress.
     static func shareable(_ session: TrainingSession) -> TrainingSession {
         var copy = session
+        copy.live = nil
         copy.runs.removeAll(where: \.isRunning)
         if copy.finishedAt == nil { copy.finishedAt = .now }
         copy.site?.photoFileName = nil
