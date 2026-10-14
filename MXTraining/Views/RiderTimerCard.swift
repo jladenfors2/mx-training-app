@@ -11,6 +11,8 @@ struct RiderTimerCard: View {
     let stats: LapStats
     /// The splits from the rider's best lap on the track – for live comparison.
     let referenceSplits: [TimeInterval]?
+    /// In a live session only the coach may start, mark DNF and cancel.
+    var isCoach = true
     let onTap: () -> Void
     let onSplit: () -> Void
     let onLap: () -> Void
@@ -57,13 +59,15 @@ struct RiderTimerCard: View {
                     }
                     .accessibilityLabel("Section time for \(rider.name)")
 
-                    Button(action: onDNF) {
-                        Text("DNF")
-                            .font(.headline)
-                            .frame(width: dnfWidth, height: buttonHeight)
-                            .background(RoundedRectangle(cornerRadius: 12).fill(Color.black.opacity(0.3)))
+                    if isCoach {
+                        Button(action: onDNF) {
+                            Text("DNF")
+                                .font(.headline)
+                                .frame(width: dnfWidth, height: buttonHeight)
+                                .background(RoundedRectangle(cornerRadius: 12).fill(Color.black.opacity(0.3)))
+                        }
+                        .accessibilityLabel("\(rider.name) did not finish the lap (DNF)")
                     }
-                    .accessibilityLabel("\(rider.name) did not finish the lap (DNF)")
                 }
                 .buttonStyle(PressScaleStyle())
             }
@@ -92,6 +96,14 @@ struct RiderTimerCard: View {
                             .foregroundStyle(.white)
                     }
                     .accessibilityLabel(Text("STOP"))
+                } else if !isCoach {
+                    Text("The coach starts")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, minHeight: buttonHeight)
+                        .background(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.secondary.opacity(0.4)))
                 } else {
                     Button(action: onTap) {
                         Label("START", systemImage: "play.fill")
@@ -116,7 +128,7 @@ struct RiderTimerCard: View {
         )
         .overlay(alignment: .topTrailing) {
             HStack(spacing: 0) {
-                if isRunning {
+                if isRunning && isCoach {
                     Button(action: onCancel) {
                         Image(systemName: "xmark.circle.fill")
                             .font(.title2)
@@ -147,7 +159,7 @@ struct RiderTimerCard: View {
                     .font(.headline)
                     .lineLimit(1)
             }
-            .padding(.trailing, isRunning ? 66 : 30)
+            .padding(.trailing, isRunning && isCoach ? 66 : 30)
 
             if let run = runningRun {
                 TimelineView(.periodic(from: run.start, by: 0.1)) { context in

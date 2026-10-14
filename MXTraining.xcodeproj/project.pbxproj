@@ -182,6 +182,7 @@
 				DEVELOPMENT_TEAM = 48H3V7V3Y9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_ENTITLEMENTS = MXTraining.entitlements;
 				INFOPLIST_FILE = "MXTraining-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "MX Training";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -215,6 +216,7 @@
 				DEVELOPMENT_TEAM = 48H3V7V3Y9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_ENTITLEMENTS = MXTraining.entitlements;
 				INFOPLIST_FILE = "MXTraining-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "MX Training";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;

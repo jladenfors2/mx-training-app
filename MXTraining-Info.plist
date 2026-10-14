@@ -42,6 +42,8 @@
 			</dict>
 		</dict>
 	</array>
+	<key>CKSharingSupported</key>
+	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
 </dict>

@@ -91,6 +91,8 @@ struct TrainingSession: Identifiable, Codable {
     var site: SiteInfo?
     /// Free-text description of the track/session.
     var notes: String?
+    /// Set while the session is shared live with other phones.
+    var live: LiveLink?
 
     var isFinished: Bool { finishedAt != nil }
     var conditions: [Condition] { site?.conditions ?? [] }

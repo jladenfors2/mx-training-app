@@ -9,6 +9,8 @@ struct FocusedRiderView: View {
     /// Finished laps on the selected track, oldest first.
     let completedRuns: [Run]
     let referenceSplits: [TimeInterval]?
+    /// In a live session only the coach may start, mark DNF and cancel.
+    var isCoach = true
     let onTap: () -> Void
     let onSplit: () -> Void
     let onLap: () -> Void
@@ -57,11 +59,13 @@ struct FocusedRiderView: View {
                             .frame(maxWidth: .infinity, minHeight: 72)
                             .background(RoundedRectangle(cornerRadius: 18).fill(Color.white.opacity(0.22)))
                     }
-                    Button(action: onDNF) {
-                        Text("DNF")
-                            .font(.title3.weight(.bold))
-                            .frame(width: 104, height: 72)
-                            .background(RoundedRectangle(cornerRadius: 18).fill(Color.black.opacity(0.3)))
+                    if isCoach {
+                        Button(action: onDNF) {
+                            Text("DNF")
+                                .font(.title3.weight(.bold))
+                                .frame(width: 104, height: 72)
+                                .background(RoundedRectangle(cornerRadius: 18).fill(Color.black.opacity(0.3)))
+                        }
                     }
                 }
                 .buttonStyle(.plain)
@@ -81,17 +85,25 @@ struct FocusedRiderView: View {
                     }
                     .accessibilityLabel("New lap for \(rider.name)")
                 }
-                Button(action: onTap) {
-                    Label(isRunning ? LocalizedStringKey("STOP") : LocalizedStringKey("START"), systemImage: isRunning ? "stop.fill" : "play.fill")
-                        .font(.system(size: isRunning ? 30 : 34, weight: .heavy, design: .rounded))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
+                if isRunning || isCoach {
+                    Button(action: onTap) {
+                        Label(isRunning ? LocalizedStringKey("STOP") : LocalizedStringKey("START"), systemImage: isRunning ? "stop.fill" : "play.fill")
+                            .font(.system(size: isRunning ? 30 : 34, weight: .heavy, design: .rounded))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                            .frame(maxWidth: .infinity, minHeight: 116)
+                            .background(
+                                RoundedRectangle(cornerRadius: 24)
+                                    .fill(isRunning ? Color.white.opacity(0.32) : Theme.lime)
+                            )
+                            .foregroundStyle(isRunning ? Color.white : Theme.night)
+                    }
+                } else {
+                    Text("The coach starts")
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, minHeight: 116)
-                        .background(
-                            RoundedRectangle(cornerRadius: 24)
-                                .fill(isRunning ? Color.white.opacity(0.32) : Theme.lime)
-                        )
-                        .foregroundStyle(isRunning ? Color.white : Theme.night)
+                        .background(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.secondary.opacity(0.4)))
                 }
             }
             .buttonStyle(.plain)
@@ -117,7 +129,7 @@ struct FocusedRiderView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Spacer()
-            if isRunning {
+            if isRunning && isCoach {
                 Button(action: onCancel) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.title)

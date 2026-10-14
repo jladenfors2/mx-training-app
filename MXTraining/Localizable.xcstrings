@@ -50,6 +50,16 @@
         }
       }
     },
+    "%@ is in progress. It is finished and saved before you join." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pågår. Den avslutas och sparas innan du går med."
+          }
+        }
+      }
+    },
     "%@ session at %@ – the last one was %@." : {
       "localizations" : {
         "sv" : {
@@ -747,6 +757,16 @@
         }
       }
     },
+    "Couldn't share live" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunde inte dela live"
+          }
+        }
+      }
+    },
     "Create title automatically again" : {
       "localizations" : {
         "sv" : {
@@ -1062,6 +1082,16 @@
         }
       }
     },
+    "Finish my session and join" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avsluta min träning och gå med"
+          }
+        }
+      }
+    },
     "Finish session" : {
       "localizations" : {
         "sv" : {
@@ -1310,6 +1340,36 @@
         }
       }
     },
+    "Join the live session?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå med i live-träningen?"
+          }
+        }
+      }
+    },
+    "Join the session in MX Training and take section times:" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå med i träningen i MX Training och ta sektionstider:"
+          }
+        }
+      }
+    },
+    "Joining the live session…" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Går med i live-träningen…"
+          }
+        }
+      }
+    },
     "Jumps" : {
       "comment" : "Condition",
       "localizations" : {
@@ -1397,6 +1457,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Senaste träningarna"
+          }
+        }
+      }
+    },
+    "LIVE" : {
+      "shouldTranslate" : false
+    },
+    "Live session" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-träning"
+          }
+        }
+      }
+    },
+    "Live – share the link again" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live – dela länken igen"
           }
         }
       }
@@ -1619,6 +1702,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En åkare i taget"
+          }
+        }
+      }
+    },
+    "Only the coach can finish the session" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara tränaren kan avsluta träningen"
           }
         }
       }
@@ -2069,12 +2162,32 @@
         }
       }
     },
+    "Share live" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dela live"
+          }
+        }
+      }
+    },
     "Share results as PDF" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dela resultat som PDF"
+          }
+        }
+      }
+    },
+    "Share the live link again" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dela live-länken igen"
           }
         }
       }
@@ -2135,6 +2248,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Visa tider"
+          }
+        }
+      }
+    },
+    "Sign in to iCloud in Settings to share sessions live." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logga in i iCloud under Inställningar för att dela träningar live."
           }
         }
       }
@@ -2332,12 +2455,42 @@
         }
       }
     },
+    "The coach starts" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tränaren startar"
+          }
+        }
+      }
+    },
     "The file is not a session from MX Training." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filen är ingen träning från MX Training."
+          }
+        }
+      }
+    },
+    "The link isn't a live session from MX Training." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Länken är ingen live-träning från MX Training."
+          }
+        }
+      }
+    },
+    "The live link couldn't be created. Check the internet connection and try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-länken kunde inte skapas. Kontrollera internetanslutningen och försök igen."
           }
         }
       }

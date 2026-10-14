@@ -2,7 +2,7 @@ import CoreLocation
 import Foundation
 import Observation
 
-enum TimingEvent {
+enum TimingEvent: Codable, Hashable {
     case started(UUID)
     case stopped(UUID)
     case dnf(UUID)
