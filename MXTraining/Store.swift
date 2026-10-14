@@ -25,6 +25,8 @@ enum TimingEvent: Codable, Hashable {
 final class Store {
     private(set) var sessions: [TrainingSession] = []
     private let fileURL: URL
+    /// Called when a session shared live is deleted, so its iCloud sharing can be removed too.
+    var onDeleteLive: ((LiveLink) -> Void)?
 
     init(fileURL: URL = URL.documentsDirectory.appending(path: "traningar.json")) {
         self.fileURL = fileURL
@@ -136,6 +138,7 @@ final class Store {
         if let session = session(id) {
             let photos = [session.site?.photoFileName] + session.tracks.map(\.photoFileName)
             photos.compactMap { $0 }.forEach(PhotoStorage.delete)
+            if let live = session.live { onDeleteLive?(live) }
         }
         sessions.removeAll { $0.id == id }
         save()

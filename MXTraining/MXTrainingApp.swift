@@ -12,6 +12,7 @@ struct MXTrainingApp: App {
         WindowGroup {
             HomeView()
                 .environment(store)
+                .onAppear { store.onDeleteLive = { live.removeShare($0) } }
                 .environment(live)
                 .preferredColorScheme(.dark)
                 .tint(Color.brand)

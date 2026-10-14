@@ -25,10 +25,10 @@ Copy the fields into *App Information* and *Version* in App Store Connect. Chara
 Tidtagning för MX och enduro
 
 **Promotional text** (max 170)
-Ta tid på hela gänget på crossbanan. Mellantider, DNF, idealvarv och resultat som PDF till gruppchatten – och se hur tiderna sjunker från pass till pass.
+Ta tid på hela gänget – dela träningen live så att kompisar längs banan tar sektionstider. Varv, DNF, idealvarv och resultat som PDF till gruppchatten.
 
 **Keywords** (max 100)
-enduro,motocross,mx,tidtagning,varvtid,stoppur,mellantid,crossbana,träning,sektortid,cross,mc
+enduro,motocross,mx,tidtagning,varvtid,stoppur,sektionstid,crossbana,träning,live,cross,mc
 
 **Description** (max 4000)
 MX Training är appen för dig som vill utveckla din körning. Att köra mot klockan med kompisarna gör träningen roligare – pusha varandra och hitta var tiderna kan plockas ner.
@@ -36,10 +36,15 @@ MX Training är appen för dig som vill utveckla din körning. Att köra mot klo
 TA TID PÅ ALLA SAMTIDIGT
 • Ett stort kort per åkare: tryck för START, tryck igen för STOPP
 • Flera åkare ute samtidigt på olika banor
-• Mellantider med direkt jämförelse mot åkarens bästa varv
-• DNF när någon bryter, ångra om du trycker fel
+• Varv-knapp: avsluta varvet och starta nästa med ett tryck
+• Sektionstider med direkt jämförelse mot åkarens bästa varv
+• DNF när någon bryter, ångra om du trycker fel och rensa en tid som blev fel
 • Helskärmsläge med jättestora knappar – svep mellan åkarna
 • Klockan fortsätter gå även om appen stängs, och skärmen hålls tänd
+
+DELA LIVE
+• Dela en pågående träning med en länk – hjälpare längs banan tar sektionstider och varv från sina egna telefoner
+• Tränaren startar och avslutar, och när träningen är klar sparas den hos alla
 
 FOTA PLATSEN – APPEN GÖR RESTEN
 • Appen läser av position och väder och tolkar bilden: blött eller torrt, lera, sand, skog, sten, dag eller kväll
@@ -52,6 +57,7 @@ RESULTAT SOM GÖR DIG SNABBARE
 • Sektortider och idealvarv – summan av dina bästa sektorer
 • Automatisk beskrivning av passet med platsens historik och banrekord (med Apple Intelligence på enheter som stöder det)
 • Graf och rekordlista som visar utvecklingen över tid
+• Kalender med alla dina träningar
 
 DELA MED GÄNGET
 • Resultat som PDF med bilder och beskrivningar – perfekt för gruppchatten
@@ -59,14 +65,20 @@ DELA MED GÄNGET
 • Exportera till CSV för Excel eller Numbers
 
 DINA DATA STANNAR HOS DIG
-Inget konto, ingen reklam, ingen spårning. Allt sparas på din telefon. Bara en ungefärlig position skickas för att hämta vädret.
+Inget konto, ingen reklam, ingen spårning. Allt sparas på din telefon. Bara en ungefärlig position skickas för att hämta vädret. Delar du live sparas träningen i ditt eget iCloud.
 
 Varje åkare får en egen MX-ikon – däck, kolv, avgasrör, styre och fler.
 
 Väderdata: Open-Meteo.com
 
 **What's New**
-Första versionen av MX Training.
+Version 1.1:
+• Dela live: dela en pågående träning med en länk så att hjälpare längs banan kan ta sektionstider och varv
+• Ny knapp Varv – avsluta varvet och starta nästa med ett tryck
+• Mellantider heter nu sektionstider
+• Kalender med alla träningar, och de tre senaste på startsidan
+• Lägg till åkare under träningen, och rensa en tid eller alla varv om något blev fel
+• Åkarna läggs till efter platsen när du startar en ny träning
 
 ---
 
@@ -76,10 +88,10 @@ Första versionen av MX Training.
 Lap timer for MX and enduro
 
 **Promotional text** (max 170)
-Time the whole crew at the track. Splits, DNF, ideal laps and results as a PDF for the group chat – and watch the times drop from session to session.
+Time the whole crew – share the session live so friends along the track take section times. Laps, DNF, ideal laps and results as a PDF for the group chat.
 
 **Keywords** (max 100)
-enduro,motocross,mx,lap timer,stopwatch,split times,dirt bike,practice,track,sector,moto,timing
+enduro,motocross,mx,lap timer,stopwatch,section times,dirt bike,practice,track,live,moto,timing
 
 **Description** (max 4000)
 MX Training is the app for anyone who wants to develop their riding. Racing the clock with your friends makes training more fun – push each other and find where the times can come down.
@@ -87,10 +99,15 @@ MX Training is the app for anyone who wants to develop their riding. Racing the 
 TIME EVERYONE AT ONCE
 • One big card per rider: tap for START, tap again for STOP
 • Several riders out at the same time on different tracks
-• Split times with an instant comparison against the rider's best lap
-• DNF when someone doesn't finish, undo if you tap by mistake
+• Lap button: finish the lap and start the next one with one tap
+• Section times with an instant comparison against the rider's best lap
+• DNF when someone doesn't finish, undo if you tap by mistake, and clear a time that went wrong
 • Full-screen mode with huge buttons – swipe between riders
 • The clock keeps running even if the app is closed, and the screen stays on
+
+SHARE LIVE
+• Share a running session with a link – helpers along the track take section times and laps on their own phones
+• The coach starts and finishes, and when the session is done it is saved for everyone
 
 PHOTOGRAPH THE PLACE – THE APP DOES THE REST
 • The app reads your location and the weather and interprets the photo: wet or dry, mud, sand, forest, rocks, day or evening
@@ -103,6 +120,7 @@ RESULTS THAT MAKE YOU FASTER
 • Sector times and ideal lap – the sum of your best sectors
 • An automatic description of the session with the place's history and track records (with Apple Intelligence on supported devices)
 • Charts and a record list that show progress over time
+• A calendar with all your sessions
 
 SHARE WITH THE CREW
 • Results as a PDF with photos and descriptions – perfect for the group chat
@@ -110,14 +128,20 @@ SHARE WITH THE CREW
 • Export to CSV for Excel or Numbers
 
 YOUR DATA STAYS WITH YOU
-No account, no ads, no tracking. Everything is stored on your phone. Only an approximate location is sent to fetch the weather.
+No account, no ads, no tracking. Everything is stored on your phone. Only an approximate location is sent to fetch the weather. If you share live, the session is stored in your own iCloud.
 
 Every rider gets their own MX icon – tire, piston, exhaust, handlebar and more.
 
 Weather data: Open-Meteo.com
 
 **What's New**
-First release of MX Training.
+Version 1.1:
+• Share live: share a running session with a link so helpers along the track can take section times and laps
+• New Lap button – finish the lap and start the next one with one tap
+• Splits are now called section times
+• A calendar with all sessions, and the three latest on the home screen
+• Add riders during a session, and clear a time or all laps if something went wrong
+• Riders are added after the place when you start a new session
 
 ---
 
@@ -144,6 +168,8 @@ How to test:
 1. Tap "New session", add one or two rider names and tap "Skip the photo" (or take/choose a photo).
 2. Tap "Start". Tap a rider card to START, use "Split" during the lap, then tap again to STOP.
 3. Tap "Finish session" to see the results, then try "Share results as PDF".
+
+LIVE SHARING (new in 1.1): during timing, tap More (…) > Share live. The app creates an iCloud share link (CloudKit, a shared record zone in the user's own iCloud that anyone with the link can read and write) that is sent with the share sheet. Others with the app open the link, join the session and can take section times, laps and stops; only the person who started the session can start riders, mark DNF, undo and finish. When the coach finishes, the session is saved on every connected phone. Testing it requires two devices signed in to different iCloud accounts. No account in the app and no own server.
 
 Camera and location are optional. Location is only used to fetch weather from Open-Meteo (rounded to ~1 km) and to recognise previous tracks. The automatic session description uses Apple Intelligence on-device when available and otherwise a built-in template. All data is stored locally on the device.
 

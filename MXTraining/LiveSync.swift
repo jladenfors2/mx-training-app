@@ -123,6 +123,20 @@ final class LiveSync {
         return try await join(metadata, store: store)
     }
 
+    /// Removes the session from iCloud when it is deleted on this phone. For the coach this ends the
+    /// sharing for everyone (their own copies stay on their phones); for a helper it leaves the share.
+    func removeShare(_ link: LiveLink) {
+        let zoneID = CKRecordZone.ID(zoneName: link.zoneName, ownerName: link.ownerName)
+        let db = link.isOwner ? container.privateCloudDatabase : container.sharedCloudDatabase
+        Task {
+            do {
+                try await db.deleteRecordZone(withID: zoneID)
+            } catch {
+                logger.error("Couldn't remove the live share: \(error, privacy: .public)")
+            }
+        }
+    }
+
     // MARK: - Events
 
     /// Records a tap made on this phone (already applied locally) and sends it.
