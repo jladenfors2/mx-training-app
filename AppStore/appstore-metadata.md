@@ -152,9 +152,9 @@ Answer as follows under *App Privacy → Get Started*:
    - **Linked to the user's identity?** → **No**
    - **Used for tracking?** → **No**
 
-4. For MX Training Planner, also choose **Health & Fitness → Fitness** and **User Content → Other User Content**, both for **App Functionality**, **linked** to the user and **not** used for tracking. They are the sessions a connected user chooses to add to the planner.
+4. For MX Training Planner, also choose **Health & Fitness → Fitness** and **User Content → Other User Content**, both for **App Functionality**, **linked** to the user and **not** used for tracking. They are the sessions a connected user chooses to add to the planner. Also choose **Contact Info → Email Address** and **Contact Info → Name** in the same way. They belong to the planner account.
 
-The result is *"Data Not Linked to You: Location"* and *"Data Linked to You: Health & Fitness, User Content"*, which matches `PrivacyInfo.xcprivacy` in the app.
+The result is *"Data Not Linked to You: Location"* and *"Data Linked to You: Health & Fitness, Contact Info, User Content"*, which matches `PrivacyInfo.xcprivacy` in the app.
 
 ---
 

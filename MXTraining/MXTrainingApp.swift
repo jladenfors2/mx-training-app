@@ -8,6 +8,7 @@ struct MXTrainingApp: App {
     @State private var store = Store()
     @State private var live = LiveSync.shared
     @State private var planner = PlannerSync()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -18,6 +19,9 @@ struct MXTrainingApp: App {
                 .environment(planner)
                 .preferredColorScheme(.dark)
                 .tint(Color.brand)
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active { live.removePendingShares() }
         }
     }
 }

@@ -50,7 +50,8 @@ enum SessionSharing {
             throw ImportError.notAnMXTrainingFile
         }
         guard file.version <= 1 else { throw ImportError.newerVersion }
-        return shareable(file.session)
+        guard let session = Received.session(shareable(file.session)) else { throw ImportError.notAnMXTrainingFile }
+        return session
     }
 
     /// Writes the share file to a temporary folder.

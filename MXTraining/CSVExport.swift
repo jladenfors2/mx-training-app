@@ -27,12 +27,19 @@ struct CSVExport: Transferable {
                     let display = time.map { TimeFormat.lap($0) } ?? "DNF"
                     let splits = run.splitTimes.enumerated().map { "\(TimeFormat.split($0 + 1)) \(TimeFormat.lap($1))" }.joined(separator: " | ")
                     lines.append([date, session.title, place, conditions, track.name, track.trimmedNotes ?? "", rider.name, "\(index + 1)", seconds, display, splits]
-                        .map { $0.replacingOccurrences(of: ";", with: ",").replacingOccurrences(of: "\n", with: " ") }
+                        .map(Self.cell)
                         .joined(separator: ";"))
                 }
             }
         }
         return lines.joined(separator: "\n")
+    }
+
+    /// Text that can't break the table, and that Excel and Numbers don't read as a formula.
+    private static func cell(_ text: String) -> String {
+        let line = text.replacingOccurrences(of: ";", with: ",").components(separatedBy: .newlines).joined(separator: " ")
+        guard let first = line.trimmed.first, "=+-@".contains(first) else { return line }
+        return "'" + line
     }
 
     func writeFile() throws -> URL {

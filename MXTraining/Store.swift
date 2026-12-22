@@ -220,7 +220,7 @@ final class Store {
         case .split(let id):
             update(sessionID) { session in
                 guard let i = session.runs.firstIndex(where: { $0.id == id }) else { return }
-                session.runs[i].splits?.removeLast()
+                if session.runs[i].splits?.isEmpty == false { session.runs[i].splits?.removeLast() }
                 if session.runs[i].splits?.isEmpty == true { session.runs[i].splits = nil }
             }
         }
