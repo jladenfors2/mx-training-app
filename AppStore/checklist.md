@@ -32,7 +32,7 @@ The free tier covers **non-commercial** use, which a free app with no ads and no
    - If the name is taken, pick a variant, for example "MX Training – Lap Timer". The name under the icon on the Home Screen is not affected.
 5. **Fill in the texts** from `appstore-metadata.md`, in Swedish and English. Add English under *Localization*.
 6. **Upload the screenshots** from `screenshots/sv` and `screenshots/en` (the 6.9" size).
-7. **Fill in App Privacy** as described in `appstore-metadata.md`: only *Coarse Location*, not linked to the user and not used for tracking.
+7. **Fill in App Privacy** as described in `appstore-metadata.md`: *Coarse Location*, plus *Fitness* and *Other User Content* for MX Training Planner.
 8. **Age and price**: answer "No/None" to every question in the age rating form, which gives 4+. Set the price to *Free* and choose all countries, or just the ones you want.
 9. **Upload the build**: in Xcode, choose *Any iOS Device (arm64)* → *Product* → *Archive* → *Distribute App* → *App Store Connect* → *Upload*.
 10. **Test with TestFlight** first if you can. Invite a few people from the club and run a real practice session.
@@ -42,4 +42,4 @@ The free tier covers **non-commercial** use, which a free app with no ads and no
 
 - **The minimum iOS version is 17.** The compiler has checked that every API exists in iOS 17, but the app has only been run on iOS 27. To be completely sure, test on an older phone via TestFlight, or raise the requirement to iOS 18.
 - **Apple Intelligence is optional.** On phones without Apple Intelligence the description is written with a built-in template.
-- **Version number**: 1.0 (build 1). Increase the build number (*Build*) before every new upload.
+- **Version number**: 1.2 (build 4). Increase the build number (*Build*) before every new upload.

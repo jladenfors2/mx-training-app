@@ -58,6 +58,7 @@ RESULTAT SOM GÖR DIG SNABBARE
 • Automatisk beskrivning av passet med platsens historik och banrekord (med Apple Intelligence på enheter som stöder det)
 • Graf och rekordlista som visar utvecklingen över tid
 • Kalender med alla dina träningar
+• Anslut MX Training Planner om du vill och se tävlingar och planerade träningar i kalendern
 
 DELA MED GÄNGET
 • Resultat som PDF med bilder och beskrivningar – perfekt för gruppchatten
@@ -65,20 +66,17 @@ DELA MED GÄNGET
 • Exportera till CSV för Excel eller Numbers
 
 DINA DATA STANNAR HOS DIG
-Inget konto, ingen reklam, ingen spårning. Allt sparas på din telefon. Bara en ungefärlig position skickas för att hämta vädret. Delar du live sparas träningen i ditt eget iCloud.
+Appen kräver inget konto och har ingen reklam och ingen spårning. Allt sparas på din telefon. En ungefärlig position skickas för att hämta vädret. Delar du live sparas träningen i ditt eget iCloud. Ansluter du MX Training Planner skickas bara de träningar du själv väljer att lägga till.
 
 Varje åkare får en egen MX-ikon – däck, kolv, avgasrör, styre och fler.
 
 Väderdata: Open-Meteo.com
 
 **What's New**
-Version 1.1:
-• Dela live: dela en pågående träning med en länk så att hjälpare längs banan kan ta sektionstider och varv
-• Ny knapp Varv – avsluta varvet och starta nästa med ett tryck
-• Mellantider heter nu sektionstider
-• Kalender med alla träningar, och de tre senaste på startsidan
-• Lägg till åkare under träningen, och rensa en tid eller alla varv om något blev fel
-• Åkarna läggs till efter platsen när du startar en ny träning
+Version 1.2:
+• Anslut MX Training Planner i kalendern om du vill, och se dina tävlingar och planerade träningar i appen
+• Lägg till en avslutad träning i din planering direkt från resultatet
+• Kalendern visar planerade träningar i grönt, genomförda i rött och missade i grått
 
 ---
 
@@ -121,6 +119,7 @@ RESULTS THAT MAKE YOU FASTER
 • An automatic description of the session with the place's history and track records (with Apple Intelligence on supported devices)
 • Charts and a record list that show progress over time
 • A calendar with all your sessions
+• Connect MX Training Planner if you like and see competitions and planned practices in the calendar
 
 SHARE WITH THE CREW
 • Results as a PDF with photos and descriptions – perfect for the group chat
@@ -128,20 +127,17 @@ SHARE WITH THE CREW
 • Export to CSV for Excel or Numbers
 
 YOUR DATA STAYS WITH YOU
-No account, no ads, no tracking. Everything is stored on your phone. Only an approximate location is sent to fetch the weather. If you share live, the session is stored in your own iCloud.
+The app needs no account and has no ads and no tracking. Everything is stored on your phone. An approximate location is sent to fetch the weather. If you share live, the session is stored in your own iCloud. If you connect MX Training Planner, only the sessions you choose to add are sent.
 
 Every rider gets their own MX icon – tire, piston, exhaust, handlebar and more.
 
 Weather data: Open-Meteo.com
 
 **What's New**
-Version 1.1:
-• Share live: share a running session with a link so helpers along the track can take section times and laps
-• New Lap button – finish the lap and start the next one with one tap
-• Splits are now called section times
-• A calendar with all sessions, and the three latest on the home screen
-• Add riders during a session, and clear a time or all laps if something went wrong
-• Riders are added after the place when you start a new session
+Version 1.2:
+• Connect MX Training Planner in the calendar if you like, and see your competitions and planned practices in the app
+• Add a finished session to your planner straight from its results
+• The calendar shows planned practices in green, completed ones in red and missed ones in grey
 
 ---
 
@@ -171,11 +167,11 @@ How to test:
 2. Tap "Start". Tap a rider card to START, use "Split" during the lap, then tap again to STOP.
 3. Tap "Finish session" to see the results, then try "Share results as PDF".
 
-LIVE SHARING (new in 1.1): during timing, tap More (…) > Share live. The app creates an iCloud share link (CloudKit, a shared record zone in the user's own iCloud that anyone with the link can read and write) that is sent with the share sheet. Others with the app open the link, join the session and can take section times, laps and stops; only the person who started the session can start riders, mark DNF, undo and finish. When the coach finishes, the session is saved on every connected phone. Testing it requires two devices signed in to different iCloud accounts. No account in the app and no own server.
+LIVE SHARING: during timing, tap More (…) > Share live. The app creates an iCloud share link (CloudKit, a shared record zone in the user's own iCloud that anyone with the link can read and write) that is sent with the share sheet. Others with the app open the link, join the session and can take section times, laps and stops; only the person who started the session can start riders, mark DNF, undo and finish. When the coach finishes, the session is saved on every connected phone. Testing it requires two devices signed in to different iCloud accounts. No account in the app and no own server.
 
-MX TRAINING PLANNER (optional): in the calendar the user can connect a separate web service, MX Training Planner. Login and account creation happen on the planner's web page in the system browser sheet. Everything else in the app works without it. If connected, the calendar shows the user's competitions and practices, and a finished session can be added to the planner from its results.
+MX TRAINING PLANNER (new in 1.2, optional): in the calendar the user can connect a separate web service, MX Training Planner. Login and account creation happen on the planner's web page in the system browser sheet, with Sign in with Apple or Google. To test it, open the calendar from the home screen, tap "Connect MX Training Planner" and sign in with any Apple Account. An account is created at the first login, so no demo account is needed. The account can be deleted in the same place with "Delete planner account", which removes it and all its data from the server. Everything else in the app works without it. If connected, the calendar shows the user's competitions and practices, and a finished session can be added to the planner from its results.
 
-Camera and location are optional. Location is only used to fetch weather from Open-Meteo (rounded to ~1 km) and to recognise previous tracks. The automatic session description uses Apple Intelligence on-device when available and otherwise a built-in template. All data is stored locally on the device.
+Camera and location are optional. Location is only used to fetch weather from Open-Meteo (rounded to ~1 km) and to recognise previous tracks. The automatic session description uses Apple Intelligence on-device when available and otherwise a built-in template. Data is stored locally on the device, except sessions shared live and sessions the user adds to MX Training Planner.
 
 You fill in the contact details for the reviewer (name, phone, email) yourself in the same form.
 

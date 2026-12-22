@@ -1053,6 +1053,26 @@
         }
       }
     },
+    "Delete account" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera kontot"
+          }
+        }
+      }
+    },
+    "Delete planner account" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera kontot i planeraren"
+          }
+        }
+      }
+    },
     "Delete session" : {
       "localizations" : {
         "sv" : {
@@ -1069,6 +1089,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Radera hela träningen?"
+          }
+        }
+      }
+    },
+    "Delete your MX Training Planner account?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera ditt konto i MX Training Planner?"
           }
         }
       }
@@ -2842,6 +2872,16 @@
         }
       }
     },
+    "The account and everything saved in MX Training Planner are deleted. This can't be undone. Your sessions in this app stay." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontot och allt som är sparat i MX Training Planner raderas. Det går inte att ångra. Dina träningar i den här appen finns kvar."
+          }
+        }
+      }
+    },
     "The app reads your location and the weather and interprets the photo – wet or dry, forest, sand, day or evening – and suggests a title." : {
       "localizations" : {
         "sv" : {
@@ -3018,6 +3058,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tredje"
+          }
+        }
+      }
+    },
+    "This account manages the shared calendar in MX Training Planner and can't be deleted." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det här kontot sköter den gemensamma kalendern i MX Training Planner och kan inte raderas."
           }
         }
       }

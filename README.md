@@ -20,6 +20,7 @@ The app has no account of its own. Data is stored on the phone, unless the user 
 The planner is a separate web app ([mx-training-calender](https://github.com/jladenfors2/mx-training-calender)). Its address is `MXPlannerURL` in `MXTraining-Info.plist`. If that is empty, everything about the planner is hidden in the app.
 
 - Logging in and creating an account happen on the planner's page, in the system's browser sheet. The app gets a one-time code back, swaps it for a token (PKCE) and keeps the token in the keychain.
+- The planner account can be deleted from the calendar, which removes it and all its data from the planner.
 - `PlannerClient.swift` is the API, `PlannerSync.swift` the connection and the offline copy of the calendar, and `Views/PlannerViews.swift` the screens.
 - In the calendar a planned practice is green, red once the user has trained that day, and grey if the day passed without training.
 - In Debug, `-plannerURL <https address>` uses another planner.
