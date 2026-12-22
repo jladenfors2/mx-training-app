@@ -1748,6 +1748,16 @@
         }
       }
     },
+    "Missed" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missad"
+          }
+        }
+      }
+    },
     "More" : {
       "localizations" : {
         "sv" : {
@@ -2051,6 +2061,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öppen mark"
+          }
+        }
+      }
+    },
+    "Open MX Training Planner" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna MX Training Planner"
           }
         }
       }
@@ -3259,6 +3279,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Banor (%lld)"
+          }
+        }
+      }
+    },
+    "Trained, not ticked off in the planner" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tränat, inte avbockat i planeraren"
           }
         }
       }

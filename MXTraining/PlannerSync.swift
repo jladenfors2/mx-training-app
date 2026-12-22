@@ -58,6 +58,8 @@ final class PlannerSync {
 
     var isAvailable: Bool { client != nil }
     var isConnected: Bool { token != nil }
+    /// The planner's web page.
+    var websiteURL: URL? { client?.baseURL }
 
     func isAdded(_ sessionID: UUID) -> Bool { calendar?.training(from: sessionID) != nil }
 

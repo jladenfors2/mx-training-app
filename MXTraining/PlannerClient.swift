@@ -24,6 +24,19 @@ struct PlannerCalendar: Codable, Equatable {
         let done: Bool
         /// The session in this app that the practice was added from.
         let appSession: String?
+
+        enum State {
+            case planned, trained, missed
+        }
+
+        /// Trained if it is ticked off, or if there is a session in the app the same day. Missed once the day has passed.
+        func state(today: PlannerDay, trainedDays: Set<PlannerDay>) -> State {
+            if done || trainedDays.contains(date) { return .trained }
+            return date < today ? .missed : .planned
+        }
+
+        /// Added from a session in the app, not planned beforehand.
+        var isFromApp: Bool { id.hasPrefix("app-") }
     }
 
     /// E-mail address or name, to show which account is connected.

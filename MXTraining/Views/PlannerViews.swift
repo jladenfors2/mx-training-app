@@ -37,40 +37,72 @@ enum PlannerText {
 /// Something in the planner's calendar.
 enum PlannerItem: Identifiable {
     case competition(PlannerCalendar.Competition)
-    case training(PlannerCalendar.Training)
+    case training(PlannerCalendar.Training, PlannerCalendar.Training.State)
 
     var id: String {
         switch self {
         case .competition(let competition): "competition-\(competition.id)"
-        case .training(let training): "training-\(training.id)"
+        case .training(let training, _): "training-\(training.id)"
         }
     }
 
     var date: PlannerDay {
         switch self {
         case .competition(let competition): competition.date
-        case .training(let training): training.date
-        }
-    }
-
-    var title: String {
-        switch self {
-        case .competition(let competition): competition.name
-        case .training(let training): training.type
+        case .training(let training, _): training.date
         }
     }
 
     var color: Color {
         switch self {
         case .competition: Theme.sign
-        case .training: Theme.lime
+        case .training(_, let state): state.color
+        }
+    }
+
+    var isTraining: Bool {
+        if case .training = self { true } else { false }
+    }
+
+    /// Read out in the calendar, where the colour alone tells the state.
+    var accessibilityText: String {
+        switch self {
+        case .competition(let competition): competition.name
+        case .training(let training, let state): "\(training.type), \(state.label(done: training.done))"
         }
     }
 
     func covers(_ day: PlannerDay) -> Bool {
         switch self {
         case .competition(let competition): competition.covers(day)
-        case .training(let training): training.date == day
+        case .training(let training, _): training.date == day
+        }
+    }
+}
+
+extension PlannerCalendar.Training.State {
+    var color: Color {
+        switch self {
+        case .planned: Theme.lime
+        case .trained: Theme.race
+        case .missed: .gray
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .planned: "circle"
+        case .trained: "checkmark.circle.fill"
+        case .missed: "xmark.circle"
+        }
+    }
+
+    /// - Parameter done: ticked off in the planner.
+    func label(done: Bool) -> String {
+        switch self {
+        case .planned: String(localized: "Planned")
+        case .trained: done ? String(localized: "Completed") : String(localized: "Trained, not ticked off in the planner")
+        case .missed: String(localized: "Missed")
         }
     }
 }
@@ -82,7 +114,7 @@ struct PlannerItemRows: View {
         ForEach(items) { item in
             switch item {
             case .competition(let competition): PlannerCompetitionRow(competition: competition)
-            case .training(let training): PlannerTrainingRow(training: training)
+            case .training(let training, let state): PlannerTrainingRow(training: training, state: state)
             }
         }
     }
@@ -142,14 +174,15 @@ private struct PlannerCompetitionRow: View {
 
 private struct PlannerTrainingRow: View {
     let training: PlannerCalendar.Training
+    let state: PlannerCalendar.Training.State
 
     var body: some View {
         PlannerRow(
-            symbol: training.done ? "checkmark.circle.fill" : "circle",
-            color: Theme.lime,
+            symbol: state.symbol,
+            color: state.color,
             title: training.type,
             date: training.date.date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(AppLanguage.locale)),
-            details: [training.hours > 0 ? PlannerText.hours(training.hours) : nil, training.done ? String(localized: "Completed") : String(localized: "Planned")]
+            details: [training.hours > 0 ? PlannerText.hours(training.hours) : nil, state.label(done: training.done)]
                 .compactMap { $0 }
                 .joined(separator: " · ")
         )
