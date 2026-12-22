@@ -67,6 +67,8 @@ extension Store {
     @discardableResult
     func apply(_ event: LiveEvent, to sessionID: UUID) -> Bool {
         guard let session = session(sessionID) else { return false }
+        // Counts as applied, so that it isn't tried again.
+        guard Received.isPlausible(event.date) else { return true }
         func hasRun(_ id: UUID) -> Bool { session.runs.contains { $0.id == id } }
 
         switch event.kind {
@@ -106,7 +108,7 @@ extension Store {
             update(sessionID) { $0.riders.append(rider) }
         case .addTrack(let track):
             guard !session.tracks.contains(where: { $0.id == track.id }) else { return true }
-            update(sessionID) { $0.tracks.append(track) }
+            update(sessionID) { $0.tracks.append(Received.track(track)) }
         case .finish:
             guard !session.isFinished else { return true }
             update(sessionID) { session in

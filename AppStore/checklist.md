@@ -32,7 +32,7 @@ The free tier covers **non-commercial** use, which a free app with no ads and no
    - If the name is taken, pick a variant, for example "MX Training – Lap Timer". The name under the icon on the Home Screen is not affected.
 5. **Fill in the texts** from `appstore-metadata.md`, in Swedish and English. Add English under *Localization*.
 6. **Upload the screenshots** from `screenshots/sv` and `screenshots/en` (the 6.9" size).
-7. **Fill in App Privacy** as described in `appstore-metadata.md`: *Coarse Location*, plus *Fitness* and *Other User Content* for MX Training Planner.
+7. **Fill in App Privacy** as described in `appstore-metadata.md`: *Coarse Location*, plus *Fitness*, *Other User Content*, *Email Address* and *Name* for MX Training Planner.
 8. **Age and price**: answer "No/None" to every question in the age rating form, which gives 4+. Set the price to *Free* and choose all countries, or just the ones you want.
 9. **Upload the build**: in Xcode, choose *Any iOS Device (arm64)* → *Product* → *Archive* → *Distribute App* → *App Store Connect* → *Upload*.
 10. **Test with TestFlight** first if you can. Invite a few people from the club and run a real practice session.

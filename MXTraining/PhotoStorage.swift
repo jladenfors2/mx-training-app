@@ -13,7 +13,13 @@ enum PhotoStorage {
         directory.appending(path: fileName)
     }
 
+    /// Only names of files directly in the folder – never a path out of it.
+    private static func isFileName(_ name: String) -> Bool {
+        !name.isEmpty && !name.hasPrefix(".") && !name.contains("/")
+    }
+
     static func delete(_ fileName: String) {
+        guard isFileName(fileName) else { return }
         try? FileManager.default.removeItem(at: url(for: fileName))
     }
 
@@ -32,7 +38,8 @@ enum PhotoStorage {
     }
 
     static func load(_ fileName: String) -> UIImage? {
-        UIImage(contentsOfFile: url(for: fileName).path())
+        guard isFileName(fileName) else { return nil }
+        return UIImage(contentsOfFile: url(for: fileName).path())
     }
     #endif
 }

@@ -10,7 +10,8 @@ enum AppLanguage {
 enum TimeFormat {
     /// 4:52.3 or 48.7 (tenths, rounded down like a stopwatch).
     static func lap(_ t: TimeInterval) -> String {
-        guard t.isFinite, t >= 0 else { return "–" }
+        // The upper limit (about 30 years) keeps `Int` from overflowing.
+        guard t >= 0, t < 1_000_000_000 else { return "–" }
         let tenths = Int((t * 10).rounded(.down))
         let minutes = tenths / 600
         let seconds = (tenths / 10) % 60

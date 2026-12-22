@@ -45,6 +45,7 @@ final class LiveSync {
 
     private let container = CKContainer(identifier: "iCloud.se.ladenfors.mxtraining")
     private var busy: Set<UUID> = []
+    private var isRemovingShares = false
 
     private static let eventType = "LiveEvent"
     private static let sessionType = "LiveSession"
@@ -98,6 +99,8 @@ final class LiveSync {
     /// Joins a shared session from a link the user opened. Returns the session's id.
     func join(_ metadata: CKShare.Metadata, store: Store) async throws -> UUID {
         let zoneID = metadata.share.recordID.zoneID
+        // Joining again after deleting the session: the share must not be removed after all.
+        pendingRemovals.removeAll { $0.zoneName == zoneID.zoneName && $0.ownerName == zoneID.ownerName }
         // The coach's own phones (same iCloud account) read the zone straight from the private database.
         let isOwner = metadata.participantRole == .owner
         if !isOwner {
@@ -106,7 +109,8 @@ final class LiveSync {
         let db = isOwner ? container.privateCloudDatabase : container.sharedCloudDatabase
         let record = try await db.record(for: CKRecord.ID(recordName: Self.sessionRecordName, zoneID: zoneID))
         guard let data = record["snapshot"] as? Data,
-              var session = try? JSONDecoder().decode(TrainingSession.self, from: data)
+              let received = try? JSONDecoder().decode(TrainingSession.self, from: data),
+              var session = Received.session(received)
         else { throw LiveError.notALiveSession }
 
         if store.session(session.id)?.live == nil {
@@ -125,16 +129,55 @@ final class LiveSync {
 
     /// Removes the session from iCloud when it is deleted on this phone. For the coach this ends the
     /// sharing for everyone (their own copies stay on their phones); for a helper it leaves the share.
+    /// Without internet it is remembered and removed later, see `removePendingShares`.
     func removeShare(_ link: LiveLink) {
-        let zoneID = CKRecordZone.ID(zoneName: link.zoneName, ownerName: link.ownerName)
-        let db = link.isOwner ? container.privateCloudDatabase : container.sharedCloudDatabase
+        pendingRemovals.append(PendingRemoval(zoneName: link.zoneName, ownerName: link.ownerName, isOwner: link.isOwner))
+        removePendingShares()
+    }
+
+    /// Removes the shares of deleted sessions that are still in iCloud. Called when the app becomes active.
+    func removePendingShares() {
+        guard !isRemovingShares, !pendingRemovals.isEmpty else { return }
+        isRemovingShares = true
         Task {
-            do {
-                try await db.deleteRecordZone(withID: zoneID)
-            } catch {
-                logger.error("Couldn't remove the live share: \(error, privacy: .public)")
+            defer { isRemovingShares = false }
+            var tried = Set<PendingRemoval>()
+            // One at a time from the current list, which can change while waiting.
+            while let removal = pendingRemovals.first(where: { !tried.contains($0) }) {
+                tried.insert(removal)
+                if await remove(removal) { pendingRemovals.removeAll { $0 == removal } }
             }
         }
+    }
+
+    /// Returns `true` when the share is gone.
+    private func remove(_ removal: PendingRemoval) async -> Bool {
+        let zoneID = CKRecordZone.ID(zoneName: removal.zoneName, ownerName: removal.ownerName)
+        let db = removal.isOwner ? container.privateCloudDatabase : container.sharedCloudDatabase
+        do {
+            try await db.deleteRecordZone(withID: zoneID)
+            return true
+        } catch let error as CKError where [.zoneNotFound, .userDeletedZone, .unknownItem].contains(error.code) {
+            return true
+        } catch {
+            logger.error("Couldn't remove the live share: \(error, privacy: .public)")
+            return false
+        }
+    }
+
+    private struct PendingRemoval: Codable, Hashable {
+        let zoneName: String
+        let ownerName: String
+        let isOwner: Bool
+    }
+
+    /// Kept between launches.
+    private var pendingRemovals: [PendingRemoval] {
+        get {
+            UserDefaults.standard.data(forKey: "livePendingRemovals")
+                .flatMap { try? JSONDecoder().decode([PendingRemoval].self, from: $0) } ?? []
+        }
+        set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: "livePendingRemovals") }
     }
 
     // MARK: - Events
