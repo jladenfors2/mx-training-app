@@ -227,6 +227,8 @@ struct PlannerConnectionSection: View {
 
     @State private var isConnecting = false
     @State private var confirmDisconnect = false
+    @State private var confirmDelete = false
+    @State private var isDeleting = false
 
     var body: some View {
         if planner.isConnected {
@@ -251,6 +253,24 @@ struct PlannerConnectionSection: View {
                     } message: {
                         Text("Its competitions and practices disappear from this calendar. Nothing is deleted in MX Training Planner.")
                     }
+                    .disabled(isDeleting)
+                Button(role: .destructive) {
+                    confirmDelete = true
+                } label: {
+                    HStack {
+                        Text("Delete planner account")
+                        if isDeleting {
+                            Spacer()
+                            ProgressView()
+                        }
+                    }
+                }
+                .disabled(isDeleting)
+                .confirmationDialog("Delete your MX Training Planner account?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                    Button("Delete account", role: .destructive, action: deleteAccount)
+                } message: {
+                    Text("The account and everything saved in MX Training Planner are deleted. This can't be undone. Your sessions in this app stay.")
+                }
             }
         } else if planner.isAvailable {
             Section {
@@ -266,6 +286,18 @@ struct PlannerConnectionSection: View {
                 .disabled(isConnecting)
             } footer: {
                 Text("Optional. Shows your competitions and planned practices here, and lets you add finished sessions to your planner. You log in or create an account on the planner's own page.")
+            }
+        }
+    }
+
+    private func deleteAccount() {
+        isDeleting = true
+        Task {
+            defer { isDeleting = false }
+            do {
+                try await planner.deleteAccount()
+            } catch {
+                self.error = error.localizedDescription
             }
         }
     }

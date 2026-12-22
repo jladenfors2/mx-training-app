@@ -119,6 +119,8 @@ enum PlannerError: LocalizedError, Equatable {
     case notConnected
     case practiceGone
     case connectFailed
+    /// The account that looks after the planner's shared calendar.
+    case ownerAccount
     case unavailable
 
     var errorDescription: String? {
@@ -126,6 +128,7 @@ enum PlannerError: LocalizedError, Equatable {
         case .notConnected: String(localized: "The connection to MX Training Planner has ended. Connect again from the calendar.")
         case .practiceGone: String(localized: "The planned practice has been changed in MX Training Planner. Check your choice and try again.")
         case .connectFailed: String(localized: "MX Training Planner couldn't be connected. Try again.")
+        case .ownerAccount: String(localized: "This account manages the shared calendar in MX Training Planner and can't be deleted.")
         case .unavailable: String(localized: "MX Training Planner can't be reached right now. Check the internet connection and try again.")
         }
     }
@@ -160,6 +163,11 @@ struct PlannerClient {
         _ = try await send("DELETE", "api/app/token", token: token)
     }
 
+    /// Deletes the account in the planner and everything saved in it.
+    func deleteAccount(token: String) async throws {
+        _ = try await send("DELETE", "api/app/account", token: token)
+    }
+
     private func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
         do { return try JSONDecoder().decode(type, from: data) } catch { throw PlannerError.unavailable }
     }
@@ -185,6 +193,7 @@ struct PlannerClient {
         case 200..<300: return data
         case 400: throw badRequest
         case 401: throw PlannerError.notConnected
+        case 403: throw PlannerError.ownerAccount
         case 404 where method == "POST": throw PlannerError.practiceGone
         default: throw PlannerError.unavailable
         }

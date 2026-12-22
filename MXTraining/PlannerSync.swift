@@ -99,6 +99,19 @@ final class PlannerSync {
         forget()
     }
 
+    /// Deletes the account in the planner, with everything in it, and forgets it on this phone.
+    /// Sessions in the app stay.
+    func deleteAccount() async throws {
+        guard let client, let token else { throw PlannerError.notConnected }
+        do {
+            try await client.deleteAccount(token: token)
+        } catch PlannerError.notConnected {
+            if token == self.token { forget() }
+            throw PlannerError.notConnected
+        }
+        if token == self.token { forget() }
+    }
+
     // MARK: - Calendar
 
     func refresh() async throws {
