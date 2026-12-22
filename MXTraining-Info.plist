@@ -42,6 +42,8 @@
 			</dict>
 		</dict>
 	</array>
+	<key>MXPlannerURL</key>
+	<string></string>
 	<key>CKSharingSupported</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>

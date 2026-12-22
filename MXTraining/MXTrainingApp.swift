@@ -7,6 +7,7 @@ struct MXTrainingApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var store = Store()
     @State private var live = LiveSync.shared
+    @State private var planner = PlannerSync()
 
     var body: some Scene {
         WindowGroup {
@@ -14,6 +15,7 @@ struct MXTrainingApp: App {
                 .environment(store)
                 .onAppear { store.onDeleteLive = { live.removeShare($0) } }
                 .environment(live)
+                .environment(planner)
                 .preferredColorScheme(.dark)
                 .tint(Color.brand)
         }

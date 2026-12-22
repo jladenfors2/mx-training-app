@@ -156,7 +156,9 @@ Answer as follows under *App Privacy → Get Started*:
    - **Linked to the user's identity?** → **No**
    - **Used for tracking?** → **No**
 
-The result is *"Data Not Linked to You: Location"*, which matches `PrivacyInfo.xcprivacy` in the app.
+4. With MX Training Planner turned on (`MXPlannerURL` is set), also choose **Health & Fitness → Fitness** and **User Content → Other User Content**, both for **App Functionality**, **linked** to the user and **not** used for tracking. They are the sessions a connected user chooses to add to the planner.
+
+The result is *"Data Not Linked to You: Location"* and *"Data Linked to You: Health & Fitness, User Content"*, which matches `PrivacyInfo.xcprivacy` in the app.
 
 ---
 
@@ -170,6 +172,8 @@ How to test:
 3. Tap "Finish session" to see the results, then try "Share results as PDF".
 
 LIVE SHARING (new in 1.1): during timing, tap More (…) > Share live. The app creates an iCloud share link (CloudKit, a shared record zone in the user's own iCloud that anyone with the link can read and write) that is sent with the share sheet. Others with the app open the link, join the session and can take section times, laps and stops; only the person who started the session can start riders, mark DNF, undo and finish. When the coach finishes, the session is saved on every connected phone. Testing it requires two devices signed in to different iCloud accounts. No account in the app and no own server.
+
+MX TRAINING PLANNER (optional): in the calendar the user can connect a separate web service, MX Training Planner. Login and account creation happen on the planner's web page in the system browser sheet. Everything else in the app works without it. If connected, the calendar shows the user's competitions and practices, and a finished session can be added to the planner from its results.
 
 Camera and location are optional. Location is only used to fetch weather from Open-Meteo (rounded to ~1 km) and to recognise previous tracks. The automatic session description uses Apple Intelligence on-device when available and otherwise a built-in template. All data is stored locally on the device.
 

@@ -1,8 +1,10 @@
 import SwiftUI
 
 /// One month at a time with a dot for every finished session. Tap a dot to open the session.
+/// If MX Training Planner is connected, its competitions and practices are shown too.
 struct CalendarView: View {
     @Environment(Store.self) private var store
+    @Environment(PlannerSync.self) private var planner
     /// Opens a session's results (the description is at the top).
     var onOpen: (UUID) -> Void
 
@@ -10,6 +12,9 @@ struct CalendarView: View {
     @State private var month = Calendar.current.startOfMonth(for: .now)
     /// Set when the tapped day has more than one session.
     @State private var dayChoice: DayChoice?
+    /// Set when the tapped day has something from the planner.
+    @State private var plannerDay: PlannerDaySelection?
+    @State private var plannerError: String?
 
     private let calendar = Calendar.current
 
@@ -18,8 +23,8 @@ struct CalendarView: View {
             Section {
                 VStack(spacing: 12) {
                     header
-                    MonthGrid(month: month, sessionsByDay: sessionsByDay, calendar: calendar) { sessions in
-                        open(sessions)
+                    MonthGrid(month: month, sessionsByDay: sessionsByDay, plannerByDay: plannerByDay, calendar: calendar) { date in
+                        open(date)
                     }
                 }
                 .padding(.vertical, 6)
@@ -46,7 +51,17 @@ struct CalendarView: View {
                     .buttonStyle(.plain)
                 }
             }
+
+            if !monthPlan.isEmpty {
+                Section("MX Training Planner") {
+                    PlannerItemRows(items: monthPlan)
+                }
+            }
+
+            PlannerConnectionSection(error: $plannerError)
         }
+        .refreshable { await refreshPlanner(showErrors: true) }
+        .task { await refreshPlanner(showErrors: false) }
         .navigationTitle("Calendar")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -66,6 +81,18 @@ struct CalendarView: View {
             ForEach(choice.sessions) { session in
                 Button(session.title) { onOpen(session.id) }
             }
+        }
+        .sheet(item: $plannerDay) { selection in
+            PlannerDaySheet(date: selection.date, items: planItems(on: selection.date), sessions: sessions(on: selection.date)) { id in
+                plannerDay = nil
+                onOpen(id)
+            }
+            .presentationDetents([.medium, .large])
+        }
+        .alert("MX Training Planner", isPresented: Binding(get: { plannerError != nil }, set: { if !$0 { plannerError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(plannerError ?? "")
         }
         .onAppear {
             #if DEBUG
@@ -108,13 +135,61 @@ struct CalendarView: View {
         Dictionary(grouping: monthSessions.reversed()) { calendar.component(.day, from: $0.date) }
     }
 
+    /// What the planner has in the month shown, in date order.
+    private var monthPlan: [PlannerItem] {
+        guard let plan = planner.calendar, let days = calendar.range(of: .day, in: .month, for: month) else { return [] }
+        let first = PlannerDay(month)
+        let last = PlannerDay(calendar.date(byAdding: .day, value: days.count - 1, to: month) ?? month)
+        // A practice added from a session here is already shown as the session.
+        let ridden = Set(store.finishedSessions.map(\.id.plannerKey))
+        let competitions = plan.competitions.filter { $0.date <= last && first <= ($0.end ?? $0.date) }.map(PlannerItem.competition)
+        let trainings = plan.trainings
+            .filter { first <= $0.date && $0.date <= last && !($0.appSession.map(ridden.contains) ?? false) }
+            .map(PlannerItem.training)
+        return (competitions + trainings).sorted { $0.date < $1.date }
+    }
+
+    /// The planner's competitions and practices per day of the month.
+    private var plannerByDay: [Int: [PlannerItem]] {
+        let items = monthPlan
+        guard !items.isEmpty, let days = calendar.range(of: .day, in: .month, for: month) else { return [:] }
+        var result: [Int: [PlannerItem]] = [:]
+        for day in days {
+            guard let date = calendar.date(byAdding: .day, value: day - 1, to: month) else { continue }
+            let found = items.filter { $0.covers(PlannerDay(date)) }
+            if !found.isEmpty { result[day] = found }
+        }
+        return result
+    }
+
+    private func planItems(on date: Date) -> [PlannerItem] {
+        monthPlan.filter { $0.covers(PlannerDay(date)) }
+    }
+
+    private func sessions(on date: Date) -> [TrainingSession] {
+        sessionsByDay[calendar.component(.day, from: date)] ?? []
+    }
+
+    private func refreshPlanner(showErrors: Bool) async {
+        do {
+            try await planner.refresh()
+        } catch is CancellationError {
+        } catch {
+            // A lost connection is always worth telling; being offline only when the user asked for an update.
+            if showErrors || error as? PlannerError == .notConnected { plannerError = error.localizedDescription }
+        }
+    }
+
     private func step(_ months: Int) {
         guard let next = calendar.date(byAdding: .month, value: months, to: month) else { return }
         withAnimation { month = next }
     }
 
-    private func open(_ sessions: [TrainingSession]) {
-        if sessions.count == 1, let session = sessions.first {
+    private func open(_ date: Date) {
+        let sessions = sessions(on: date)
+        if !planItems(on: date).isEmpty {
+            plannerDay = PlannerDaySelection(date: date)
+        } else if sessions.count == 1, let session = sessions.first {
             onOpen(session.id)
         } else if let first = sessions.first {
             let title = first.date.formatted(.dateTime.day().month(.wide).locale(AppLanguage.locale))
@@ -126,14 +201,20 @@ struct CalendarView: View {
         let title: String
         let sessions: [TrainingSession]
     }
+
+    private struct PlannerDaySelection: Identifiable {
+        let date: Date
+        var id: Date { date }
+    }
 }
 
 /// Weekday headings and one cell per day, weeks starting on the user's first weekday.
 private struct MonthGrid: View {
     let month: Date
     let sessionsByDay: [Int: [TrainingSession]]
+    let plannerByDay: [Int: [PlannerItem]]
     let calendar: Calendar
-    let onSelect: ([TrainingSession]) -> Void
+    let onSelect: (Date) -> Void
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
 
@@ -154,6 +235,7 @@ private struct MonthGrid: View {
                         date: date(for: day),
                         isToday: calendar.isDateInToday(date(for: day)),
                         sessions: sessionsByDay[day] ?? [],
+                        planned: plannerByDay[day] ?? [],
                         onSelect: onSelect
                     )
                 }
@@ -210,25 +292,36 @@ private struct DayCell: View {
     let date: Date
     let isToday: Bool
     let sessions: [TrainingSession]
-    let onSelect: ([TrainingSession]) -> Void
+    let planned: [PlannerItem]
+    let onSelect: (Date) -> Void
+
+    /// Orange for sessions in the app, yellow for competitions and green for practices in the planner.
+    private var dots: [Color] {
+        sessions.map { _ in Color.brand } + planned.map(\.color)
+    }
+
+    private var accessibilityValue: Text {
+        let parts = (sessions.isEmpty ? [] : [String(localized: "\(sessions.count) sessions")]) + planned.map(\.title)
+        return Text(verbatim: parts.joined(separator: ", "))
+    }
 
     var body: some View {
         Button {
-            onSelect(sessions)
+            onSelect(date)
         } label: {
             VStack(spacing: 4) {
                 Text("\(day)")
                     .font(.callout.weight(isToday ? .bold : .regular))
                     .monospacedDigit()
-                    .foregroundStyle(isToday ? Color.brand : (sessions.isEmpty ? Color.secondary : Color.primary))
+                    .foregroundStyle(isToday ? Color.brand : (dots.isEmpty ? Color.secondary : Color.primary))
                 HStack(spacing: 3) {
-                    // At most three dots fit; more sessions show as a plus.
-                    ForEach(sessions.prefix(3)) { _ in
+                    // At most three dots fit; more show as a plus.
+                    ForEach(Array(dots.prefix(3).enumerated()), id: \.offset) { _, color in
                         Circle()
-                            .fill(Color.brand)
+                            .fill(color)
                             .frame(width: 7, height: 7)
                     }
-                    if sessions.count > 3 {
+                    if dots.count > 3 {
                         Image(systemName: "plus")
                             .font(.system(size: 7, weight: .heavy))
                             .foregroundStyle(Color.brand)
@@ -246,9 +339,9 @@ private struct DayCell: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(sessions.isEmpty)
+        .disabled(dots.isEmpty)
         .accessibilityLabel(Text(date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(AppLanguage.locale))))
-        .accessibilityValue(sessions.isEmpty ? Text(verbatim: "") : Text("\(sessions.count) sessions"))
+        .accessibilityValue(accessibilityValue)
     }
 }
 
