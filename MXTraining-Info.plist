@@ -43,7 +43,7 @@
 		</dict>
 	</array>
 	<key>MXPlannerURL</key>
-	<string></string>
+	<string>https://mx-training-calender-production.up.railway.app</string>
 	<key>CKSharingSupported</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
