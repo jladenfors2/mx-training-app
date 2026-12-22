@@ -40,6 +40,17 @@
         }
       }
     },
+    "%@ h" : {
+      "comment" : "Number of hours",
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h"
+          }
+        }
+      }
+    },
     "%@ has no times on %@ yet." : {
       "localizations" : {
         "sv" : {
@@ -79,6 +90,9 @@
           }
         }
       }
+    },
+    "%@, %@" : {
+      "shouldTranslate" : false
     },
     "%@:" : {
       "shouldTranslate" : false
@@ -524,12 +538,42 @@
         }
       }
     },
+    "Add to MX Training Planner" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lägg till i MX Training Planner"
+          }
+        }
+      }
+    },
+    "Add to planner" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lägg till i planeringen"
+          }
+        }
+      }
+    },
     "Add track" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lägg till bana"
+          }
+        }
+      }
+    },
+    "Added to MX Training Planner" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillagd i MX Training Planner"
           }
         }
       }
@@ -677,6 +721,16 @@
         }
       }
     },
+    "Championship (SM)" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SM-deltävling"
+          }
+        }
+      }
+    },
     "Change icon" : {
       "localizations" : {
         "sv" : {
@@ -713,6 +767,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Välj bild"
+          }
+        }
+      }
+    },
+    "Classic race" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klassikerlopp"
           }
         }
       }
@@ -807,6 +871,16 @@
         }
       }
     },
+    "Completed" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genomförd"
+          }
+        }
+      }
+    },
     "Conditions last time: %@." : {
       "localizations" : {
         "sv" : {
@@ -823,6 +897,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Förhållanden idag: %@."
+          }
+        }
+      }
+    },
+    "Connect MX Training Planner" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anslut MX Training Planner"
+          }
+        }
+      }
+    },
+    "Connected to MX Training Planner" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ansluten till MX Training Planner"
+          }
+        }
+      }
+    },
+    "Couldn't add the session" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Träningen kunde inte läggas till"
           }
         }
       }
@@ -985,6 +1089,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tonade ikoner används redan av någon annan i träningen."
+          }
+        }
+      }
+    },
+    "Disconnect" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppla från"
+          }
+        }
+      }
+    },
+    "Disconnect MX Training Planner?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppla från MX Training Planner?"
           }
         }
       }
@@ -1450,6 +1574,16 @@
         }
       }
     },
+    "Its competitions and practices disappear from this calendar. Nothing is deleted in MX Training Planner." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dess tävlingar och pass försvinner från den här kalendern. Inget raderas i MX Training Planner."
+          }
+        }
+      }
+    },
     "Join the live session?" : {
       "localizations" : {
         "sv" : {
@@ -1571,6 +1705,16 @@
         }
       }
     },
+    "Length" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Längd"
+          }
+        }
+      }
+    },
     "LIVE" : {
       "shouldTranslate" : false
     },
@@ -1590,6 +1734,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Live – dela länken igen"
+          }
+        }
+      }
+    },
+    "Local competition" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokal tävling"
           }
         }
       }
@@ -1655,6 +1809,29 @@
         }
       }
     },
+    "MX Training Planner" : {
+      "shouldTranslate" : false
+    },
+    "MX Training Planner can't be reached right now. Check the internet connection and try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MX Training Planner går inte att nå just nu. Kontrollera internetanslutningen och försök igen."
+          }
+        }
+      }
+    },
+    "MX Training Planner couldn't be connected. Try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MX Training Planner kunde inte anslutas. Försök igen."
+          }
+        }
+      }
+    },
     "MX TRAINING · SESSION RESULTS" : {
       "localizations" : {
         "sv" : {
@@ -1681,6 +1858,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nytt varv för %@"
+          }
+        }
+      }
+    },
+    "New practice" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nytt pass"
           }
         }
       }
@@ -1785,6 +1972,16 @@
         }
       }
     },
+    "Note" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteckning"
+          }
+        }
+      }
+    },
     "Number plate" : {
       "comment" : "MX part (icon)",
       "localizations" : {
@@ -1826,6 +2023,16 @@
         }
       }
     },
+    "Only this is sent. Riders and lap times stay in the app." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara det här skickas. Åkare och varvtider stannar i appen."
+          }
+        }
+      }
+    },
     "open ground" : {
       "comment" : "Condition in a title",
       "localizations" : {
@@ -1844,6 +2051,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öppen mark"
+          }
+        }
+      }
+    },
+    "Optional. Shows your competitions and planned practices here, and lets you add finished sessions to your planner. You log in or create an account on the planner's own page." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valfritt. Visar dina tävlingar och planerade pass här, och låter dig lägga till avslutade träningar i din planering. Du loggar in eller skapar ett konto på planerarens egen sida."
+          }
+        }
+      }
+    },
+    "Other competition" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annan tävling"
           }
         }
       }
@@ -1939,6 +2166,16 @@
         }
       }
     },
+    "Planned" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planerad"
+          }
+        }
+      }
+    },
     "Previous month" : {
       "localizations" : {
         "sv" : {
@@ -1986,6 +2223,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rekord på %@"
+          }
+        }
+      }
+    },
+    "Registered" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmäld"
           }
         }
       }
@@ -2112,6 +2359,16 @@
         }
       }
     },
+    "Save as" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spara som"
+          }
+        }
+      }
+    },
     "Save to my sessions" : {
       "localizations" : {
         "sv" : {
@@ -2228,6 +2485,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Träningar"
+          }
+        }
+      }
+    },
+    "Sessions in the app" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Träningar i appen"
           }
         }
       }
@@ -2575,6 +2842,16 @@
         }
       }
     },
+    "The connection to MX Training Planner has ended. Connect again from the calendar." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anslutningen till MX Training Planner har upphört. Anslut igen från kalendern."
+          }
+        }
+      }
+    },
     "The file is not a session from MX Training." : {
       "localizations" : {
         "sv" : {
@@ -2641,6 +2918,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bild och beskrivning kommer med i resultatet och PDF:en."
+          }
+        }
+      }
+    },
+    "The planned practice has been changed in MX Training Planner. Check your choice and try again." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det planerade passet har ändrats i MX Training Planner. Kontrollera ditt val och försök igen."
           }
         }
       }
@@ -2741,6 +3028,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "platsen"
+          }
+        }
+      }
+    },
+    "Tick off a planned practice?" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bocka av ett planerat pass?"
           }
         }
       }
@@ -2966,12 +3263,32 @@
         }
       }
     },
+    "Training camp" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läger"
+          }
+        }
+      }
+    },
     "Twelfth" : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tolfte"
+          }
+        }
+      }
+    },
+    "Type" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typ"
           }
         }
       }
@@ -2992,6 +3309,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uppdatera träningen"
+          }
+        }
+      }
+    },
+    "Updated %@" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppdaterad %@"
           }
         }
       }
@@ -3104,6 +3431,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du har redan den här träningen. Den ersätts med de nya tiderna – dina egna bilder behålls."
+          }
+        }
+      }
+    },
+    "You have planned this for the same day. Tick it off so the hours aren't counted twice." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har planerat det här samma dag. Bocka av det så att timmarna inte räknas dubbelt."
           }
         }
       }

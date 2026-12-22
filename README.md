@@ -10,9 +10,18 @@ A lap timer for iPhone for motocross and enduro practice. It is free, has no ads
 - **Results:** lap times, best and average, comparison with last time, sector times and ideal lap.
 - **Session description** written automatically when the session ends, with Apple Intelligence where available and a built-in template otherwise.
 - **Sharing** as a PDF, as a CSV or as an `.mxtraining` file that others with the app can open.
+- **MX Training Planner** (optional): connect an account from the calendar to see its competitions and practices, and add finished sessions to it. See below.
 - **MX icons** for the riders, a moving background, and Swedish and English localization.
 
-All data is stored locally on the phone, and there is no account.
+The app has no account of its own. Data is stored on the phone, unless the user shares a session or connects MX Training Planner.
+
+## MX Training Planner
+
+The planner is a separate web app ([mx-training-calender](https://github.com/jladenfors2/mx-training-calender)). Its address is `MXPlannerURL` in `MXTraining-Info.plist`. If that is empty, everything about the planner is hidden in the app.
+
+- Logging in and creating an account happen on the planner's page, in the system's browser sheet. The app gets a one-time code back, swaps it for a token (PKCE) and keeps the token in the keychain.
+- `PlannerClient.swift` is the API, `PlannerSync.swift` the connection and the offline copy of the calendar, and `Views/PlannerViews.swift` the screens.
+- In Debug, `-plannerURL <https address>` uses another planner.
 
 ## Building
 

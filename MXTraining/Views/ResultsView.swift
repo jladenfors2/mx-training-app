@@ -24,6 +24,8 @@ struct ResultsView: View {
                             .foregroundStyle(.secondary)
                     }
 
+                    AddToPlannerCard(session: session)
+
                     if session.tracks.count > 1 {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Overview – best time per track")

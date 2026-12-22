@@ -19,6 +19,7 @@ private struct InviteRef {
 struct HomeView: View {
     @Environment(Store.self) private var store
     @Environment(LiveSync.self) private var live
+    @Environment(PlannerSync.self) private var planner
     @State private var path: [Route] = []
     @State private var showSetup = false
     @State private var pendingStart: UUID?
@@ -91,7 +92,8 @@ struct HomeView: View {
                     NavigationLink(value: Route.calendar) {
                         Label("Calendar", systemImage: "calendar")
                     }
-                    .disabled(store.finishedSessions.isEmpty)
+                    // Without sessions it can still show, or connect, MX Training Planner.
+                    .disabled(store.finishedSessions.isEmpty && !planner.isAvailable)
                     NavigationLink(value: Route.compare) {
                         Label("Compare", systemImage: "chart.xyaxis.line")
                     }
