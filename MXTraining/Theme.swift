@@ -25,7 +25,7 @@ enum Theme {
     static let dust = Color(hex: 0x938877)
     static let sand = Color(hex: 0xB6AC95)
     static let pine = Color(hex: 0x434539)
-    /// Red jersey – the clock is running.
+    /// Red jersey – the clock is running, or a planned practice is ridden.
     static let race = Color(hex: 0xD32F2F)
     /// Green Kawasaki – start.
     static let lime = Color(hex: 0x6CC24A)

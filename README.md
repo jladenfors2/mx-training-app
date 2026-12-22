@@ -21,6 +21,7 @@ The planner is a separate web app ([mx-training-calender](https://github.com/jla
 
 - Logging in and creating an account happen on the planner's page, in the system's browser sheet. The app gets a one-time code back, swaps it for a token (PKCE) and keeps the token in the keychain.
 - `PlannerClient.swift` is the API, `PlannerSync.swift` the connection and the offline copy of the calendar, and `Views/PlannerViews.swift` the screens.
+- In the calendar a planned practice is green, red once the user has trained that day, and grey if the day passed without training.
 - In Debug, `-plannerURL <https address>` uses another planner.
 
 ## Building

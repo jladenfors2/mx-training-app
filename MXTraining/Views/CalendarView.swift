@@ -37,6 +37,14 @@ struct CalendarView: View {
                 )
             }
 
+            if planner.isConnected, let url = planner.websiteURL {
+                Section {
+                    Link(destination: url) {
+                        Label("Open MX Training Planner", systemImage: "arrow.up.right.square")
+                    }
+                }
+            }
+
             Section {
                 if monthSessions.isEmpty {
                     Text("No sessions this month.")
@@ -141,11 +149,13 @@ struct CalendarView: View {
         let first = PlannerDay(month)
         let last = PlannerDay(calendar.date(byAdding: .day, value: days.count - 1, to: month) ?? month)
         // A practice added from a session here is already shown as the session.
-        let ridden = Set(store.finishedSessions.map(\.id.plannerKey))
+        let sessionKeys = Set(store.finishedSessions.map(\.id.plannerKey))
+        let trainedDays = Set(monthSessions.map { PlannerDay($0.date) })
+        let today = PlannerDay(.now)
         let competitions = plan.competitions.filter { $0.date <= last && first <= ($0.end ?? $0.date) }.map(PlannerItem.competition)
         let trainings = plan.trainings
-            .filter { first <= $0.date && $0.date <= last && !($0.appSession.map(ridden.contains) ?? false) }
-            .map(PlannerItem.training)
+            .filter { first <= $0.date && $0.date <= last && !($0.isFromApp && $0.appSession.map(sessionKeys.contains) ?? false) }
+            .map { PlannerItem.training($0, $0.state(today: today, trainedDays: trainedDays)) }
         return (competitions + trainings).sorted { $0.date < $1.date }
     }
 
@@ -295,13 +305,16 @@ private struct DayCell: View {
     let planned: [PlannerItem]
     let onSelect: (Date) -> Void
 
-    /// Orange for sessions in the app, yellow for competitions and green for practices in the planner.
+    /// Orange for sessions in the app and yellow for competitions. Planned practices are green, red when
+    /// trained and grey when missed. A session on a planned day is shown by the planned practice turning
+    /// red, so only sessions beyond the planned ones get a dot of their own.
     private var dots: [Color] {
-        sessions.map { _ in Color.brand } + planned.map(\.color)
+        let extraSessions = max(0, sessions.count - planned.filter(\.isTraining).count)
+        return Array(repeating: Color.brand, count: extraSessions) + planned.map(\.color)
     }
 
     private var accessibilityValue: Text {
-        let parts = (sessions.isEmpty ? [] : [String(localized: "\(sessions.count) sessions")]) + planned.map(\.title)
+        let parts = (sessions.isEmpty ? [] : [String(localized: "\(sessions.count) sessions")]) + planned.map(\.accessibilityText)
         return Text(verbatim: parts.joined(separator: ", "))
     }
 
